@@ -1,0 +1,28 @@
+name: Release
+# Packagist reads versions from git tags. Push a tag like v0.1.0; this job tests it,
+# opens a GitHub release and tells Packagist to refresh linkyhub/linkyhub-php.
+# Secrets: PACKAGIST_USERNAME, PACKAGIST_TOKEN (packagist.org → Profile → API token).
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - run: composer install --no-progress && vendor/bin/phpunit tests
+      - name: Check tag matches VERSION
+        run: grep -q "VERSION = '${GITHUB_REF_NAME#v}'" src/LinkyHub.php
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Notify Packagist
+        run: |
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            "https://packagist.org/api/update-package?username=${{ secrets.PACKAGIST_USERNAME }}&apiToken=${{ secrets.PACKAGIST_TOKEN }}" \
+            -d '{"repository":{"url":"https://github.com/linky-hub/linkyhub-php"}}'
