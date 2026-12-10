@@ -1,0 +1,31 @@
+{
+    "name": "linkyhub/linkyhub-php",
+    "description": "Official Linky Hub SDK for PHP.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["linkyhub", "linky hub", "link-in-bio", "api", "sdk"],
+    "homepage": "https://linkyhub.net",
+    "require": {
+        "php": "^8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.3",
+        "guzzlehttp/psr7": "^1.7 || ^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "LinkyHub\\Api\\": "lib/",
+            "LinkyHub\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": { "LinkyHub\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit tests"
+    }
+}

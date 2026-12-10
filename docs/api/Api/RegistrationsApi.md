@@ -1,0 +1,73 @@
+# LinkyHub\Api\RegistrationsApi
+
+
+
+All URIs are relative to https://linkyhub.net/api/v3, except if the operation defines another base path.
+
+| Method | HTTP request | Description |
+| ------------- | ------------- | ------------- |
+| [**registrationsAttendance()**](RegistrationsApi.md#registrationsAttendance) | **PUT** /registrations/{registrationId}/attendance | Check someone in at the door, or undo it. |
+
+
+## `registrationsAttendance()`
+
+```php
+registrationsAttendance($registration_id, $registrations_attendance_request): object
+```
+
+Check someone in at the door, or undo it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: personalKey
+$config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: atlas
+$config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LinkyHub\Api\Api\RegistrationsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$registration_id = 'registration_id_example'; // string
+$registrations_attendance_request = new \LinkyHub\Api\Model\RegistrationsAttendanceRequest(); // \LinkyHub\Api\Model\RegistrationsAttendanceRequest
+
+try {
+    $result = $apiInstance->registrationsAttendance($registration_id, $registrations_attendance_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling RegistrationsApi->registrationsAttendance: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **registration_id** | **string**|  | |
+| **registrations_attendance_request** | [**\LinkyHub\Api\Model\RegistrationsAttendanceRequest**](../Model/RegistrationsAttendanceRequest.md)|  | |
+
+### Return type
+
+**object**
+
+### Authorization
+
+[personalKey](../../README.md#personalKey), [atlas](../../README.md#atlas)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
