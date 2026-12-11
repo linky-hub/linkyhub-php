@@ -15,7 +15,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `socialConnect()`
 
 ```php
-socialConnect($social_connect_request): object
+socialConnect($social_connect_request, $idempotency_key): object
 ```
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
@@ -41,9 +41,10 @@ $apiInstance = new LinkyHub\Api\Api\SocialApi(
     $config
 );
 $social_connect_request = new \LinkyHub\Api\Model\SocialConnectRequest(); // \LinkyHub\Api\Model\SocialConnectRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->socialConnect($social_connect_request);
+    $result = $apiInstance->socialConnect($social_connect_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SocialApi->socialConnect: ', $e->getMessage(), PHP_EOL;
@@ -55,6 +56,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **social_connect_request** | [**\LinkyHub\Api\Model\SocialConnectRequest**](../Model/SocialConnectRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -76,7 +78,7 @@ try {
 ## `socialDisconnect()`
 
 ```php
-socialDisconnect($account_id): object
+socialDisconnect($account_id, $idempotency_key): object
 ```
 
 Remove a connected account and its synced posts.
@@ -102,9 +104,10 @@ $apiInstance = new LinkyHub\Api\Api\SocialApi(
     $config
 );
 $account_id = 'account_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->socialDisconnect($account_id);
+    $result = $apiInstance->socialDisconnect($account_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SocialApi->socialDisconnect: ', $e->getMessage(), PHP_EOL;
@@ -116,6 +119,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -195,7 +199,7 @@ This endpoint does not need any parameter.
 ## `socialSync()`
 
 ```php
-socialSync($account_id): object
+socialSync($account_id, $idempotency_key): object
 ```
 
 Refresh a connected account now. It also refreshes hourly on its own.
@@ -221,9 +225,10 @@ $apiInstance = new LinkyHub\Api\Api\SocialApi(
     $config
 );
 $account_id = 'account_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->socialSync($account_id);
+    $result = $apiInstance->socialSync($account_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SocialApi->socialSync: ', $e->getMessage(), PHP_EOL;
@@ -235,6 +240,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **account_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

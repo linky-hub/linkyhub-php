@@ -134,15 +134,16 @@ class TestApi
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
      *
      * @param  \LinkyHub\Api\Model\TestOrdersCreateRequest $test_orders_create_request test_orders_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function testOrdersCreate($test_orders_create_request, string $contentType = self::contentTypes['testOrdersCreate'][0])
+    public function testOrdersCreate($test_orders_create_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersCreate'][0])
     {
-        list($response) = $this->testOrdersCreateWithHttpInfo($test_orders_create_request, $contentType);
+        list($response) = $this->testOrdersCreateWithHttpInfo($test_orders_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -152,15 +153,16 @@ class TestApi
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
      *
      * @param  \LinkyHub\Api\Model\TestOrdersCreateRequest $test_orders_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function testOrdersCreateWithHttpInfo($test_orders_create_request, string $contentType = self::contentTypes['testOrdersCreate'][0])
+    public function testOrdersCreateWithHttpInfo($test_orders_create_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersCreate'][0])
     {
-        $request = $this->testOrdersCreateRequest($test_orders_create_request, $contentType);
+        $request = $this->testOrdersCreateRequest($test_orders_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -251,14 +253,15 @@ class TestApi
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
      *
      * @param  \LinkyHub\Api\Model\TestOrdersCreateRequest $test_orders_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function testOrdersCreateAsync($test_orders_create_request, string $contentType = self::contentTypes['testOrdersCreate'][0])
+    public function testOrdersCreateAsync($test_orders_create_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersCreate'][0])
     {
-        return $this->testOrdersCreateAsyncWithHttpInfo($test_orders_create_request, $contentType)
+        return $this->testOrdersCreateAsyncWithHttpInfo($test_orders_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -272,15 +275,16 @@ class TestApi
      * Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
      *
      * @param  \LinkyHub\Api\Model\TestOrdersCreateRequest $test_orders_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function testOrdersCreateAsyncWithHttpInfo($test_orders_create_request, string $contentType = self::contentTypes['testOrdersCreate'][0])
+    public function testOrdersCreateAsyncWithHttpInfo($test_orders_create_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->testOrdersCreateRequest($test_orders_create_request, $contentType);
+        $request = $this->testOrdersCreateRequest($test_orders_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -322,12 +326,13 @@ class TestApi
      * Create request for operation 'testOrdersCreate'
      *
      * @param  \LinkyHub\Api\Model\TestOrdersCreateRequest $test_orders_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function testOrdersCreateRequest($test_orders_create_request, string $contentType = self::contentTypes['testOrdersCreate'][0])
+    public function testOrdersCreateRequest($test_orders_create_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersCreate'][0])
     {
 
         // verify the required parameter 'test_orders_create_request' is set
@@ -337,6 +342,13 @@ class TestApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TestApi.testOrdersCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TestApi.testOrdersCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/test/orders';
         $formParams = [];
@@ -346,6 +358,10 @@ class TestApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -424,15 +440,16 @@ class TestApi
      *
      * @param  string $order_id order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersRefundRequest $orders_refund_request orders_refund_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersRefund'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function testOrdersRefund($order_id, $orders_refund_request, string $contentType = self::contentTypes['testOrdersRefund'][0])
+    public function testOrdersRefund($order_id, $orders_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersRefund'][0])
     {
-        list($response) = $this->testOrdersRefundWithHttpInfo($order_id, $orders_refund_request, $contentType);
+        list($response) = $this->testOrdersRefundWithHttpInfo($order_id, $orders_refund_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -443,15 +460,16 @@ class TestApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersRefundRequest $orders_refund_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersRefund'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function testOrdersRefundWithHttpInfo($order_id, $orders_refund_request, string $contentType = self::contentTypes['testOrdersRefund'][0])
+    public function testOrdersRefundWithHttpInfo($order_id, $orders_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersRefund'][0])
     {
-        $request = $this->testOrdersRefundRequest($order_id, $orders_refund_request, $contentType);
+        $request = $this->testOrdersRefundRequest($order_id, $orders_refund_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -543,14 +561,15 @@ class TestApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersRefundRequest $orders_refund_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersRefund'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function testOrdersRefundAsync($order_id, $orders_refund_request, string $contentType = self::contentTypes['testOrdersRefund'][0])
+    public function testOrdersRefundAsync($order_id, $orders_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersRefund'][0])
     {
-        return $this->testOrdersRefundAsyncWithHttpInfo($order_id, $orders_refund_request, $contentType)
+        return $this->testOrdersRefundAsyncWithHttpInfo($order_id, $orders_refund_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -565,15 +584,16 @@ class TestApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersRefundRequest $orders_refund_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersRefund'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function testOrdersRefundAsyncWithHttpInfo($order_id, $orders_refund_request, string $contentType = self::contentTypes['testOrdersRefund'][0])
+    public function testOrdersRefundAsyncWithHttpInfo($order_id, $orders_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersRefund'][0])
     {
         $returnType = 'object';
-        $request = $this->testOrdersRefundRequest($order_id, $orders_refund_request, $contentType);
+        $request = $this->testOrdersRefundRequest($order_id, $orders_refund_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -616,12 +636,13 @@ class TestApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersRefundRequest $orders_refund_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['testOrdersRefund'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function testOrdersRefundRequest($order_id, $orders_refund_request, string $contentType = self::contentTypes['testOrdersRefund'][0])
+    public function testOrdersRefundRequest($order_id, $orders_refund_request, $idempotency_key = null, string $contentType = self::contentTypes['testOrdersRefund'][0])
     {
 
         // verify the required parameter 'order_id' is set
@@ -644,6 +665,13 @@ class TestApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TestApi.testOrdersRefund, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TestApi.testOrdersRefund, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/test/orders/{orderId}/refunds';
         $formParams = [];
@@ -653,6 +681,10 @@ class TestApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($order_id !== null) {

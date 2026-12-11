@@ -15,7 +15,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `variantsCreate()`
 
 ```php
-variantsCreate($product_id, $products_create_request_variants_inner): object
+variantsCreate($product_id, $products_create_request_variants_inner, $idempotency_key): object
 ```
 
 Add a size, colour or other option. Buyers must then pick one at checkout.
@@ -42,9 +42,10 @@ $apiInstance = new LinkyHub\Api\Api\VariantsApi(
 );
 $product_id = 'product_id_example'; // string
 $products_create_request_variants_inner = new \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner(); // \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->variantsCreate($product_id, $products_create_request_variants_inner);
+    $result = $apiInstance->variantsCreate($product_id, $products_create_request_variants_inner, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VariantsApi->variantsCreate: ', $e->getMessage(), PHP_EOL;
@@ -57,6 +58,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
 | **products_create_request_variants_inner** | [**\LinkyHub\Api\Model\ProductsCreateRequestVariantsInner**](../Model/ProductsCreateRequestVariantsInner.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -78,7 +80,7 @@ try {
 ## `variantsDelete()`
 
 ```php
-variantsDelete($variant_id): object
+variantsDelete($variant_id, $idempotency_key): object
 ```
 
 Delete a variant. Past orders keep their amounts.
@@ -104,9 +106,10 @@ $apiInstance = new LinkyHub\Api\Api\VariantsApi(
     $config
 );
 $variant_id = 'variant_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->variantsDelete($variant_id);
+    $result = $apiInstance->variantsDelete($variant_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VariantsApi->variantsDelete: ', $e->getMessage(), PHP_EOL;
@@ -118,6 +121,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **variant_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -139,7 +143,7 @@ try {
 ## `variantsInventory()`
 
 ```php
-variantsInventory($variant_id, $inventory_set_request): object
+variantsInventory($variant_id, $inventory_set_request, $idempotency_key): object
 ```
 
 Set one variant’s stock; null means untracked.
@@ -166,9 +170,10 @@ $apiInstance = new LinkyHub\Api\Api\VariantsApi(
 );
 $variant_id = 'variant_id_example'; // string
 $inventory_set_request = new \LinkyHub\Api\Model\InventorySetRequest(); // \LinkyHub\Api\Model\InventorySetRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->variantsInventory($variant_id, $inventory_set_request);
+    $result = $apiInstance->variantsInventory($variant_id, $inventory_set_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VariantsApi->variantsInventory: ', $e->getMessage(), PHP_EOL;
@@ -181,6 +186,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **variant_id** | **string**|  | |
 | **inventory_set_request** | [**\LinkyHub\Api\Model\InventorySetRequest**](../Model/InventorySetRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -202,7 +208,7 @@ try {
 ## `variantsUpdate()`
 
 ```php
-variantsUpdate($variant_id, $variants_update_request): object
+variantsUpdate($variant_id, $variants_update_request, $idempotency_key): object
 ```
 
 Change a variant’s name, SKU, price, stock, order or availability.
@@ -229,9 +235,10 @@ $apiInstance = new LinkyHub\Api\Api\VariantsApi(
 );
 $variant_id = 'variant_id_example'; // string
 $variants_update_request = new \LinkyHub\Api\Model\VariantsUpdateRequest(); // \LinkyHub\Api\Model\VariantsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->variantsUpdate($variant_id, $variants_update_request);
+    $result = $apiInstance->variantsUpdate($variant_id, $variants_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VariantsApi->variantsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -244,6 +251,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **variant_id** | **string**|  | |
 | **variants_update_request** | [**\LinkyHub\Api\Model\VariantsUpdateRequest**](../Model/VariantsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

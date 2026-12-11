@@ -141,15 +141,16 @@ class VariantsApi
      *
      * @param  string $product_id product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner $products_create_request_variants_inner products_create_request_variants_inner (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function variantsCreate($product_id, $products_create_request_variants_inner, string $contentType = self::contentTypes['variantsCreate'][0])
+    public function variantsCreate($product_id, $products_create_request_variants_inner, $idempotency_key = null, string $contentType = self::contentTypes['variantsCreate'][0])
     {
-        list($response) = $this->variantsCreateWithHttpInfo($product_id, $products_create_request_variants_inner, $contentType);
+        list($response) = $this->variantsCreateWithHttpInfo($product_id, $products_create_request_variants_inner, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -160,15 +161,16 @@ class VariantsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner $products_create_request_variants_inner (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function variantsCreateWithHttpInfo($product_id, $products_create_request_variants_inner, string $contentType = self::contentTypes['variantsCreate'][0])
+    public function variantsCreateWithHttpInfo($product_id, $products_create_request_variants_inner, $idempotency_key = null, string $contentType = self::contentTypes['variantsCreate'][0])
     {
-        $request = $this->variantsCreateRequest($product_id, $products_create_request_variants_inner, $contentType);
+        $request = $this->variantsCreateRequest($product_id, $products_create_request_variants_inner, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -260,14 +262,15 @@ class VariantsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner $products_create_request_variants_inner (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsCreateAsync($product_id, $products_create_request_variants_inner, string $contentType = self::contentTypes['variantsCreate'][0])
+    public function variantsCreateAsync($product_id, $products_create_request_variants_inner, $idempotency_key = null, string $contentType = self::contentTypes['variantsCreate'][0])
     {
-        return $this->variantsCreateAsyncWithHttpInfo($product_id, $products_create_request_variants_inner, $contentType)
+        return $this->variantsCreateAsyncWithHttpInfo($product_id, $products_create_request_variants_inner, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -282,15 +285,16 @@ class VariantsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner $products_create_request_variants_inner (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsCreateAsyncWithHttpInfo($product_id, $products_create_request_variants_inner, string $contentType = self::contentTypes['variantsCreate'][0])
+    public function variantsCreateAsyncWithHttpInfo($product_id, $products_create_request_variants_inner, $idempotency_key = null, string $contentType = self::contentTypes['variantsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->variantsCreateRequest($product_id, $products_create_request_variants_inner, $contentType);
+        $request = $this->variantsCreateRequest($product_id, $products_create_request_variants_inner, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -333,12 +337,13 @@ class VariantsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsCreateRequestVariantsInner $products_create_request_variants_inner (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function variantsCreateRequest($product_id, $products_create_request_variants_inner, string $contentType = self::contentTypes['variantsCreate'][0])
+    public function variantsCreateRequest($product_id, $products_create_request_variants_inner, $idempotency_key = null, string $contentType = self::contentTypes['variantsCreate'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -361,6 +366,13 @@ class VariantsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}/variants';
         $formParams = [];
@@ -370,6 +382,10 @@ class VariantsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {
@@ -455,15 +471,16 @@ class VariantsApi
      * Delete a variant. Past orders keep their amounts.
      *
      * @param  string $variant_id variant_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function variantsDelete($variant_id, string $contentType = self::contentTypes['variantsDelete'][0])
+    public function variantsDelete($variant_id, $idempotency_key = null, string $contentType = self::contentTypes['variantsDelete'][0])
     {
-        list($response) = $this->variantsDeleteWithHttpInfo($variant_id, $contentType);
+        list($response) = $this->variantsDeleteWithHttpInfo($variant_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -473,15 +490,16 @@ class VariantsApi
      * Delete a variant. Past orders keep their amounts.
      *
      * @param  string $variant_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function variantsDeleteWithHttpInfo($variant_id, string $contentType = self::contentTypes['variantsDelete'][0])
+    public function variantsDeleteWithHttpInfo($variant_id, $idempotency_key = null, string $contentType = self::contentTypes['variantsDelete'][0])
     {
-        $request = $this->variantsDeleteRequest($variant_id, $contentType);
+        $request = $this->variantsDeleteRequest($variant_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -572,14 +590,15 @@ class VariantsApi
      * Delete a variant. Past orders keep their amounts.
      *
      * @param  string $variant_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsDeleteAsync($variant_id, string $contentType = self::contentTypes['variantsDelete'][0])
+    public function variantsDeleteAsync($variant_id, $idempotency_key = null, string $contentType = self::contentTypes['variantsDelete'][0])
     {
-        return $this->variantsDeleteAsyncWithHttpInfo($variant_id, $contentType)
+        return $this->variantsDeleteAsyncWithHttpInfo($variant_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -593,15 +612,16 @@ class VariantsApi
      * Delete a variant. Past orders keep their amounts.
      *
      * @param  string $variant_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsDeleteAsyncWithHttpInfo($variant_id, string $contentType = self::contentTypes['variantsDelete'][0])
+    public function variantsDeleteAsyncWithHttpInfo($variant_id, $idempotency_key = null, string $contentType = self::contentTypes['variantsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->variantsDeleteRequest($variant_id, $contentType);
+        $request = $this->variantsDeleteRequest($variant_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -643,12 +663,13 @@ class VariantsApi
      * Create request for operation 'variantsDelete'
      *
      * @param  string $variant_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function variantsDeleteRequest($variant_id, string $contentType = self::contentTypes['variantsDelete'][0])
+    public function variantsDeleteRequest($variant_id, $idempotency_key = null, string $contentType = self::contentTypes['variantsDelete'][0])
     {
 
         // verify the required parameter 'variant_id' is set
@@ -664,6 +685,13 @@ class VariantsApi
             throw new \InvalidArgumentException('invalid length for "$variant_id" when calling VariantsApi.variantsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/variants/{variantId}';
         $formParams = [];
@@ -673,6 +701,10 @@ class VariantsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($variant_id !== null) {
@@ -752,15 +784,16 @@ class VariantsApi
      *
      * @param  string $variant_id variant_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsInventory'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function variantsInventory($variant_id, $inventory_set_request, string $contentType = self::contentTypes['variantsInventory'][0])
+    public function variantsInventory($variant_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsInventory'][0])
     {
-        list($response) = $this->variantsInventoryWithHttpInfo($variant_id, $inventory_set_request, $contentType);
+        list($response) = $this->variantsInventoryWithHttpInfo($variant_id, $inventory_set_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -771,15 +804,16 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsInventory'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function variantsInventoryWithHttpInfo($variant_id, $inventory_set_request, string $contentType = self::contentTypes['variantsInventory'][0])
+    public function variantsInventoryWithHttpInfo($variant_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsInventory'][0])
     {
-        $request = $this->variantsInventoryRequest($variant_id, $inventory_set_request, $contentType);
+        $request = $this->variantsInventoryRequest($variant_id, $inventory_set_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -871,14 +905,15 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsInventory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsInventoryAsync($variant_id, $inventory_set_request, string $contentType = self::contentTypes['variantsInventory'][0])
+    public function variantsInventoryAsync($variant_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsInventory'][0])
     {
-        return $this->variantsInventoryAsyncWithHttpInfo($variant_id, $inventory_set_request, $contentType)
+        return $this->variantsInventoryAsyncWithHttpInfo($variant_id, $inventory_set_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -893,15 +928,16 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsInventory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsInventoryAsyncWithHttpInfo($variant_id, $inventory_set_request, string $contentType = self::contentTypes['variantsInventory'][0])
+    public function variantsInventoryAsyncWithHttpInfo($variant_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsInventory'][0])
     {
         $returnType = 'object';
-        $request = $this->variantsInventoryRequest($variant_id, $inventory_set_request, $contentType);
+        $request = $this->variantsInventoryRequest($variant_id, $inventory_set_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -944,12 +980,13 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsInventory'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function variantsInventoryRequest($variant_id, $inventory_set_request, string $contentType = self::contentTypes['variantsInventory'][0])
+    public function variantsInventoryRequest($variant_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsInventory'][0])
     {
 
         // verify the required parameter 'variant_id' is set
@@ -972,6 +1009,13 @@ class VariantsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsInventory, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsInventory, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/variants/{variantId}/inventory';
         $formParams = [];
@@ -981,6 +1025,10 @@ class VariantsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($variant_id !== null) {
@@ -1067,15 +1115,16 @@ class VariantsApi
      *
      * @param  string $variant_id variant_id (required)
      * @param  \LinkyHub\Api\Model\VariantsUpdateRequest $variants_update_request variants_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function variantsUpdate($variant_id, $variants_update_request, string $contentType = self::contentTypes['variantsUpdate'][0])
+    public function variantsUpdate($variant_id, $variants_update_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsUpdate'][0])
     {
-        list($response) = $this->variantsUpdateWithHttpInfo($variant_id, $variants_update_request, $contentType);
+        list($response) = $this->variantsUpdateWithHttpInfo($variant_id, $variants_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1086,15 +1135,16 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\VariantsUpdateRequest $variants_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function variantsUpdateWithHttpInfo($variant_id, $variants_update_request, string $contentType = self::contentTypes['variantsUpdate'][0])
+    public function variantsUpdateWithHttpInfo($variant_id, $variants_update_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsUpdate'][0])
     {
-        $request = $this->variantsUpdateRequest($variant_id, $variants_update_request, $contentType);
+        $request = $this->variantsUpdateRequest($variant_id, $variants_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1186,14 +1236,15 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\VariantsUpdateRequest $variants_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsUpdateAsync($variant_id, $variants_update_request, string $contentType = self::contentTypes['variantsUpdate'][0])
+    public function variantsUpdateAsync($variant_id, $variants_update_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsUpdate'][0])
     {
-        return $this->variantsUpdateAsyncWithHttpInfo($variant_id, $variants_update_request, $contentType)
+        return $this->variantsUpdateAsyncWithHttpInfo($variant_id, $variants_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1208,15 +1259,16 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\VariantsUpdateRequest $variants_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function variantsUpdateAsyncWithHttpInfo($variant_id, $variants_update_request, string $contentType = self::contentTypes['variantsUpdate'][0])
+    public function variantsUpdateAsyncWithHttpInfo($variant_id, $variants_update_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->variantsUpdateRequest($variant_id, $variants_update_request, $contentType);
+        $request = $this->variantsUpdateRequest($variant_id, $variants_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1259,12 +1311,13 @@ class VariantsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\VariantsUpdateRequest $variants_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['variantsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function variantsUpdateRequest($variant_id, $variants_update_request, string $contentType = self::contentTypes['variantsUpdate'][0])
+    public function variantsUpdateRequest($variant_id, $variants_update_request, $idempotency_key = null, string $contentType = self::contentTypes['variantsUpdate'][0])
     {
 
         // verify the required parameter 'variant_id' is set
@@ -1287,6 +1340,13 @@ class VariantsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling VariantsApi.variantsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/variants/{variantId}';
         $formParams = [];
@@ -1296,6 +1356,10 @@ class VariantsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($variant_id !== null) {

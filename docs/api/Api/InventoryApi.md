@@ -12,7 +12,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `inventorySet()`
 
 ```php
-inventorySet($product_id, $inventory_set_request): object
+inventorySet($product_id, $inventory_set_request, $idempotency_key): object
 ```
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
@@ -39,9 +39,10 @@ $apiInstance = new LinkyHub\Api\Api\InventoryApi(
 );
 $product_id = 'product_id_example'; // string
 $inventory_set_request = new \LinkyHub\Api\Model\InventorySetRequest(); // \LinkyHub\Api\Model\InventorySetRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->inventorySet($product_id, $inventory_set_request);
+    $result = $apiInstance->inventorySet($product_id, $inventory_set_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->inventorySet: ', $e->getMessage(), PHP_EOL;
@@ -54,6 +55,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
 | **inventory_set_request** | [**\LinkyHub\Api\Model\InventorySetRequest**](../Model/InventorySetRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -59,7 +59,10 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPITypes = [
         'type' => 'string',
         'after_block_id' => 'string',
-        'settings' => 'object'
+        'settings' => 'object',
+        'style' => '\LinkyHub\Api\Model\BlocksCreateRequestStyle',
+        'dry_run' => 'bool',
+        'allow_empty' => 'bool'
     ];
 
     /**
@@ -72,7 +75,10 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'type' => null,
         'after_block_id' => null,
-        'settings' => null
+        'settings' => null,
+        'style' => null,
+        'dry_run' => null,
+        'allow_empty' => null
     ];
 
     /**
@@ -83,7 +89,10 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static array $openAPINullables = [
         'type' => false,
         'after_block_id' => false,
-        'settings' => false
+        'settings' => false,
+        'style' => false,
+        'dry_run' => false,
+        'allow_empty' => false
     ];
 
     /**
@@ -174,7 +183,10 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'type' => 'type',
         'after_block_id' => 'afterBlockId',
-        'settings' => 'settings'
+        'settings' => 'settings',
+        'style' => 'style',
+        'dry_run' => 'dryRun',
+        'allow_empty' => 'allowEmpty'
     ];
 
     /**
@@ -185,7 +197,10 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'type' => 'setType',
         'after_block_id' => 'setAfterBlockId',
-        'settings' => 'setSettings'
+        'settings' => 'setSettings',
+        'style' => 'setStyle',
+        'dry_run' => 'setDryRun',
+        'allow_empty' => 'setAllowEmpty'
     ];
 
     /**
@@ -196,7 +211,10 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'type' => 'getType',
         'after_block_id' => 'getAfterBlockId',
-        'settings' => 'getSettings'
+        'settings' => 'getSettings',
+        'style' => 'getStyle',
+        'dry_run' => 'getDryRun',
+        'allow_empty' => 'getAllowEmpty'
     ];
 
     /**
@@ -259,6 +277,9 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('after_block_id', $data ?? [], null);
         $this->setIfExists('settings', $data ?? [], null);
+        $this->setIfExists('style', $data ?? [], null);
+        $this->setIfExists('dry_run', $data ?? [], null);
+        $this->setIfExists('allow_empty', $data ?? [], null);
     }
 
     /**
@@ -406,6 +427,87 @@ class BlocksCreateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable settings cannot be null');
         }
         $this->container['settings'] = $settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets style
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyle|null
+     */
+    public function getStyle()
+    {
+        return $this->container['style'];
+    }
+
+    /**
+     * Sets style
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyle|null $style style
+     *
+     * @return self
+     */
+    public function setStyle($style)
+    {
+        if (is_null($style)) {
+            throw new \InvalidArgumentException('non-nullable style cannot be null');
+        }
+        $this->container['style'] = $style;
+
+        return $this;
+    }
+
+    /**
+     * Gets dry_run
+     *
+     * @return bool|null
+     */
+    public function getDryRun()
+    {
+        return $this->container['dry_run'];
+    }
+
+    /**
+     * Sets dry_run
+     *
+     * @param bool|null $dry_run Validate only: returns the settings as they would be saved, and creates nothing.
+     *
+     * @return self
+     */
+    public function setDryRun($dry_run)
+    {
+        if (is_null($dry_run)) {
+            throw new \InvalidArgumentException('non-nullable dry_run cannot be null');
+        }
+        $this->container['dry_run'] = $dry_run;
+
+        return $this;
+    }
+
+    /**
+     * Gets allow_empty
+     *
+     * @return bool|null
+     */
+    public function getAllowEmpty()
+    {
+        return $this->container['allow_empty'];
+    }
+
+    /**
+     * Sets allow_empty
+     *
+     * @param bool|null $allow_empty Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
+     *
+     * @return self
+     */
+    public function setAllowEmpty($allow_empty)
+    {
+        if (is_null($allow_empty)) {
+            throw new \InvalidArgumentException('non-nullable allow_empty cannot be null');
+        }
+        $this->container['allow_empty'] = $allow_empty;
 
         return $this;
     }

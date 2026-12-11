@@ -74,6 +74,9 @@ class PrintOnDemandApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'printOnDemandConnect' => [
+            'application/json',
+        ],
         'printOnDemandDisconnect' => [
             'application/json',
         ],
@@ -132,19 +135,325 @@ class PrintOnDemandApi
     }
 
     /**
+     * Operation printOnDemandConnect
+     *
+     * Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+     *
+     * @param  \LinkyHub\Api\Model\PrintOnDemandConnectRequest $print_on_demand_connect_request print_on_demand_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandConnect'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function printOnDemandConnect($print_on_demand_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['printOnDemandConnect'][0])
+    {
+        list($response) = $this->printOnDemandConnectWithHttpInfo($print_on_demand_connect_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation printOnDemandConnectWithHttpInfo
+     *
+     * Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+     *
+     * @param  \LinkyHub\Api\Model\PrintOnDemandConnectRequest $print_on_demand_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandConnect'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function printOnDemandConnectWithHttpInfo($print_on_demand_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['printOnDemandConnect'][0])
+    {
+        $request = $this->printOnDemandConnectRequest($print_on_demand_connect_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation printOnDemandConnectAsync
+     *
+     * Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+     *
+     * @param  \LinkyHub\Api\Model\PrintOnDemandConnectRequest $print_on_demand_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandConnect'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function printOnDemandConnectAsync($print_on_demand_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['printOnDemandConnect'][0])
+    {
+        return $this->printOnDemandConnectAsyncWithHttpInfo($print_on_demand_connect_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation printOnDemandConnectAsyncWithHttpInfo
+     *
+     * Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+     *
+     * @param  \LinkyHub\Api\Model\PrintOnDemandConnectRequest $print_on_demand_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandConnect'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function printOnDemandConnectAsyncWithHttpInfo($print_on_demand_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['printOnDemandConnect'][0])
+    {
+        $returnType = 'object';
+        $request = $this->printOnDemandConnectRequest($print_on_demand_connect_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'printOnDemandConnect'
+     *
+     * @param  \LinkyHub\Api\Model\PrintOnDemandConnectRequest $print_on_demand_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandConnect'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function printOnDemandConnectRequest($print_on_demand_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['printOnDemandConnect'][0])
+    {
+
+        // verify the required parameter 'print_on_demand_connect_request' is set
+        if ($print_on_demand_connect_request === null || (is_array($print_on_demand_connect_request) && count($print_on_demand_connect_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $print_on_demand_connect_request when calling printOnDemandConnect'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PrintOnDemandApi.printOnDemandConnect, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PrintOnDemandApi.printOnDemandConnect, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/print-on-demand';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($print_on_demand_connect_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($print_on_demand_connect_request));
+            } else {
+                $httpBody = $print_on_demand_connect_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation printOnDemandDisconnect
      *
      * Disconnect the print provider and delete the products it created.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandDisconnect'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function printOnDemandDisconnect(string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
+    public function printOnDemandDisconnect($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
     {
-        list($response) = $this->printOnDemandDisconnectWithHttpInfo($contentType);
+        list($response) = $this->printOnDemandDisconnectWithHttpInfo($idempotency_key, $contentType);
         return $response;
     }
 
@@ -153,15 +462,16 @@ class PrintOnDemandApi
      *
      * Disconnect the print provider and delete the products it created.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandDisconnect'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function printOnDemandDisconnectWithHttpInfo(string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
+    public function printOnDemandDisconnectWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
     {
-        $request = $this->printOnDemandDisconnectRequest($contentType);
+        $request = $this->printOnDemandDisconnectRequest($idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -251,14 +561,15 @@ class PrintOnDemandApi
      *
      * Disconnect the print provider and delete the products it created.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandDisconnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function printOnDemandDisconnectAsync(string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
+    public function printOnDemandDisconnectAsync($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
     {
-        return $this->printOnDemandDisconnectAsyncWithHttpInfo($contentType)
+        return $this->printOnDemandDisconnectAsyncWithHttpInfo($idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -271,15 +582,16 @@ class PrintOnDemandApi
      *
      * Disconnect the print provider and delete the products it created.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandDisconnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function printOnDemandDisconnectAsyncWithHttpInfo(string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
+    public function printOnDemandDisconnectAsyncWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
     {
         $returnType = 'object';
-        $request = $this->printOnDemandDisconnectRequest($contentType);
+        $request = $this->printOnDemandDisconnectRequest($idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -320,14 +632,22 @@ class PrintOnDemandApi
     /**
      * Create request for operation 'printOnDemandDisconnect'
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandDisconnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function printOnDemandDisconnectRequest(string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
+    public function printOnDemandDisconnectRequest($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandDisconnect'][0])
     {
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PrintOnDemandApi.printOnDemandDisconnect, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PrintOnDemandApi.printOnDemandDisconnect, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/print-on-demand';
         $formParams = [];
@@ -337,6 +657,10 @@ class PrintOnDemandApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -676,15 +1000,16 @@ class PrintOnDemandApi
      *
      * Pull the print provider’s catalogue into products, updating ones already synced.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandSync'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function printOnDemandSync(string $contentType = self::contentTypes['printOnDemandSync'][0])
+    public function printOnDemandSync($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandSync'][0])
     {
-        list($response) = $this->printOnDemandSyncWithHttpInfo($contentType);
+        list($response) = $this->printOnDemandSyncWithHttpInfo($idempotency_key, $contentType);
         return $response;
     }
 
@@ -693,15 +1018,16 @@ class PrintOnDemandApi
      *
      * Pull the print provider’s catalogue into products, updating ones already synced.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandSync'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function printOnDemandSyncWithHttpInfo(string $contentType = self::contentTypes['printOnDemandSync'][0])
+    public function printOnDemandSyncWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandSync'][0])
     {
-        $request = $this->printOnDemandSyncRequest($contentType);
+        $request = $this->printOnDemandSyncRequest($idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -791,14 +1117,15 @@ class PrintOnDemandApi
      *
      * Pull the print provider’s catalogue into products, updating ones already synced.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandSync'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function printOnDemandSyncAsync(string $contentType = self::contentTypes['printOnDemandSync'][0])
+    public function printOnDemandSyncAsync($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandSync'][0])
     {
-        return $this->printOnDemandSyncAsyncWithHttpInfo($contentType)
+        return $this->printOnDemandSyncAsyncWithHttpInfo($idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -811,15 +1138,16 @@ class PrintOnDemandApi
      *
      * Pull the print provider’s catalogue into products, updating ones already synced.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandSync'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function printOnDemandSyncAsyncWithHttpInfo(string $contentType = self::contentTypes['printOnDemandSync'][0])
+    public function printOnDemandSyncAsyncWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandSync'][0])
     {
         $returnType = 'object';
-        $request = $this->printOnDemandSyncRequest($contentType);
+        $request = $this->printOnDemandSyncRequest($idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -860,14 +1188,22 @@ class PrintOnDemandApi
     /**
      * Create request for operation 'printOnDemandSync'
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['printOnDemandSync'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function printOnDemandSyncRequest(string $contentType = self::contentTypes['printOnDemandSync'][0])
+    public function printOnDemandSyncRequest($idempotency_key = null, string $contentType = self::contentTypes['printOnDemandSync'][0])
     {
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PrintOnDemandApi.printOnDemandSync, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PrintOnDemandApi.printOnDemandSync, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/print-on-demand/sync';
         $formParams = [];
@@ -877,6 +1213,10 @@ class PrintOnDemandApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

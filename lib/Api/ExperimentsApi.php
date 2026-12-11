@@ -149,15 +149,16 @@ class ExperimentsApi
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
      *
      * @param  \LinkyHub\Api\Model\ExperimentsCreateRequest $experiments_create_request experiments_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function experimentsCreate($experiments_create_request, string $contentType = self::contentTypes['experimentsCreate'][0])
+    public function experimentsCreate($experiments_create_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsCreate'][0])
     {
-        list($response) = $this->experimentsCreateWithHttpInfo($experiments_create_request, $contentType);
+        list($response) = $this->experimentsCreateWithHttpInfo($experiments_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -167,15 +168,16 @@ class ExperimentsApi
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
      *
      * @param  \LinkyHub\Api\Model\ExperimentsCreateRequest $experiments_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function experimentsCreateWithHttpInfo($experiments_create_request, string $contentType = self::contentTypes['experimentsCreate'][0])
+    public function experimentsCreateWithHttpInfo($experiments_create_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsCreate'][0])
     {
-        $request = $this->experimentsCreateRequest($experiments_create_request, $contentType);
+        $request = $this->experimentsCreateRequest($experiments_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -266,14 +268,15 @@ class ExperimentsApi
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
      *
      * @param  \LinkyHub\Api\Model\ExperimentsCreateRequest $experiments_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsCreateAsync($experiments_create_request, string $contentType = self::contentTypes['experimentsCreate'][0])
+    public function experimentsCreateAsync($experiments_create_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsCreate'][0])
     {
-        return $this->experimentsCreateAsyncWithHttpInfo($experiments_create_request, $contentType)
+        return $this->experimentsCreateAsyncWithHttpInfo($experiments_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -287,15 +290,16 @@ class ExperimentsApi
      * Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
      *
      * @param  \LinkyHub\Api\Model\ExperimentsCreateRequest $experiments_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsCreateAsyncWithHttpInfo($experiments_create_request, string $contentType = self::contentTypes['experimentsCreate'][0])
+    public function experimentsCreateAsyncWithHttpInfo($experiments_create_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->experimentsCreateRequest($experiments_create_request, $contentType);
+        $request = $this->experimentsCreateRequest($experiments_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -337,12 +341,13 @@ class ExperimentsApi
      * Create request for operation 'experimentsCreate'
      *
      * @param  \LinkyHub\Api\Model\ExperimentsCreateRequest $experiments_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function experimentsCreateRequest($experiments_create_request, string $contentType = self::contentTypes['experimentsCreate'][0])
+    public function experimentsCreateRequest($experiments_create_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsCreate'][0])
     {
 
         // verify the required parameter 'experiments_create_request' is set
@@ -352,6 +357,13 @@ class ExperimentsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/experiments';
         $formParams = [];
@@ -361,6 +373,10 @@ class ExperimentsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -438,15 +454,16 @@ class ExperimentsApi
      * Delete a test and its numbers. The block keeps its current settings.
      *
      * @param  string $experiment_id experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function experimentsDelete($experiment_id, string $contentType = self::contentTypes['experimentsDelete'][0])
+    public function experimentsDelete($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsDelete'][0])
     {
-        list($response) = $this->experimentsDeleteWithHttpInfo($experiment_id, $contentType);
+        list($response) = $this->experimentsDeleteWithHttpInfo($experiment_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -456,15 +473,16 @@ class ExperimentsApi
      * Delete a test and its numbers. The block keeps its current settings.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function experimentsDeleteWithHttpInfo($experiment_id, string $contentType = self::contentTypes['experimentsDelete'][0])
+    public function experimentsDeleteWithHttpInfo($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsDelete'][0])
     {
-        $request = $this->experimentsDeleteRequest($experiment_id, $contentType);
+        $request = $this->experimentsDeleteRequest($experiment_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -555,14 +573,15 @@ class ExperimentsApi
      * Delete a test and its numbers. The block keeps its current settings.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsDeleteAsync($experiment_id, string $contentType = self::contentTypes['experimentsDelete'][0])
+    public function experimentsDeleteAsync($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsDelete'][0])
     {
-        return $this->experimentsDeleteAsyncWithHttpInfo($experiment_id, $contentType)
+        return $this->experimentsDeleteAsyncWithHttpInfo($experiment_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -576,15 +595,16 @@ class ExperimentsApi
      * Delete a test and its numbers. The block keeps its current settings.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsDeleteAsyncWithHttpInfo($experiment_id, string $contentType = self::contentTypes['experimentsDelete'][0])
+    public function experimentsDeleteAsyncWithHttpInfo($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->experimentsDeleteRequest($experiment_id, $contentType);
+        $request = $this->experimentsDeleteRequest($experiment_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -626,12 +646,13 @@ class ExperimentsApi
      * Create request for operation 'experimentsDelete'
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function experimentsDeleteRequest($experiment_id, string $contentType = self::contentTypes['experimentsDelete'][0])
+    public function experimentsDeleteRequest($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsDelete'][0])
     {
 
         // verify the required parameter 'experiment_id' is set
@@ -647,6 +668,13 @@ class ExperimentsApi
             throw new \InvalidArgumentException('invalid length for "$experiment_id" when calling ExperimentsApi.experimentsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/experiments/{experimentId}';
         $formParams = [];
@@ -656,6 +684,10 @@ class ExperimentsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($experiment_id !== null) {
@@ -1005,15 +1037,16 @@ class ExperimentsApi
      *
      * @param  string $experiment_id experiment_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsPromoteRequest $experiments_promote_request experiments_promote_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsPromote'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function experimentsPromote($experiment_id, $experiments_promote_request, string $contentType = self::contentTypes['experimentsPromote'][0])
+    public function experimentsPromote($experiment_id, $experiments_promote_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsPromote'][0])
     {
-        list($response) = $this->experimentsPromoteWithHttpInfo($experiment_id, $experiments_promote_request, $contentType);
+        list($response) = $this->experimentsPromoteWithHttpInfo($experiment_id, $experiments_promote_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1024,15 +1057,16 @@ class ExperimentsApi
      *
      * @param  string $experiment_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsPromoteRequest $experiments_promote_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsPromote'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function experimentsPromoteWithHttpInfo($experiment_id, $experiments_promote_request, string $contentType = self::contentTypes['experimentsPromote'][0])
+    public function experimentsPromoteWithHttpInfo($experiment_id, $experiments_promote_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsPromote'][0])
     {
-        $request = $this->experimentsPromoteRequest($experiment_id, $experiments_promote_request, $contentType);
+        $request = $this->experimentsPromoteRequest($experiment_id, $experiments_promote_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1124,14 +1158,15 @@ class ExperimentsApi
      *
      * @param  string $experiment_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsPromoteRequest $experiments_promote_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsPromote'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsPromoteAsync($experiment_id, $experiments_promote_request, string $contentType = self::contentTypes['experimentsPromote'][0])
+    public function experimentsPromoteAsync($experiment_id, $experiments_promote_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsPromote'][0])
     {
-        return $this->experimentsPromoteAsyncWithHttpInfo($experiment_id, $experiments_promote_request, $contentType)
+        return $this->experimentsPromoteAsyncWithHttpInfo($experiment_id, $experiments_promote_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1146,15 +1181,16 @@ class ExperimentsApi
      *
      * @param  string $experiment_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsPromoteRequest $experiments_promote_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsPromote'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsPromoteAsyncWithHttpInfo($experiment_id, $experiments_promote_request, string $contentType = self::contentTypes['experimentsPromote'][0])
+    public function experimentsPromoteAsyncWithHttpInfo($experiment_id, $experiments_promote_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsPromote'][0])
     {
         $returnType = 'object';
-        $request = $this->experimentsPromoteRequest($experiment_id, $experiments_promote_request, $contentType);
+        $request = $this->experimentsPromoteRequest($experiment_id, $experiments_promote_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1197,12 +1233,13 @@ class ExperimentsApi
      *
      * @param  string $experiment_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsPromoteRequest $experiments_promote_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsPromote'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function experimentsPromoteRequest($experiment_id, $experiments_promote_request, string $contentType = self::contentTypes['experimentsPromote'][0])
+    public function experimentsPromoteRequest($experiment_id, $experiments_promote_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsPromote'][0])
     {
 
         // verify the required parameter 'experiment_id' is set
@@ -1225,6 +1262,13 @@ class ExperimentsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsPromote, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsPromote, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/experiments/{experimentId}/promote';
         $formParams = [];
@@ -1234,6 +1278,10 @@ class ExperimentsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($experiment_id !== null) {
@@ -1319,15 +1367,16 @@ class ExperimentsApi
      * Start (or resume) showing the variants to visitors.
      *
      * @param  string $experiment_id experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStart'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function experimentsStart($experiment_id, string $contentType = self::contentTypes['experimentsStart'][0])
+    public function experimentsStart($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStart'][0])
     {
-        list($response) = $this->experimentsStartWithHttpInfo($experiment_id, $contentType);
+        list($response) = $this->experimentsStartWithHttpInfo($experiment_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1337,15 +1386,16 @@ class ExperimentsApi
      * Start (or resume) showing the variants to visitors.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStart'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function experimentsStartWithHttpInfo($experiment_id, string $contentType = self::contentTypes['experimentsStart'][0])
+    public function experimentsStartWithHttpInfo($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStart'][0])
     {
-        $request = $this->experimentsStartRequest($experiment_id, $contentType);
+        $request = $this->experimentsStartRequest($experiment_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1436,14 +1486,15 @@ class ExperimentsApi
      * Start (or resume) showing the variants to visitors.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStart'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsStartAsync($experiment_id, string $contentType = self::contentTypes['experimentsStart'][0])
+    public function experimentsStartAsync($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStart'][0])
     {
-        return $this->experimentsStartAsyncWithHttpInfo($experiment_id, $contentType)
+        return $this->experimentsStartAsyncWithHttpInfo($experiment_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1457,15 +1508,16 @@ class ExperimentsApi
      * Start (or resume) showing the variants to visitors.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStart'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsStartAsyncWithHttpInfo($experiment_id, string $contentType = self::contentTypes['experimentsStart'][0])
+    public function experimentsStartAsyncWithHttpInfo($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStart'][0])
     {
         $returnType = 'object';
-        $request = $this->experimentsStartRequest($experiment_id, $contentType);
+        $request = $this->experimentsStartRequest($experiment_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1507,12 +1559,13 @@ class ExperimentsApi
      * Create request for operation 'experimentsStart'
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStart'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function experimentsStartRequest($experiment_id, string $contentType = self::contentTypes['experimentsStart'][0])
+    public function experimentsStartRequest($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStart'][0])
     {
 
         // verify the required parameter 'experiment_id' is set
@@ -1528,6 +1581,13 @@ class ExperimentsApi
             throw new \InvalidArgumentException('invalid length for "$experiment_id" when calling ExperimentsApi.experimentsStart, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsStart, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsStart, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/experiments/{experimentId}/start';
         $formParams = [];
@@ -1537,6 +1597,10 @@ class ExperimentsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($experiment_id !== null) {
@@ -1615,15 +1679,16 @@ class ExperimentsApi
      * Stop the test; every visitor sees the block as it is.
      *
      * @param  string $experiment_id experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStop'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function experimentsStop($experiment_id, string $contentType = self::contentTypes['experimentsStop'][0])
+    public function experimentsStop($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStop'][0])
     {
-        list($response) = $this->experimentsStopWithHttpInfo($experiment_id, $contentType);
+        list($response) = $this->experimentsStopWithHttpInfo($experiment_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1633,15 +1698,16 @@ class ExperimentsApi
      * Stop the test; every visitor sees the block as it is.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStop'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function experimentsStopWithHttpInfo($experiment_id, string $contentType = self::contentTypes['experimentsStop'][0])
+    public function experimentsStopWithHttpInfo($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStop'][0])
     {
-        $request = $this->experimentsStopRequest($experiment_id, $contentType);
+        $request = $this->experimentsStopRequest($experiment_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1732,14 +1798,15 @@ class ExperimentsApi
      * Stop the test; every visitor sees the block as it is.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStop'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsStopAsync($experiment_id, string $contentType = self::contentTypes['experimentsStop'][0])
+    public function experimentsStopAsync($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStop'][0])
     {
-        return $this->experimentsStopAsyncWithHttpInfo($experiment_id, $contentType)
+        return $this->experimentsStopAsyncWithHttpInfo($experiment_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1753,15 +1820,16 @@ class ExperimentsApi
      * Stop the test; every visitor sees the block as it is.
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStop'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsStopAsyncWithHttpInfo($experiment_id, string $contentType = self::contentTypes['experimentsStop'][0])
+    public function experimentsStopAsyncWithHttpInfo($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStop'][0])
     {
         $returnType = 'object';
-        $request = $this->experimentsStopRequest($experiment_id, $contentType);
+        $request = $this->experimentsStopRequest($experiment_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1803,12 +1871,13 @@ class ExperimentsApi
      * Create request for operation 'experimentsStop'
      *
      * @param  string $experiment_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsStop'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function experimentsStopRequest($experiment_id, string $contentType = self::contentTypes['experimentsStop'][0])
+    public function experimentsStopRequest($experiment_id, $idempotency_key = null, string $contentType = self::contentTypes['experimentsStop'][0])
     {
 
         // verify the required parameter 'experiment_id' is set
@@ -1824,6 +1893,13 @@ class ExperimentsApi
             throw new \InvalidArgumentException('invalid length for "$experiment_id" when calling ExperimentsApi.experimentsStop, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsStop, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsStop, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/experiments/{experimentId}/stop';
         $formParams = [];
@@ -1833,6 +1909,10 @@ class ExperimentsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($experiment_id !== null) {
@@ -1912,15 +1992,16 @@ class ExperimentsApi
      *
      * @param  string $variant_id variant_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest $experiments_update_variant_request experiments_update_variant_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsUpdateVariant'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function experimentsUpdateVariant($variant_id, $experiments_update_variant_request, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
+    public function experimentsUpdateVariant($variant_id, $experiments_update_variant_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
     {
-        list($response) = $this->experimentsUpdateVariantWithHttpInfo($variant_id, $experiments_update_variant_request, $contentType);
+        list($response) = $this->experimentsUpdateVariantWithHttpInfo($variant_id, $experiments_update_variant_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1931,15 +2012,16 @@ class ExperimentsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest $experiments_update_variant_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsUpdateVariant'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function experimentsUpdateVariantWithHttpInfo($variant_id, $experiments_update_variant_request, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
+    public function experimentsUpdateVariantWithHttpInfo($variant_id, $experiments_update_variant_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
     {
-        $request = $this->experimentsUpdateVariantRequest($variant_id, $experiments_update_variant_request, $contentType);
+        $request = $this->experimentsUpdateVariantRequest($variant_id, $experiments_update_variant_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2031,14 +2113,15 @@ class ExperimentsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest $experiments_update_variant_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsUpdateVariant'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsUpdateVariantAsync($variant_id, $experiments_update_variant_request, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
+    public function experimentsUpdateVariantAsync($variant_id, $experiments_update_variant_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
     {
-        return $this->experimentsUpdateVariantAsyncWithHttpInfo($variant_id, $experiments_update_variant_request, $contentType)
+        return $this->experimentsUpdateVariantAsyncWithHttpInfo($variant_id, $experiments_update_variant_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2053,15 +2136,16 @@ class ExperimentsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest $experiments_update_variant_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsUpdateVariant'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function experimentsUpdateVariantAsyncWithHttpInfo($variant_id, $experiments_update_variant_request, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
+    public function experimentsUpdateVariantAsyncWithHttpInfo($variant_id, $experiments_update_variant_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
     {
         $returnType = 'object';
-        $request = $this->experimentsUpdateVariantRequest($variant_id, $experiments_update_variant_request, $contentType);
+        $request = $this->experimentsUpdateVariantRequest($variant_id, $experiments_update_variant_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2104,12 +2188,13 @@ class ExperimentsApi
      *
      * @param  string $variant_id (required)
      * @param  \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest $experiments_update_variant_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['experimentsUpdateVariant'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function experimentsUpdateVariantRequest($variant_id, $experiments_update_variant_request, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
+    public function experimentsUpdateVariantRequest($variant_id, $experiments_update_variant_request, $idempotency_key = null, string $contentType = self::contentTypes['experimentsUpdateVariant'][0])
     {
 
         // verify the required parameter 'variant_id' is set
@@ -2132,6 +2217,13 @@ class ExperimentsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsUpdateVariant, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ExperimentsApi.experimentsUpdateVariant, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/experiments/variants/{variantId}';
         $formParams = [];
@@ -2141,6 +2233,10 @@ class ExperimentsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($variant_id !== null) {

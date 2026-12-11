@@ -134,15 +134,16 @@ class ImportApi
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      *
      * @param  \LinkyHub\Api\Model\ImportApplyRequest $import_apply_request import_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importApply'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function importApply($import_apply_request, string $contentType = self::contentTypes['importApply'][0])
+    public function importApply($import_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['importApply'][0])
     {
-        list($response) = $this->importApplyWithHttpInfo($import_apply_request, $contentType);
+        list($response) = $this->importApplyWithHttpInfo($import_apply_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -152,15 +153,16 @@ class ImportApi
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      *
      * @param  \LinkyHub\Api\Model\ImportApplyRequest $import_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importApply'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function importApplyWithHttpInfo($import_apply_request, string $contentType = self::contentTypes['importApply'][0])
+    public function importApplyWithHttpInfo($import_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['importApply'][0])
     {
-        $request = $this->importApplyRequest($import_apply_request, $contentType);
+        $request = $this->importApplyRequest($import_apply_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -251,14 +253,15 @@ class ImportApi
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      *
      * @param  \LinkyHub\Api\Model\ImportApplyRequest $import_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importApply'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function importApplyAsync($import_apply_request, string $contentType = self::contentTypes['importApply'][0])
+    public function importApplyAsync($import_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['importApply'][0])
     {
-        return $this->importApplyAsyncWithHttpInfo($import_apply_request, $contentType)
+        return $this->importApplyAsyncWithHttpInfo($import_apply_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -272,15 +275,16 @@ class ImportApi
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      *
      * @param  \LinkyHub\Api\Model\ImportApplyRequest $import_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importApply'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function importApplyAsyncWithHttpInfo($import_apply_request, string $contentType = self::contentTypes['importApply'][0])
+    public function importApplyAsyncWithHttpInfo($import_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['importApply'][0])
     {
         $returnType = 'object';
-        $request = $this->importApplyRequest($import_apply_request, $contentType);
+        $request = $this->importApplyRequest($import_apply_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -322,12 +326,13 @@ class ImportApi
      * Create request for operation 'importApply'
      *
      * @param  \LinkyHub\Api\Model\ImportApplyRequest $import_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importApply'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function importApplyRequest($import_apply_request, string $contentType = self::contentTypes['importApply'][0])
+    public function importApplyRequest($import_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['importApply'][0])
     {
 
         // verify the required parameter 'import_apply_request' is set
@@ -337,6 +342,13 @@ class ImportApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ImportApi.importApply, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ImportApi.importApply, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/import';
         $formParams = [];
@@ -346,6 +358,10 @@ class ImportApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -423,15 +439,16 @@ class ImportApi
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      *
      * @param  \LinkyHub\Api\Model\ImportPreviewRequest $import_preview_request import_preview_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importPreview'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function importPreview($import_preview_request, string $contentType = self::contentTypes['importPreview'][0])
+    public function importPreview($import_preview_request, $idempotency_key = null, string $contentType = self::contentTypes['importPreview'][0])
     {
-        list($response) = $this->importPreviewWithHttpInfo($import_preview_request, $contentType);
+        list($response) = $this->importPreviewWithHttpInfo($import_preview_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -441,15 +458,16 @@ class ImportApi
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      *
      * @param  \LinkyHub\Api\Model\ImportPreviewRequest $import_preview_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importPreview'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function importPreviewWithHttpInfo($import_preview_request, string $contentType = self::contentTypes['importPreview'][0])
+    public function importPreviewWithHttpInfo($import_preview_request, $idempotency_key = null, string $contentType = self::contentTypes['importPreview'][0])
     {
-        $request = $this->importPreviewRequest($import_preview_request, $contentType);
+        $request = $this->importPreviewRequest($import_preview_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -540,14 +558,15 @@ class ImportApi
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      *
      * @param  \LinkyHub\Api\Model\ImportPreviewRequest $import_preview_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importPreview'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function importPreviewAsync($import_preview_request, string $contentType = self::contentTypes['importPreview'][0])
+    public function importPreviewAsync($import_preview_request, $idempotency_key = null, string $contentType = self::contentTypes['importPreview'][0])
     {
-        return $this->importPreviewAsyncWithHttpInfo($import_preview_request, $contentType)
+        return $this->importPreviewAsyncWithHttpInfo($import_preview_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -561,15 +580,16 @@ class ImportApi
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      *
      * @param  \LinkyHub\Api\Model\ImportPreviewRequest $import_preview_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importPreview'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function importPreviewAsyncWithHttpInfo($import_preview_request, string $contentType = self::contentTypes['importPreview'][0])
+    public function importPreviewAsyncWithHttpInfo($import_preview_request, $idempotency_key = null, string $contentType = self::contentTypes['importPreview'][0])
     {
         $returnType = 'object';
-        $request = $this->importPreviewRequest($import_preview_request, $contentType);
+        $request = $this->importPreviewRequest($import_preview_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -611,12 +631,13 @@ class ImportApi
      * Create request for operation 'importPreview'
      *
      * @param  \LinkyHub\Api\Model\ImportPreviewRequest $import_preview_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['importPreview'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function importPreviewRequest($import_preview_request, string $contentType = self::contentTypes['importPreview'][0])
+    public function importPreviewRequest($import_preview_request, $idempotency_key = null, string $contentType = self::contentTypes['importPreview'][0])
     {
 
         // verify the required parameter 'import_preview_request' is set
@@ -626,6 +647,13 @@ class ImportApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ImportApi.importPreview, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ImportApi.importPreview, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/import/preview';
         $formParams = [];
@@ -635,6 +663,10 @@ class ImportApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

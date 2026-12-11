@@ -12,7 +12,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `registrationsAttendance()`
 
 ```php
-registrationsAttendance($registration_id, $registrations_attendance_request): object
+registrationsAttendance($registration_id, $registrations_attendance_request, $idempotency_key): object
 ```
 
 Check someone in at the door, or undo it.
@@ -39,9 +39,10 @@ $apiInstance = new LinkyHub\Api\Api\RegistrationsApi(
 );
 $registration_id = 'registration_id_example'; // string
 $registrations_attendance_request = new \LinkyHub\Api\Model\RegistrationsAttendanceRequest(); // \LinkyHub\Api\Model\RegistrationsAttendanceRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->registrationsAttendance($registration_id, $registrations_attendance_request);
+    $result = $apiInstance->registrationsAttendance($registration_id, $registrations_attendance_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling RegistrationsApi->registrationsAttendance: ', $e->getMessage(), PHP_EOL;
@@ -54,6 +55,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **registration_id** | **string**|  | |
 | **registrations_attendance_request** | [**\LinkyHub\Api\Model\RegistrationsAttendanceRequest**](../Model/RegistrationsAttendanceRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

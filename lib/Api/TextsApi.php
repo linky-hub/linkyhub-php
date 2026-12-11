@@ -152,15 +152,16 @@ class TextsApi
      * Draft a text broadcast to the text list.
      *
      * @param  \LinkyHub\Api\Model\TextsCreateRequest $texts_create_request texts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function textsCreate($texts_create_request, string $contentType = self::contentTypes['textsCreate'][0])
+    public function textsCreate($texts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsCreate'][0])
     {
-        list($response) = $this->textsCreateWithHttpInfo($texts_create_request, $contentType);
+        list($response) = $this->textsCreateWithHttpInfo($texts_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -170,15 +171,16 @@ class TextsApi
      * Draft a text broadcast to the text list.
      *
      * @param  \LinkyHub\Api\Model\TextsCreateRequest $texts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function textsCreateWithHttpInfo($texts_create_request, string $contentType = self::contentTypes['textsCreate'][0])
+    public function textsCreateWithHttpInfo($texts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsCreate'][0])
     {
-        $request = $this->textsCreateRequest($texts_create_request, $contentType);
+        $request = $this->textsCreateRequest($texts_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -269,14 +271,15 @@ class TextsApi
      * Draft a text broadcast to the text list.
      *
      * @param  \LinkyHub\Api\Model\TextsCreateRequest $texts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsCreateAsync($texts_create_request, string $contentType = self::contentTypes['textsCreate'][0])
+    public function textsCreateAsync($texts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsCreate'][0])
     {
-        return $this->textsCreateAsyncWithHttpInfo($texts_create_request, $contentType)
+        return $this->textsCreateAsyncWithHttpInfo($texts_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -290,15 +293,16 @@ class TextsApi
      * Draft a text broadcast to the text list.
      *
      * @param  \LinkyHub\Api\Model\TextsCreateRequest $texts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsCreateAsyncWithHttpInfo($texts_create_request, string $contentType = self::contentTypes['textsCreate'][0])
+    public function textsCreateAsyncWithHttpInfo($texts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->textsCreateRequest($texts_create_request, $contentType);
+        $request = $this->textsCreateRequest($texts_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -340,12 +344,13 @@ class TextsApi
      * Create request for operation 'textsCreate'
      *
      * @param  \LinkyHub\Api\Model\TextsCreateRequest $texts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function textsCreateRequest($texts_create_request, string $contentType = self::contentTypes['textsCreate'][0])
+    public function textsCreateRequest($texts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsCreate'][0])
     {
 
         // verify the required parameter 'texts_create_request' is set
@@ -355,6 +360,13 @@ class TextsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/texts';
         $formParams = [];
@@ -364,6 +376,10 @@ class TextsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -441,15 +457,16 @@ class TextsApi
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      *
      * @param  string $text_id text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function textsDelete($text_id, string $contentType = self::contentTypes['textsDelete'][0])
+    public function textsDelete($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsDelete'][0])
     {
-        list($response) = $this->textsDeleteWithHttpInfo($text_id, $contentType);
+        list($response) = $this->textsDeleteWithHttpInfo($text_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -459,15 +476,16 @@ class TextsApi
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function textsDeleteWithHttpInfo($text_id, string $contentType = self::contentTypes['textsDelete'][0])
+    public function textsDeleteWithHttpInfo($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsDelete'][0])
     {
-        $request = $this->textsDeleteRequest($text_id, $contentType);
+        $request = $this->textsDeleteRequest($text_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -558,14 +576,15 @@ class TextsApi
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsDeleteAsync($text_id, string $contentType = self::contentTypes['textsDelete'][0])
+    public function textsDeleteAsync($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsDelete'][0])
     {
-        return $this->textsDeleteAsyncWithHttpInfo($text_id, $contentType)
+        return $this->textsDeleteAsyncWithHttpInfo($text_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -579,15 +598,16 @@ class TextsApi
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsDeleteAsyncWithHttpInfo($text_id, string $contentType = self::contentTypes['textsDelete'][0])
+    public function textsDeleteAsyncWithHttpInfo($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->textsDeleteRequest($text_id, $contentType);
+        $request = $this->textsDeleteRequest($text_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -629,12 +649,13 @@ class TextsApi
      * Create request for operation 'textsDelete'
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function textsDeleteRequest($text_id, string $contentType = self::contentTypes['textsDelete'][0])
+    public function textsDeleteRequest($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsDelete'][0])
     {
 
         // verify the required parameter 'text_id' is set
@@ -650,6 +671,13 @@ class TextsApi
             throw new \InvalidArgumentException('invalid length for "$text_id" when calling TextsApi.textsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/texts/{textId}';
         $formParams = [];
@@ -659,6 +687,10 @@ class TextsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($text_id !== null) {
@@ -1007,15 +1039,16 @@ class TextsApi
      * How many SMS segments a message takes, before anything is saved.
      *
      * @param  \LinkyHub\Api\Model\TextsMeasureRequest $texts_measure_request texts_measure_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsMeasure'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function textsMeasure($texts_measure_request, string $contentType = self::contentTypes['textsMeasure'][0])
+    public function textsMeasure($texts_measure_request, $idempotency_key = null, string $contentType = self::contentTypes['textsMeasure'][0])
     {
-        list($response) = $this->textsMeasureWithHttpInfo($texts_measure_request, $contentType);
+        list($response) = $this->textsMeasureWithHttpInfo($texts_measure_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1025,15 +1058,16 @@ class TextsApi
      * How many SMS segments a message takes, before anything is saved.
      *
      * @param  \LinkyHub\Api\Model\TextsMeasureRequest $texts_measure_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsMeasure'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function textsMeasureWithHttpInfo($texts_measure_request, string $contentType = self::contentTypes['textsMeasure'][0])
+    public function textsMeasureWithHttpInfo($texts_measure_request, $idempotency_key = null, string $contentType = self::contentTypes['textsMeasure'][0])
     {
-        $request = $this->textsMeasureRequest($texts_measure_request, $contentType);
+        $request = $this->textsMeasureRequest($texts_measure_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1124,14 +1158,15 @@ class TextsApi
      * How many SMS segments a message takes, before anything is saved.
      *
      * @param  \LinkyHub\Api\Model\TextsMeasureRequest $texts_measure_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsMeasure'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsMeasureAsync($texts_measure_request, string $contentType = self::contentTypes['textsMeasure'][0])
+    public function textsMeasureAsync($texts_measure_request, $idempotency_key = null, string $contentType = self::contentTypes['textsMeasure'][0])
     {
-        return $this->textsMeasureAsyncWithHttpInfo($texts_measure_request, $contentType)
+        return $this->textsMeasureAsyncWithHttpInfo($texts_measure_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1145,15 +1180,16 @@ class TextsApi
      * How many SMS segments a message takes, before anything is saved.
      *
      * @param  \LinkyHub\Api\Model\TextsMeasureRequest $texts_measure_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsMeasure'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsMeasureAsyncWithHttpInfo($texts_measure_request, string $contentType = self::contentTypes['textsMeasure'][0])
+    public function textsMeasureAsyncWithHttpInfo($texts_measure_request, $idempotency_key = null, string $contentType = self::contentTypes['textsMeasure'][0])
     {
         $returnType = 'object';
-        $request = $this->textsMeasureRequest($texts_measure_request, $contentType);
+        $request = $this->textsMeasureRequest($texts_measure_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1195,12 +1231,13 @@ class TextsApi
      * Create request for operation 'textsMeasure'
      *
      * @param  \LinkyHub\Api\Model\TextsMeasureRequest $texts_measure_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsMeasure'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function textsMeasureRequest($texts_measure_request, string $contentType = self::contentTypes['textsMeasure'][0])
+    public function textsMeasureRequest($texts_measure_request, $idempotency_key = null, string $contentType = self::contentTypes['textsMeasure'][0])
     {
 
         // verify the required parameter 'texts_measure_request' is set
@@ -1210,6 +1247,13 @@ class TextsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsMeasure, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsMeasure, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/texts/measure';
         $formParams = [];
@@ -1219,6 +1263,10 @@ class TextsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -1296,15 +1344,16 @@ class TextsApi
      * Send a drafted text broadcast through Hermetica.
      *
      * @param  string $text_id text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSend'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function textsSend($text_id, string $contentType = self::contentTypes['textsSend'][0])
+    public function textsSend($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsSend'][0])
     {
-        list($response) = $this->textsSendWithHttpInfo($text_id, $contentType);
+        list($response) = $this->textsSendWithHttpInfo($text_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1314,15 +1363,16 @@ class TextsApi
      * Send a drafted text broadcast through Hermetica.
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSend'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function textsSendWithHttpInfo($text_id, string $contentType = self::contentTypes['textsSend'][0])
+    public function textsSendWithHttpInfo($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsSend'][0])
     {
-        $request = $this->textsSendRequest($text_id, $contentType);
+        $request = $this->textsSendRequest($text_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1413,14 +1463,15 @@ class TextsApi
      * Send a drafted text broadcast through Hermetica.
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSend'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsSendAsync($text_id, string $contentType = self::contentTypes['textsSend'][0])
+    public function textsSendAsync($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsSend'][0])
     {
-        return $this->textsSendAsyncWithHttpInfo($text_id, $contentType)
+        return $this->textsSendAsyncWithHttpInfo($text_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1434,15 +1485,16 @@ class TextsApi
      * Send a drafted text broadcast through Hermetica.
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSend'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsSendAsyncWithHttpInfo($text_id, string $contentType = self::contentTypes['textsSend'][0])
+    public function textsSendAsyncWithHttpInfo($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsSend'][0])
     {
         $returnType = 'object';
-        $request = $this->textsSendRequest($text_id, $contentType);
+        $request = $this->textsSendRequest($text_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1484,12 +1536,13 @@ class TextsApi
      * Create request for operation 'textsSend'
      *
      * @param  string $text_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSend'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function textsSendRequest($text_id, string $contentType = self::contentTypes['textsSend'][0])
+    public function textsSendRequest($text_id, $idempotency_key = null, string $contentType = self::contentTypes['textsSend'][0])
     {
 
         // verify the required parameter 'text_id' is set
@@ -1505,6 +1558,13 @@ class TextsApi
             throw new \InvalidArgumentException('invalid length for "$text_id" when calling TextsApi.textsSend, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsSend, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsSend, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/texts/{textId}/send';
         $formParams = [];
@@ -1514,6 +1574,10 @@ class TextsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($text_id !== null) {
@@ -1592,15 +1656,16 @@ class TextsApi
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersCreateRequest $texts_subscribers_create_request texts_subscribers_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function textsSubscribersCreate($texts_subscribers_create_request, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
+    public function textsSubscribersCreate($texts_subscribers_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
     {
-        list($response) = $this->textsSubscribersCreateWithHttpInfo($texts_subscribers_create_request, $contentType);
+        list($response) = $this->textsSubscribersCreateWithHttpInfo($texts_subscribers_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1610,15 +1675,16 @@ class TextsApi
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersCreateRequest $texts_subscribers_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function textsSubscribersCreateWithHttpInfo($texts_subscribers_create_request, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
+    public function textsSubscribersCreateWithHttpInfo($texts_subscribers_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
     {
-        $request = $this->textsSubscribersCreateRequest($texts_subscribers_create_request, $contentType);
+        $request = $this->textsSubscribersCreateRequest($texts_subscribers_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1709,14 +1775,15 @@ class TextsApi
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersCreateRequest $texts_subscribers_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsSubscribersCreateAsync($texts_subscribers_create_request, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
+    public function textsSubscribersCreateAsync($texts_subscribers_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
     {
-        return $this->textsSubscribersCreateAsyncWithHttpInfo($texts_subscribers_create_request, $contentType)
+        return $this->textsSubscribersCreateAsyncWithHttpInfo($texts_subscribers_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1730,15 +1797,16 @@ class TextsApi
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersCreateRequest $texts_subscribers_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsSubscribersCreateAsyncWithHttpInfo($texts_subscribers_create_request, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
+    public function textsSubscribersCreateAsyncWithHttpInfo($texts_subscribers_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->textsSubscribersCreateRequest($texts_subscribers_create_request, $contentType);
+        $request = $this->textsSubscribersCreateRequest($texts_subscribers_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1780,12 +1848,13 @@ class TextsApi
      * Create request for operation 'textsSubscribersCreate'
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersCreateRequest $texts_subscribers_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function textsSubscribersCreateRequest($texts_subscribers_create_request, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
+    public function textsSubscribersCreateRequest($texts_subscribers_create_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersCreate'][0])
     {
 
         // verify the required parameter 'texts_subscribers_create_request' is set
@@ -1795,6 +1864,13 @@ class TextsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsSubscribersCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsSubscribersCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/texts/subscribers';
         $formParams = [];
@@ -1804,6 +1880,10 @@ class TextsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -2151,15 +2231,16 @@ class TextsApi
      * Stop texting a number. Idempotent; the consent record is kept.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersOptOutRequest $texts_subscribers_opt_out_request texts_subscribers_opt_out_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersOptOut'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function textsSubscribersOptOut($texts_subscribers_opt_out_request, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
+    public function textsSubscribersOptOut($texts_subscribers_opt_out_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
     {
-        list($response) = $this->textsSubscribersOptOutWithHttpInfo($texts_subscribers_opt_out_request, $contentType);
+        list($response) = $this->textsSubscribersOptOutWithHttpInfo($texts_subscribers_opt_out_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2169,15 +2250,16 @@ class TextsApi
      * Stop texting a number. Idempotent; the consent record is kept.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersOptOutRequest $texts_subscribers_opt_out_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersOptOut'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function textsSubscribersOptOutWithHttpInfo($texts_subscribers_opt_out_request, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
+    public function textsSubscribersOptOutWithHttpInfo($texts_subscribers_opt_out_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
     {
-        $request = $this->textsSubscribersOptOutRequest($texts_subscribers_opt_out_request, $contentType);
+        $request = $this->textsSubscribersOptOutRequest($texts_subscribers_opt_out_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2268,14 +2350,15 @@ class TextsApi
      * Stop texting a number. Idempotent; the consent record is kept.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersOptOutRequest $texts_subscribers_opt_out_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersOptOut'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsSubscribersOptOutAsync($texts_subscribers_opt_out_request, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
+    public function textsSubscribersOptOutAsync($texts_subscribers_opt_out_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
     {
-        return $this->textsSubscribersOptOutAsyncWithHttpInfo($texts_subscribers_opt_out_request, $contentType)
+        return $this->textsSubscribersOptOutAsyncWithHttpInfo($texts_subscribers_opt_out_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2289,15 +2372,16 @@ class TextsApi
      * Stop texting a number. Idempotent; the consent record is kept.
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersOptOutRequest $texts_subscribers_opt_out_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersOptOut'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function textsSubscribersOptOutAsyncWithHttpInfo($texts_subscribers_opt_out_request, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
+    public function textsSubscribersOptOutAsyncWithHttpInfo($texts_subscribers_opt_out_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
     {
         $returnType = 'object';
-        $request = $this->textsSubscribersOptOutRequest($texts_subscribers_opt_out_request, $contentType);
+        $request = $this->textsSubscribersOptOutRequest($texts_subscribers_opt_out_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2339,12 +2423,13 @@ class TextsApi
      * Create request for operation 'textsSubscribersOptOut'
      *
      * @param  \LinkyHub\Api\Model\TextsSubscribersOptOutRequest $texts_subscribers_opt_out_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['textsSubscribersOptOut'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function textsSubscribersOptOutRequest($texts_subscribers_opt_out_request, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
+    public function textsSubscribersOptOutRequest($texts_subscribers_opt_out_request, $idempotency_key = null, string $contentType = self::contentTypes['textsSubscribersOptOut'][0])
     {
 
         // verify the required parameter 'texts_subscribers_opt_out_request' is set
@@ -2354,6 +2439,13 @@ class TextsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsSubscribersOptOut, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TextsApi.textsSubscribersOptOut, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/texts/subscribers/opt-out';
         $formParams = [];
@@ -2363,6 +2455,10 @@ class TextsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

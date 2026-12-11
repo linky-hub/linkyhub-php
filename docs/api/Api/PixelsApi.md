@@ -14,7 +14,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `pixelsDelete()`
 
 ```php
-pixelsDelete($provider): object
+pixelsDelete($provider, $idempotency_key): object
 ```
 
 Remove a provider’s pixel from the page.
@@ -40,9 +40,10 @@ $apiInstance = new LinkyHub\Api\Api\PixelsApi(
     $config
 );
 $provider = 'provider_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->pixelsDelete($provider);
+    $result = $apiInstance->pixelsDelete($provider, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PixelsApi->pixelsDelete: ', $e->getMessage(), PHP_EOL;
@@ -54,6 +55,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **provider** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -133,7 +135,7 @@ This endpoint does not need any parameter.
 ## `pixelsSet()`
 
 ```php
-pixelsSet($provider, $pixels_set_request): object
+pixelsSet($provider, $pixels_set_request, $idempotency_key): object
 ```
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
@@ -160,9 +162,10 @@ $apiInstance = new LinkyHub\Api\Api\PixelsApi(
 );
 $provider = 'provider_example'; // string
 $pixels_set_request = new \LinkyHub\Api\Model\PixelsSetRequest(); // \LinkyHub\Api\Model\PixelsSetRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->pixelsSet($provider, $pixels_set_request);
+    $result = $apiInstance->pixelsSet($provider, $pixels_set_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PixelsApi->pixelsSet: ', $e->getMessage(), PHP_EOL;
@@ -175,6 +178,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **provider** | **string**|  | |
 | **pixels_set_request** | [**\LinkyHub\Api\Model\PixelsSetRequest**](../Model/PixelsSetRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

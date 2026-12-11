@@ -23,7 +23,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `appsCreate()`
 
 ```php
-appsCreate($apps_create_request): object
+appsCreate($apps_create_request, $idempotency_key): object
 ```
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
@@ -46,9 +46,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $apps_create_request = new \LinkyHub\Api\Model\AppsCreateRequest(); // \LinkyHub\Api\Model\AppsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsCreate($apps_create_request);
+    $result = $apiInstance->appsCreate($apps_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsCreate: ', $e->getMessage(), PHP_EOL;
@@ -60,6 +61,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **apps_create_request** | [**\LinkyHub\Api\Model\AppsCreateRequest**](../Model/AppsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -81,7 +83,7 @@ try {
 ## `appsDelete()`
 
 ```php
-appsDelete($app_id): object
+appsDelete($app_id, $idempotency_key): object
 ```
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
@@ -104,9 +106,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsDelete($app_id);
+    $result = $apiInstance->appsDelete($app_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsDelete: ', $e->getMessage(), PHP_EOL;
@@ -118,6 +121,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -252,7 +256,7 @@ This endpoint does not need any parameter.
 ## `appsRotateSecret()`
 
 ```php
-appsRotateSecret($app_id): object
+appsRotateSecret($app_id, $idempotency_key): object
 ```
 
 A new client secret, returned once. The old one keeps working for 24 hours.
@@ -275,9 +279,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsRotateSecret($app_id);
+    $result = $apiInstance->appsRotateSecret($app_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsRotateSecret: ', $e->getMessage(), PHP_EOL;
@@ -289,6 +294,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -310,7 +316,7 @@ try {
 ## `appsSubmit()`
 
 ```php
-appsSubmit($app_id): object
+appsSubmit($app_id, $idempotency_key): object
 ```
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
@@ -333,9 +339,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsSubmit($app_id);
+    $result = $apiInstance->appsSubmit($app_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsSubmit: ', $e->getMessage(), PHP_EOL;
@@ -347,6 +354,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -368,7 +376,7 @@ try {
 ## `appsUpdate()`
 
 ```php
-appsUpdate($app_id, $apps_update_request): object
+appsUpdate($app_id, $apps_update_request, $idempotency_key): object
 ```
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
@@ -392,9 +400,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
 );
 $app_id = 'app_id_example'; // string
 $apps_update_request = new \LinkyHub\Api\Model\AppsUpdateRequest(); // \LinkyHub\Api\Model\AppsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsUpdate($app_id, $apps_update_request);
+    $result = $apiInstance->appsUpdate($app_id, $apps_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -407,6 +416,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
 | **apps_update_request** | [**\LinkyHub\Api\Model\AppsUpdateRequest**](../Model/AppsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -428,7 +438,7 @@ try {
 ## `appsWebhookDelete()`
 
 ```php
-appsWebhookDelete($app_id): object
+appsWebhookDelete($app_id, $idempotency_key): object
 ```
 
 Remove the app’s webhook. Deliveries stop.
@@ -451,9 +461,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsWebhookDelete($app_id);
+    $result = $apiInstance->appsWebhookDelete($app_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsWebhookDelete: ', $e->getMessage(), PHP_EOL;
@@ -465,6 +476,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -544,7 +556,7 @@ try {
 ## `appsWebhookRotateSecret()`
 
 ```php
-appsWebhookRotateSecret($app_id): object
+appsWebhookRotateSecret($app_id, $idempotency_key): object
 ```
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
@@ -567,9 +579,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsWebhookRotateSecret($app_id);
+    $result = $apiInstance->appsWebhookRotateSecret($app_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsWebhookRotateSecret: ', $e->getMessage(), PHP_EOL;
@@ -581,6 +594,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -602,7 +616,7 @@ try {
 ## `appsWebhookSet()`
 
 ```php
-appsWebhookSet($app_id, $apps_webhook_set_request): object
+appsWebhookSet($app_id, $apps_webhook_set_request, $idempotency_key): object
 ```
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
@@ -626,9 +640,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
 );
 $app_id = 'app_id_example'; // string
 $apps_webhook_set_request = new \LinkyHub\Api\Model\AppsWebhookSetRequest(); // \LinkyHub\Api\Model\AppsWebhookSetRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsWebhookSet($app_id, $apps_webhook_set_request);
+    $result = $apiInstance->appsWebhookSet($app_id, $apps_webhook_set_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsWebhookSet: ', $e->getMessage(), PHP_EOL;
@@ -641,6 +656,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
 | **apps_webhook_set_request** | [**\LinkyHub\Api\Model\AppsWebhookSetRequest**](../Model/AppsWebhookSetRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -662,7 +678,7 @@ try {
 ## `appsWebhookTest()`
 
 ```php
-appsWebhookTest($app_id): object
+appsWebhookTest($app_id, $idempotency_key): object
 ```
 
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
@@ -685,9 +701,10 @@ $apiInstance = new LinkyHub\Api\Api\AppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->appsWebhookTest($app_id);
+    $result = $apiInstance->appsWebhookTest($app_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppsApi->appsWebhookTest: ', $e->getMessage(), PHP_EOL;
@@ -699,6 +716,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **app_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

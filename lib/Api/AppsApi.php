@@ -164,15 +164,16 @@ class AppsApi
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      *
      * @param  \LinkyHub\Api\Model\AppsCreateRequest $apps_create_request apps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsCreate($apps_create_request, string $contentType = self::contentTypes['appsCreate'][0])
+    public function appsCreate($apps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['appsCreate'][0])
     {
-        list($response) = $this->appsCreateWithHttpInfo($apps_create_request, $contentType);
+        list($response) = $this->appsCreateWithHttpInfo($apps_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -182,15 +183,16 @@ class AppsApi
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      *
      * @param  \LinkyHub\Api\Model\AppsCreateRequest $apps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsCreateWithHttpInfo($apps_create_request, string $contentType = self::contentTypes['appsCreate'][0])
+    public function appsCreateWithHttpInfo($apps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['appsCreate'][0])
     {
-        $request = $this->appsCreateRequest($apps_create_request, $contentType);
+        $request = $this->appsCreateRequest($apps_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -281,14 +283,15 @@ class AppsApi
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      *
      * @param  \LinkyHub\Api\Model\AppsCreateRequest $apps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsCreateAsync($apps_create_request, string $contentType = self::contentTypes['appsCreate'][0])
+    public function appsCreateAsync($apps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['appsCreate'][0])
     {
-        return $this->appsCreateAsyncWithHttpInfo($apps_create_request, $contentType)
+        return $this->appsCreateAsyncWithHttpInfo($apps_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -302,15 +305,16 @@ class AppsApi
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      *
      * @param  \LinkyHub\Api\Model\AppsCreateRequest $apps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsCreateAsyncWithHttpInfo($apps_create_request, string $contentType = self::contentTypes['appsCreate'][0])
+    public function appsCreateAsyncWithHttpInfo($apps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['appsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->appsCreateRequest($apps_create_request, $contentType);
+        $request = $this->appsCreateRequest($apps_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -352,12 +356,13 @@ class AppsApi
      * Create request for operation 'appsCreate'
      *
      * @param  \LinkyHub\Api\Model\AppsCreateRequest $apps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsCreateRequest($apps_create_request, string $contentType = self::contentTypes['appsCreate'][0])
+    public function appsCreateRequest($apps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['appsCreate'][0])
     {
 
         // verify the required parameter 'apps_create_request' is set
@@ -367,6 +372,13 @@ class AppsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps';
         $formParams = [];
@@ -376,6 +388,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -449,15 +465,16 @@ class AppsApi
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      *
      * @param  string $app_id app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsDelete($app_id, string $contentType = self::contentTypes['appsDelete'][0])
+    public function appsDelete($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsDelete'][0])
     {
-        list($response) = $this->appsDeleteWithHttpInfo($app_id, $contentType);
+        list($response) = $this->appsDeleteWithHttpInfo($app_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -467,15 +484,16 @@ class AppsApi
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsDeleteWithHttpInfo($app_id, string $contentType = self::contentTypes['appsDelete'][0])
+    public function appsDeleteWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsDelete'][0])
     {
-        $request = $this->appsDeleteRequest($app_id, $contentType);
+        $request = $this->appsDeleteRequest($app_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -566,14 +584,15 @@ class AppsApi
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsDeleteAsync($app_id, string $contentType = self::contentTypes['appsDelete'][0])
+    public function appsDeleteAsync($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsDelete'][0])
     {
-        return $this->appsDeleteAsyncWithHttpInfo($app_id, $contentType)
+        return $this->appsDeleteAsyncWithHttpInfo($app_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -587,15 +606,16 @@ class AppsApi
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsDeleteAsyncWithHttpInfo($app_id, string $contentType = self::contentTypes['appsDelete'][0])
+    public function appsDeleteAsyncWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->appsDeleteRequest($app_id, $contentType);
+        $request = $this->appsDeleteRequest($app_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -637,12 +657,13 @@ class AppsApi
      * Create request for operation 'appsDelete'
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsDeleteRequest($app_id, string $contentType = self::contentTypes['appsDelete'][0])
+    public function appsDeleteRequest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsDelete'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -658,6 +679,13 @@ class AppsApi
             throw new \InvalidArgumentException('invalid length for "$app_id" when calling AppsApi.appsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}';
         $formParams = [];
@@ -667,6 +695,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -1299,15 +1331,16 @@ class AppsApi
      * A new client secret, returned once. The old one keeps working for 24 hours.
      *
      * @param  string $app_id app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsRotateSecret'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsRotateSecret($app_id, string $contentType = self::contentTypes['appsRotateSecret'][0])
+    public function appsRotateSecret($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsRotateSecret'][0])
     {
-        list($response) = $this->appsRotateSecretWithHttpInfo($app_id, $contentType);
+        list($response) = $this->appsRotateSecretWithHttpInfo($app_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1317,15 +1350,16 @@ class AppsApi
      * A new client secret, returned once. The old one keeps working for 24 hours.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsRotateSecret'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsRotateSecretWithHttpInfo($app_id, string $contentType = self::contentTypes['appsRotateSecret'][0])
+    public function appsRotateSecretWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsRotateSecret'][0])
     {
-        $request = $this->appsRotateSecretRequest($app_id, $contentType);
+        $request = $this->appsRotateSecretRequest($app_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1416,14 +1450,15 @@ class AppsApi
      * A new client secret, returned once. The old one keeps working for 24 hours.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsRotateSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsRotateSecretAsync($app_id, string $contentType = self::contentTypes['appsRotateSecret'][0])
+    public function appsRotateSecretAsync($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsRotateSecret'][0])
     {
-        return $this->appsRotateSecretAsyncWithHttpInfo($app_id, $contentType)
+        return $this->appsRotateSecretAsyncWithHttpInfo($app_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1437,15 +1472,16 @@ class AppsApi
      * A new client secret, returned once. The old one keeps working for 24 hours.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsRotateSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsRotateSecretAsyncWithHttpInfo($app_id, string $contentType = self::contentTypes['appsRotateSecret'][0])
+    public function appsRotateSecretAsyncWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsRotateSecret'][0])
     {
         $returnType = 'object';
-        $request = $this->appsRotateSecretRequest($app_id, $contentType);
+        $request = $this->appsRotateSecretRequest($app_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1487,12 +1523,13 @@ class AppsApi
      * Create request for operation 'appsRotateSecret'
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsRotateSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsRotateSecretRequest($app_id, string $contentType = self::contentTypes['appsRotateSecret'][0])
+    public function appsRotateSecretRequest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsRotateSecret'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -1508,6 +1545,13 @@ class AppsApi
             throw new \InvalidArgumentException('invalid length for "$app_id" when calling AppsApi.appsRotateSecret, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsRotateSecret, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsRotateSecret, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}/rotate-secret';
         $formParams = [];
@@ -1517,6 +1561,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -1591,15 +1639,16 @@ class AppsApi
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      *
      * @param  string $app_id app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsSubmit'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsSubmit($app_id, string $contentType = self::contentTypes['appsSubmit'][0])
+    public function appsSubmit($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsSubmit'][0])
     {
-        list($response) = $this->appsSubmitWithHttpInfo($app_id, $contentType);
+        list($response) = $this->appsSubmitWithHttpInfo($app_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1609,15 +1658,16 @@ class AppsApi
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsSubmit'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsSubmitWithHttpInfo($app_id, string $contentType = self::contentTypes['appsSubmit'][0])
+    public function appsSubmitWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsSubmit'][0])
     {
-        $request = $this->appsSubmitRequest($app_id, $contentType);
+        $request = $this->appsSubmitRequest($app_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1708,14 +1758,15 @@ class AppsApi
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsSubmit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsSubmitAsync($app_id, string $contentType = self::contentTypes['appsSubmit'][0])
+    public function appsSubmitAsync($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsSubmit'][0])
     {
-        return $this->appsSubmitAsyncWithHttpInfo($app_id, $contentType)
+        return $this->appsSubmitAsyncWithHttpInfo($app_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1729,15 +1780,16 @@ class AppsApi
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsSubmit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsSubmitAsyncWithHttpInfo($app_id, string $contentType = self::contentTypes['appsSubmit'][0])
+    public function appsSubmitAsyncWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsSubmit'][0])
     {
         $returnType = 'object';
-        $request = $this->appsSubmitRequest($app_id, $contentType);
+        $request = $this->appsSubmitRequest($app_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1779,12 +1831,13 @@ class AppsApi
      * Create request for operation 'appsSubmit'
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsSubmit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsSubmitRequest($app_id, string $contentType = self::contentTypes['appsSubmit'][0])
+    public function appsSubmitRequest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsSubmit'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -1800,6 +1853,13 @@ class AppsApi
             throw new \InvalidArgumentException('invalid length for "$app_id" when calling AppsApi.appsSubmit, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsSubmit, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsSubmit, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}/submit';
         $formParams = [];
@@ -1809,6 +1869,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -1884,15 +1948,16 @@ class AppsApi
      *
      * @param  string $app_id app_id (required)
      * @param  \LinkyHub\Api\Model\AppsUpdateRequest $apps_update_request apps_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsUpdate($app_id, $apps_update_request, string $contentType = self::contentTypes['appsUpdate'][0])
+    public function appsUpdate($app_id, $apps_update_request, $idempotency_key = null, string $contentType = self::contentTypes['appsUpdate'][0])
     {
-        list($response) = $this->appsUpdateWithHttpInfo($app_id, $apps_update_request, $contentType);
+        list($response) = $this->appsUpdateWithHttpInfo($app_id, $apps_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1903,15 +1968,16 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsUpdateRequest $apps_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsUpdateWithHttpInfo($app_id, $apps_update_request, string $contentType = self::contentTypes['appsUpdate'][0])
+    public function appsUpdateWithHttpInfo($app_id, $apps_update_request, $idempotency_key = null, string $contentType = self::contentTypes['appsUpdate'][0])
     {
-        $request = $this->appsUpdateRequest($app_id, $apps_update_request, $contentType);
+        $request = $this->appsUpdateRequest($app_id, $apps_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2003,14 +2069,15 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsUpdateRequest $apps_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsUpdateAsync($app_id, $apps_update_request, string $contentType = self::contentTypes['appsUpdate'][0])
+    public function appsUpdateAsync($app_id, $apps_update_request, $idempotency_key = null, string $contentType = self::contentTypes['appsUpdate'][0])
     {
-        return $this->appsUpdateAsyncWithHttpInfo($app_id, $apps_update_request, $contentType)
+        return $this->appsUpdateAsyncWithHttpInfo($app_id, $apps_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2025,15 +2092,16 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsUpdateRequest $apps_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsUpdateAsyncWithHttpInfo($app_id, $apps_update_request, string $contentType = self::contentTypes['appsUpdate'][0])
+    public function appsUpdateAsyncWithHttpInfo($app_id, $apps_update_request, $idempotency_key = null, string $contentType = self::contentTypes['appsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->appsUpdateRequest($app_id, $apps_update_request, $contentType);
+        $request = $this->appsUpdateRequest($app_id, $apps_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2076,12 +2144,13 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsUpdateRequest $apps_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsUpdateRequest($app_id, $apps_update_request, string $contentType = self::contentTypes['appsUpdate'][0])
+    public function appsUpdateRequest($app_id, $apps_update_request, $idempotency_key = null, string $contentType = self::contentTypes['appsUpdate'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -2104,6 +2173,13 @@ class AppsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}';
         $formParams = [];
@@ -2113,6 +2189,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -2194,15 +2274,16 @@ class AppsApi
      * Remove the app’s webhook. Deliveries stop.
      *
      * @param  string $app_id app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsWebhookDelete($app_id, string $contentType = self::contentTypes['appsWebhookDelete'][0])
+    public function appsWebhookDelete($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookDelete'][0])
     {
-        list($response) = $this->appsWebhookDeleteWithHttpInfo($app_id, $contentType);
+        list($response) = $this->appsWebhookDeleteWithHttpInfo($app_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2212,15 +2293,16 @@ class AppsApi
      * Remove the app’s webhook. Deliveries stop.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsWebhookDeleteWithHttpInfo($app_id, string $contentType = self::contentTypes['appsWebhookDelete'][0])
+    public function appsWebhookDeleteWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookDelete'][0])
     {
-        $request = $this->appsWebhookDeleteRequest($app_id, $contentType);
+        $request = $this->appsWebhookDeleteRequest($app_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2311,14 +2393,15 @@ class AppsApi
      * Remove the app’s webhook. Deliveries stop.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookDeleteAsync($app_id, string $contentType = self::contentTypes['appsWebhookDelete'][0])
+    public function appsWebhookDeleteAsync($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookDelete'][0])
     {
-        return $this->appsWebhookDeleteAsyncWithHttpInfo($app_id, $contentType)
+        return $this->appsWebhookDeleteAsyncWithHttpInfo($app_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2332,15 +2415,16 @@ class AppsApi
      * Remove the app’s webhook. Deliveries stop.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookDeleteAsyncWithHttpInfo($app_id, string $contentType = self::contentTypes['appsWebhookDelete'][0])
+    public function appsWebhookDeleteAsyncWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->appsWebhookDeleteRequest($app_id, $contentType);
+        $request = $this->appsWebhookDeleteRequest($app_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2382,12 +2466,13 @@ class AppsApi
      * Create request for operation 'appsWebhookDelete'
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsWebhookDeleteRequest($app_id, string $contentType = self::contentTypes['appsWebhookDelete'][0])
+    public function appsWebhookDeleteRequest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookDelete'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -2403,6 +2488,13 @@ class AppsApi
             throw new \InvalidArgumentException('invalid length for "$app_id" when calling AppsApi.appsWebhookDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}/webhook';
         $formParams = [];
@@ -2412,6 +2504,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -2778,15 +2874,16 @@ class AppsApi
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      *
      * @param  string $app_id app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookRotateSecret'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsWebhookRotateSecret($app_id, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
+    public function appsWebhookRotateSecret($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
     {
-        list($response) = $this->appsWebhookRotateSecretWithHttpInfo($app_id, $contentType);
+        list($response) = $this->appsWebhookRotateSecretWithHttpInfo($app_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2796,15 +2893,16 @@ class AppsApi
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookRotateSecret'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsWebhookRotateSecretWithHttpInfo($app_id, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
+    public function appsWebhookRotateSecretWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
     {
-        $request = $this->appsWebhookRotateSecretRequest($app_id, $contentType);
+        $request = $this->appsWebhookRotateSecretRequest($app_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2895,14 +2993,15 @@ class AppsApi
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookRotateSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookRotateSecretAsync($app_id, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
+    public function appsWebhookRotateSecretAsync($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
     {
-        return $this->appsWebhookRotateSecretAsyncWithHttpInfo($app_id, $contentType)
+        return $this->appsWebhookRotateSecretAsyncWithHttpInfo($app_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2916,15 +3015,16 @@ class AppsApi
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookRotateSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookRotateSecretAsyncWithHttpInfo($app_id, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
+    public function appsWebhookRotateSecretAsyncWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
     {
         $returnType = 'object';
-        $request = $this->appsWebhookRotateSecretRequest($app_id, $contentType);
+        $request = $this->appsWebhookRotateSecretRequest($app_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2966,12 +3066,13 @@ class AppsApi
      * Create request for operation 'appsWebhookRotateSecret'
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookRotateSecret'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsWebhookRotateSecretRequest($app_id, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
+    public function appsWebhookRotateSecretRequest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookRotateSecret'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -2987,6 +3088,13 @@ class AppsApi
             throw new \InvalidArgumentException('invalid length for "$app_id" when calling AppsApi.appsWebhookRotateSecret, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookRotateSecret, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookRotateSecret, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}/webhook/rotate-secret';
         $formParams = [];
@@ -2996,6 +3104,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -3071,15 +3183,16 @@ class AppsApi
      *
      * @param  string $app_id app_id (required)
      * @param  \LinkyHub\Api\Model\AppsWebhookSetRequest $apps_webhook_set_request apps_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookSet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsWebhookSet($app_id, $apps_webhook_set_request, string $contentType = self::contentTypes['appsWebhookSet'][0])
+    public function appsWebhookSet($app_id, $apps_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookSet'][0])
     {
-        list($response) = $this->appsWebhookSetWithHttpInfo($app_id, $apps_webhook_set_request, $contentType);
+        list($response) = $this->appsWebhookSetWithHttpInfo($app_id, $apps_webhook_set_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -3090,15 +3203,16 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsWebhookSetRequest $apps_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookSet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsWebhookSetWithHttpInfo($app_id, $apps_webhook_set_request, string $contentType = self::contentTypes['appsWebhookSet'][0])
+    public function appsWebhookSetWithHttpInfo($app_id, $apps_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookSet'][0])
     {
-        $request = $this->appsWebhookSetRequest($app_id, $apps_webhook_set_request, $contentType);
+        $request = $this->appsWebhookSetRequest($app_id, $apps_webhook_set_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3190,14 +3304,15 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsWebhookSetRequest $apps_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookSetAsync($app_id, $apps_webhook_set_request, string $contentType = self::contentTypes['appsWebhookSet'][0])
+    public function appsWebhookSetAsync($app_id, $apps_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookSet'][0])
     {
-        return $this->appsWebhookSetAsyncWithHttpInfo($app_id, $apps_webhook_set_request, $contentType)
+        return $this->appsWebhookSetAsyncWithHttpInfo($app_id, $apps_webhook_set_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3212,15 +3327,16 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsWebhookSetRequest $apps_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookSetAsyncWithHttpInfo($app_id, $apps_webhook_set_request, string $contentType = self::contentTypes['appsWebhookSet'][0])
+    public function appsWebhookSetAsyncWithHttpInfo($app_id, $apps_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookSet'][0])
     {
         $returnType = 'object';
-        $request = $this->appsWebhookSetRequest($app_id, $apps_webhook_set_request, $contentType);
+        $request = $this->appsWebhookSetRequest($app_id, $apps_webhook_set_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3263,12 +3379,13 @@ class AppsApi
      *
      * @param  string $app_id (required)
      * @param  \LinkyHub\Api\Model\AppsWebhookSetRequest $apps_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsWebhookSetRequest($app_id, $apps_webhook_set_request, string $contentType = self::contentTypes['appsWebhookSet'][0])
+    public function appsWebhookSetRequest($app_id, $apps_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookSet'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -3291,6 +3408,13 @@ class AppsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookSet, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookSet, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}/webhook';
         $formParams = [];
@@ -3300,6 +3424,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {
@@ -3381,15 +3509,16 @@ class AppsApi
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      *
      * @param  string $app_id app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookTest'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function appsWebhookTest($app_id, string $contentType = self::contentTypes['appsWebhookTest'][0])
+    public function appsWebhookTest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookTest'][0])
     {
-        list($response) = $this->appsWebhookTestWithHttpInfo($app_id, $contentType);
+        list($response) = $this->appsWebhookTestWithHttpInfo($app_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -3399,15 +3528,16 @@ class AppsApi
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookTest'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function appsWebhookTestWithHttpInfo($app_id, string $contentType = self::contentTypes['appsWebhookTest'][0])
+    public function appsWebhookTestWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookTest'][0])
     {
-        $request = $this->appsWebhookTestRequest($app_id, $contentType);
+        $request = $this->appsWebhookTestRequest($app_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3498,14 +3628,15 @@ class AppsApi
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookTestAsync($app_id, string $contentType = self::contentTypes['appsWebhookTest'][0])
+    public function appsWebhookTestAsync($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookTest'][0])
     {
-        return $this->appsWebhookTestAsyncWithHttpInfo($app_id, $contentType)
+        return $this->appsWebhookTestAsyncWithHttpInfo($app_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3519,15 +3650,16 @@ class AppsApi
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function appsWebhookTestAsyncWithHttpInfo($app_id, string $contentType = self::contentTypes['appsWebhookTest'][0])
+    public function appsWebhookTestAsyncWithHttpInfo($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookTest'][0])
     {
         $returnType = 'object';
-        $request = $this->appsWebhookTestRequest($app_id, $contentType);
+        $request = $this->appsWebhookTestRequest($app_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3569,12 +3701,13 @@ class AppsApi
      * Create request for operation 'appsWebhookTest'
      *
      * @param  string $app_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['appsWebhookTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function appsWebhookTestRequest($app_id, string $contentType = self::contentTypes['appsWebhookTest'][0])
+    public function appsWebhookTestRequest($app_id, $idempotency_key = null, string $contentType = self::contentTypes['appsWebhookTest'][0])
     {
 
         // verify the required parameter 'app_id' is set
@@ -3590,6 +3723,13 @@ class AppsApi
             throw new \InvalidArgumentException('invalid length for "$app_id" when calling AppsApi.appsWebhookTest, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookTest, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AppsApi.appsWebhookTest, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/apps/{appId}/webhook/test';
         $formParams = [];
@@ -3599,6 +3739,10 @@ class AppsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($app_id !== null) {

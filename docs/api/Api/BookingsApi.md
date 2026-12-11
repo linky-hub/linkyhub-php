@@ -72,7 +72,7 @@ This endpoint does not need any parameter.
 ## `bookingsAvailabilitySet()`
 
 ```php
-bookingsAvailabilitySet($bookings_availability_set_request): object
+bookingsAvailabilitySet($bookings_availability_set_request, $idempotency_key): object
 ```
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
@@ -98,9 +98,10 @@ $apiInstance = new LinkyHub\Api\Api\BookingsApi(
     $config
 );
 $bookings_availability_set_request = new \LinkyHub\Api\Model\BookingsAvailabilitySetRequest(); // \LinkyHub\Api\Model\BookingsAvailabilitySetRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->bookingsAvailabilitySet($bookings_availability_set_request);
+    $result = $apiInstance->bookingsAvailabilitySet($bookings_availability_set_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BookingsApi->bookingsAvailabilitySet: ', $e->getMessage(), PHP_EOL;
@@ -112,6 +113,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **bookings_availability_set_request** | [**\LinkyHub\Api\Model\BookingsAvailabilitySetRequest**](../Model/BookingsAvailabilitySetRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -464,15 +464,16 @@ class TeamsApi
      *
      * @param  string $team_id team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsBrandingUpdateRequest $teams_branding_update_request teams_branding_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsBrandingUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsBrandingUpdate($team_id, $teams_branding_update_request, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
+    public function teamsBrandingUpdate($team_id, $teams_branding_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
     {
-        list($response) = $this->teamsBrandingUpdateWithHttpInfo($team_id, $teams_branding_update_request, $contentType);
+        list($response) = $this->teamsBrandingUpdateWithHttpInfo($team_id, $teams_branding_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -483,15 +484,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsBrandingUpdateRequest $teams_branding_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsBrandingUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsBrandingUpdateWithHttpInfo($team_id, $teams_branding_update_request, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
+    public function teamsBrandingUpdateWithHttpInfo($team_id, $teams_branding_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
     {
-        $request = $this->teamsBrandingUpdateRequest($team_id, $teams_branding_update_request, $contentType);
+        $request = $this->teamsBrandingUpdateRequest($team_id, $teams_branding_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -583,14 +585,15 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsBrandingUpdateRequest $teams_branding_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsBrandingUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsBrandingUpdateAsync($team_id, $teams_branding_update_request, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
+    public function teamsBrandingUpdateAsync($team_id, $teams_branding_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
     {
-        return $this->teamsBrandingUpdateAsyncWithHttpInfo($team_id, $teams_branding_update_request, $contentType)
+        return $this->teamsBrandingUpdateAsyncWithHttpInfo($team_id, $teams_branding_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -605,15 +608,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsBrandingUpdateRequest $teams_branding_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsBrandingUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsBrandingUpdateAsyncWithHttpInfo($team_id, $teams_branding_update_request, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
+    public function teamsBrandingUpdateAsyncWithHttpInfo($team_id, $teams_branding_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsBrandingUpdateRequest($team_id, $teams_branding_update_request, $contentType);
+        $request = $this->teamsBrandingUpdateRequest($team_id, $teams_branding_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -656,12 +660,13 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsBrandingUpdateRequest $teams_branding_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsBrandingUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsBrandingUpdateRequest($team_id, $teams_branding_update_request, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
+    public function teamsBrandingUpdateRequest($team_id, $teams_branding_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsBrandingUpdate'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -684,6 +689,13 @@ class TeamsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsBrandingUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsBrandingUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}/branding';
         $formParams = [];
@@ -693,6 +705,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -778,15 +794,16 @@ class TeamsApi
      * Create a team, owned by the creator (Business).
      *
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsCreate($teams_create_request, string $contentType = self::contentTypes['teamsCreate'][0])
+    public function teamsCreate($teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsCreate'][0])
     {
-        list($response) = $this->teamsCreateWithHttpInfo($teams_create_request, $contentType);
+        list($response) = $this->teamsCreateWithHttpInfo($teams_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -796,15 +813,16 @@ class TeamsApi
      * Create a team, owned by the creator (Business).
      *
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsCreateWithHttpInfo($teams_create_request, string $contentType = self::contentTypes['teamsCreate'][0])
+    public function teamsCreateWithHttpInfo($teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsCreate'][0])
     {
-        $request = $this->teamsCreateRequest($teams_create_request, $contentType);
+        $request = $this->teamsCreateRequest($teams_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -895,14 +913,15 @@ class TeamsApi
      * Create a team, owned by the creator (Business).
      *
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsCreateAsync($teams_create_request, string $contentType = self::contentTypes['teamsCreate'][0])
+    public function teamsCreateAsync($teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsCreate'][0])
     {
-        return $this->teamsCreateAsyncWithHttpInfo($teams_create_request, $contentType)
+        return $this->teamsCreateAsyncWithHttpInfo($teams_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -916,15 +935,16 @@ class TeamsApi
      * Create a team, owned by the creator (Business).
      *
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsCreateAsyncWithHttpInfo($teams_create_request, string $contentType = self::contentTypes['teamsCreate'][0])
+    public function teamsCreateAsyncWithHttpInfo($teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsCreateRequest($teams_create_request, $contentType);
+        $request = $this->teamsCreateRequest($teams_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -966,12 +986,13 @@ class TeamsApi
      * Create request for operation 'teamsCreate'
      *
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsCreateRequest($teams_create_request, string $contentType = self::contentTypes['teamsCreate'][0])
+    public function teamsCreateRequest($teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsCreate'][0])
     {
 
         // verify the required parameter 'teams_create_request' is set
@@ -981,6 +1002,13 @@ class TeamsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams';
         $formParams = [];
@@ -990,6 +1018,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -1067,15 +1099,16 @@ class TeamsApi
      * Delete a team. Its profiles survive, detached from it.
      *
      * @param  string $team_id team_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsDelete($team_id, string $contentType = self::contentTypes['teamsDelete'][0])
+    public function teamsDelete($team_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsDelete'][0])
     {
-        list($response) = $this->teamsDeleteWithHttpInfo($team_id, $contentType);
+        list($response) = $this->teamsDeleteWithHttpInfo($team_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1085,15 +1118,16 @@ class TeamsApi
      * Delete a team. Its profiles survive, detached from it.
      *
      * @param  string $team_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsDeleteWithHttpInfo($team_id, string $contentType = self::contentTypes['teamsDelete'][0])
+    public function teamsDeleteWithHttpInfo($team_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsDelete'][0])
     {
-        $request = $this->teamsDeleteRequest($team_id, $contentType);
+        $request = $this->teamsDeleteRequest($team_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1184,14 +1218,15 @@ class TeamsApi
      * Delete a team. Its profiles survive, detached from it.
      *
      * @param  string $team_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsDeleteAsync($team_id, string $contentType = self::contentTypes['teamsDelete'][0])
+    public function teamsDeleteAsync($team_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsDelete'][0])
     {
-        return $this->teamsDeleteAsyncWithHttpInfo($team_id, $contentType)
+        return $this->teamsDeleteAsyncWithHttpInfo($team_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1205,15 +1240,16 @@ class TeamsApi
      * Delete a team. Its profiles survive, detached from it.
      *
      * @param  string $team_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsDeleteAsyncWithHttpInfo($team_id, string $contentType = self::contentTypes['teamsDelete'][0])
+    public function teamsDeleteAsyncWithHttpInfo($team_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsDeleteRequest($team_id, $contentType);
+        $request = $this->teamsDeleteRequest($team_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1255,12 +1291,13 @@ class TeamsApi
      * Create request for operation 'teamsDelete'
      *
      * @param  string $team_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsDeleteRequest($team_id, string $contentType = self::contentTypes['teamsDelete'][0])
+    public function teamsDeleteRequest($team_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsDelete'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -1276,6 +1313,13 @@ class TeamsApi
             throw new \InvalidArgumentException('invalid length for "$team_id" when calling TeamsApi.teamsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}';
         $formParams = [];
@@ -1285,6 +1329,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -1660,15 +1708,16 @@ class TeamsApi
      *
      * @param  string $team_id team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsInvitesCreateRequest $teams_invites_create_request teams_invites_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsInvitesCreate($team_id, $teams_invites_create_request, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
+    public function teamsInvitesCreate($team_id, $teams_invites_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
     {
-        list($response) = $this->teamsInvitesCreateWithHttpInfo($team_id, $teams_invites_create_request, $contentType);
+        list($response) = $this->teamsInvitesCreateWithHttpInfo($team_id, $teams_invites_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1679,15 +1728,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsInvitesCreateRequest $teams_invites_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsInvitesCreateWithHttpInfo($team_id, $teams_invites_create_request, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
+    public function teamsInvitesCreateWithHttpInfo($team_id, $teams_invites_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
     {
-        $request = $this->teamsInvitesCreateRequest($team_id, $teams_invites_create_request, $contentType);
+        $request = $this->teamsInvitesCreateRequest($team_id, $teams_invites_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1779,14 +1829,15 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsInvitesCreateRequest $teams_invites_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsInvitesCreateAsync($team_id, $teams_invites_create_request, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
+    public function teamsInvitesCreateAsync($team_id, $teams_invites_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
     {
-        return $this->teamsInvitesCreateAsyncWithHttpInfo($team_id, $teams_invites_create_request, $contentType)
+        return $this->teamsInvitesCreateAsyncWithHttpInfo($team_id, $teams_invites_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1801,15 +1852,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsInvitesCreateRequest $teams_invites_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsInvitesCreateAsyncWithHttpInfo($team_id, $teams_invites_create_request, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
+    public function teamsInvitesCreateAsyncWithHttpInfo($team_id, $teams_invites_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsInvitesCreateRequest($team_id, $teams_invites_create_request, $contentType);
+        $request = $this->teamsInvitesCreateRequest($team_id, $teams_invites_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1852,12 +1904,13 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsInvitesCreateRequest $teams_invites_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsInvitesCreateRequest($team_id, $teams_invites_create_request, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
+    public function teamsInvitesCreateRequest($team_id, $teams_invites_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesCreate'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -1880,6 +1933,13 @@ class TeamsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsInvitesCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsInvitesCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}/invites';
         $formParams = [];
@@ -1889,6 +1949,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -1975,15 +2039,16 @@ class TeamsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $invite_id invite_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsInvitesDelete($team_id, $invite_id, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
+    public function teamsInvitesDelete($team_id, $invite_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
     {
-        list($response) = $this->teamsInvitesDeleteWithHttpInfo($team_id, $invite_id, $contentType);
+        list($response) = $this->teamsInvitesDeleteWithHttpInfo($team_id, $invite_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1994,15 +2059,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $invite_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsInvitesDeleteWithHttpInfo($team_id, $invite_id, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
+    public function teamsInvitesDeleteWithHttpInfo($team_id, $invite_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
     {
-        $request = $this->teamsInvitesDeleteRequest($team_id, $invite_id, $contentType);
+        $request = $this->teamsInvitesDeleteRequest($team_id, $invite_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2094,14 +2160,15 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $invite_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsInvitesDeleteAsync($team_id, $invite_id, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
+    public function teamsInvitesDeleteAsync($team_id, $invite_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
     {
-        return $this->teamsInvitesDeleteAsyncWithHttpInfo($team_id, $invite_id, $contentType)
+        return $this->teamsInvitesDeleteAsyncWithHttpInfo($team_id, $invite_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2116,15 +2183,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $invite_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsInvitesDeleteAsyncWithHttpInfo($team_id, $invite_id, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
+    public function teamsInvitesDeleteAsyncWithHttpInfo($team_id, $invite_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsInvitesDeleteRequest($team_id, $invite_id, $contentType);
+        $request = $this->teamsInvitesDeleteRequest($team_id, $invite_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2167,12 +2235,13 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $invite_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsInvitesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsInvitesDeleteRequest($team_id, $invite_id, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
+    public function teamsInvitesDeleteRequest($team_id, $invite_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsInvitesDelete'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -2201,6 +2270,13 @@ class TeamsApi
             throw new \InvalidArgumentException('invalid length for "$invite_id" when calling TeamsApi.teamsInvitesDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsInvitesDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsInvitesDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}/invites/{inviteId}';
         $formParams = [];
@@ -2210,6 +2286,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -2567,15 +2647,16 @@ class TeamsApi
      *
      * @param  string $team_id team_id (required)
      * @param  string $member_user_id member_user_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsMembersDelete($team_id, $member_user_id, string $contentType = self::contentTypes['teamsMembersDelete'][0])
+    public function teamsMembersDelete($team_id, $member_user_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersDelete'][0])
     {
-        list($response) = $this->teamsMembersDeleteWithHttpInfo($team_id, $member_user_id, $contentType);
+        list($response) = $this->teamsMembersDeleteWithHttpInfo($team_id, $member_user_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2586,15 +2667,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsMembersDeleteWithHttpInfo($team_id, $member_user_id, string $contentType = self::contentTypes['teamsMembersDelete'][0])
+    public function teamsMembersDeleteWithHttpInfo($team_id, $member_user_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersDelete'][0])
     {
-        $request = $this->teamsMembersDeleteRequest($team_id, $member_user_id, $contentType);
+        $request = $this->teamsMembersDeleteRequest($team_id, $member_user_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2686,14 +2768,15 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsMembersDeleteAsync($team_id, $member_user_id, string $contentType = self::contentTypes['teamsMembersDelete'][0])
+    public function teamsMembersDeleteAsync($team_id, $member_user_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersDelete'][0])
     {
-        return $this->teamsMembersDeleteAsyncWithHttpInfo($team_id, $member_user_id, $contentType)
+        return $this->teamsMembersDeleteAsyncWithHttpInfo($team_id, $member_user_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2708,15 +2791,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsMembersDeleteAsyncWithHttpInfo($team_id, $member_user_id, string $contentType = self::contentTypes['teamsMembersDelete'][0])
+    public function teamsMembersDeleteAsyncWithHttpInfo($team_id, $member_user_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsMembersDeleteRequest($team_id, $member_user_id, $contentType);
+        $request = $this->teamsMembersDeleteRequest($team_id, $member_user_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2759,12 +2843,13 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsMembersDeleteRequest($team_id, $member_user_id, string $contentType = self::contentTypes['teamsMembersDelete'][0])
+    public function teamsMembersDeleteRequest($team_id, $member_user_id, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersDelete'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -2793,6 +2878,13 @@ class TeamsApi
             throw new \InvalidArgumentException('invalid length for "$member_user_id" when calling TeamsApi.teamsMembersDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsMembersDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsMembersDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}/members/{memberUserId}';
         $formParams = [];
@@ -2802,6 +2894,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -2890,15 +2986,16 @@ class TeamsApi
      * @param  string $team_id team_id (required)
      * @param  string $member_user_id member_user_id (required)
      * @param  \LinkyHub\Api\Model\TeamsMembersUpdateRequest $teams_members_update_request teams_members_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsMembersUpdate($team_id, $member_user_id, $teams_members_update_request, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
+    public function teamsMembersUpdate($team_id, $member_user_id, $teams_members_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
     {
-        list($response) = $this->teamsMembersUpdateWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, $contentType);
+        list($response) = $this->teamsMembersUpdateWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2910,15 +3007,16 @@ class TeamsApi
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
      * @param  \LinkyHub\Api\Model\TeamsMembersUpdateRequest $teams_members_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsMembersUpdateWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
+    public function teamsMembersUpdateWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
     {
-        $request = $this->teamsMembersUpdateRequest($team_id, $member_user_id, $teams_members_update_request, $contentType);
+        $request = $this->teamsMembersUpdateRequest($team_id, $member_user_id, $teams_members_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3011,14 +3109,15 @@ class TeamsApi
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
      * @param  \LinkyHub\Api\Model\TeamsMembersUpdateRequest $teams_members_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsMembersUpdateAsync($team_id, $member_user_id, $teams_members_update_request, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
+    public function teamsMembersUpdateAsync($team_id, $member_user_id, $teams_members_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
     {
-        return $this->teamsMembersUpdateAsyncWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, $contentType)
+        return $this->teamsMembersUpdateAsyncWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3034,15 +3133,16 @@ class TeamsApi
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
      * @param  \LinkyHub\Api\Model\TeamsMembersUpdateRequest $teams_members_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsMembersUpdateAsyncWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
+    public function teamsMembersUpdateAsyncWithHttpInfo($team_id, $member_user_id, $teams_members_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsMembersUpdateRequest($team_id, $member_user_id, $teams_members_update_request, $contentType);
+        $request = $this->teamsMembersUpdateRequest($team_id, $member_user_id, $teams_members_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3086,12 +3186,13 @@ class TeamsApi
      * @param  string $team_id (required)
      * @param  string $member_user_id (required)
      * @param  \LinkyHub\Api\Model\TeamsMembersUpdateRequest $teams_members_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsMembersUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsMembersUpdateRequest($team_id, $member_user_id, $teams_members_update_request, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
+    public function teamsMembersUpdateRequest($team_id, $member_user_id, $teams_members_update_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsMembersUpdate'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -3127,6 +3228,13 @@ class TeamsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsMembersUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsMembersUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}/members/{memberUserId}';
         $formParams = [];
@@ -3136,6 +3244,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -3230,15 +3342,16 @@ class TeamsApi
      *
      * @param  string $team_id team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsProfilesCreateRequest $teams_profiles_create_request teams_profiles_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsProfilesCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsProfilesCreate($team_id, $teams_profiles_create_request, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
+    public function teamsProfilesCreate($team_id, $teams_profiles_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
     {
-        list($response) = $this->teamsProfilesCreateWithHttpInfo($team_id, $teams_profiles_create_request, $contentType);
+        list($response) = $this->teamsProfilesCreateWithHttpInfo($team_id, $teams_profiles_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -3249,15 +3362,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsProfilesCreateRequest $teams_profiles_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsProfilesCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsProfilesCreateWithHttpInfo($team_id, $teams_profiles_create_request, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
+    public function teamsProfilesCreateWithHttpInfo($team_id, $teams_profiles_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
     {
-        $request = $this->teamsProfilesCreateRequest($team_id, $teams_profiles_create_request, $contentType);
+        $request = $this->teamsProfilesCreateRequest($team_id, $teams_profiles_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3349,14 +3463,15 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsProfilesCreateRequest $teams_profiles_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsProfilesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsProfilesCreateAsync($team_id, $teams_profiles_create_request, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
+    public function teamsProfilesCreateAsync($team_id, $teams_profiles_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
     {
-        return $this->teamsProfilesCreateAsyncWithHttpInfo($team_id, $teams_profiles_create_request, $contentType)
+        return $this->teamsProfilesCreateAsyncWithHttpInfo($team_id, $teams_profiles_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3371,15 +3486,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsProfilesCreateRequest $teams_profiles_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsProfilesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsProfilesCreateAsyncWithHttpInfo($team_id, $teams_profiles_create_request, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
+    public function teamsProfilesCreateAsyncWithHttpInfo($team_id, $teams_profiles_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsProfilesCreateRequest($team_id, $teams_profiles_create_request, $contentType);
+        $request = $this->teamsProfilesCreateRequest($team_id, $teams_profiles_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3422,12 +3538,13 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsProfilesCreateRequest $teams_profiles_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsProfilesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsProfilesCreateRequest($team_id, $teams_profiles_create_request, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
+    public function teamsProfilesCreateRequest($team_id, $teams_profiles_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsProfilesCreate'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -3450,6 +3567,13 @@ class TeamsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsProfilesCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsProfilesCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}/profiles';
         $formParams = [];
@@ -3459,6 +3583,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {
@@ -3841,15 +3969,16 @@ class TeamsApi
      *
      * @param  string $team_id team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function teamsUpdate($team_id, $teams_create_request, string $contentType = self::contentTypes['teamsUpdate'][0])
+    public function teamsUpdate($team_id, $teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsUpdate'][0])
     {
-        list($response) = $this->teamsUpdateWithHttpInfo($team_id, $teams_create_request, $contentType);
+        list($response) = $this->teamsUpdateWithHttpInfo($team_id, $teams_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -3860,15 +3989,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function teamsUpdateWithHttpInfo($team_id, $teams_create_request, string $contentType = self::contentTypes['teamsUpdate'][0])
+    public function teamsUpdateWithHttpInfo($team_id, $teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsUpdate'][0])
     {
-        $request = $this->teamsUpdateRequest($team_id, $teams_create_request, $contentType);
+        $request = $this->teamsUpdateRequest($team_id, $teams_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3960,14 +4090,15 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsUpdateAsync($team_id, $teams_create_request, string $contentType = self::contentTypes['teamsUpdate'][0])
+    public function teamsUpdateAsync($team_id, $teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsUpdate'][0])
     {
-        return $this->teamsUpdateAsyncWithHttpInfo($team_id, $teams_create_request, $contentType)
+        return $this->teamsUpdateAsyncWithHttpInfo($team_id, $teams_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3982,15 +4113,16 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function teamsUpdateAsyncWithHttpInfo($team_id, $teams_create_request, string $contentType = self::contentTypes['teamsUpdate'][0])
+    public function teamsUpdateAsyncWithHttpInfo($team_id, $teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->teamsUpdateRequest($team_id, $teams_create_request, $contentType);
+        $request = $this->teamsUpdateRequest($team_id, $teams_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4033,12 +4165,13 @@ class TeamsApi
      *
      * @param  string $team_id (required)
      * @param  \LinkyHub\Api\Model\TeamsCreateRequest $teams_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['teamsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function teamsUpdateRequest($team_id, $teams_create_request, string $contentType = self::contentTypes['teamsUpdate'][0])
+    public function teamsUpdateRequest($team_id, $teams_create_request, $idempotency_key = null, string $contentType = self::contentTypes['teamsUpdate'][0])
     {
 
         // verify the required parameter 'team_id' is set
@@ -4061,6 +4194,13 @@ class TeamsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TeamsApi.teamsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/teams/{teamId}';
         $formParams = [];
@@ -4070,6 +4210,10 @@ class TeamsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($team_id !== null) {

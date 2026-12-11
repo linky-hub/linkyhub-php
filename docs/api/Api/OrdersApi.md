@@ -18,7 +18,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `ordersFulfil()`
 
 ```php
-ordersFulfil($order_id, $orders_fulfil_request): object
+ordersFulfil($order_id, $orders_fulfil_request, $idempotency_key): object
 ```
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
@@ -45,9 +45,10 @@ $apiInstance = new LinkyHub\Api\Api\OrdersApi(
 );
 $order_id = 'order_id_example'; // string
 $orders_fulfil_request = new \LinkyHub\Api\Model\OrdersFulfilRequest(); // \LinkyHub\Api\Model\OrdersFulfilRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->ordersFulfil($order_id, $orders_fulfil_request);
+    $result = $apiInstance->ordersFulfil($order_id, $orders_fulfil_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->ordersFulfil: ', $e->getMessage(), PHP_EOL;
@@ -60,6 +61,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **order_id** | **string**|  | |
 | **orders_fulfil_request** | [**\LinkyHub\Api\Model\OrdersFulfilRequest**](../Model/OrdersFulfilRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -142,7 +144,7 @@ try {
 ## `ordersGrantDownloads()`
 
 ```php
-ordersGrantDownloads($order_id, $orders_grant_downloads_request): object
+ordersGrantDownloads($order_id, $orders_grant_downloads_request, $idempotency_key): object
 ```
 
 Give a buyer more downloads and a fresh 30-day window.
@@ -169,9 +171,10 @@ $apiInstance = new LinkyHub\Api\Api\OrdersApi(
 );
 $order_id = 'order_id_example'; // string
 $orders_grant_downloads_request = new \LinkyHub\Api\Model\OrdersGrantDownloadsRequest(); // \LinkyHub\Api\Model\OrdersGrantDownloadsRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->ordersGrantDownloads($order_id, $orders_grant_downloads_request);
+    $result = $apiInstance->ordersGrantDownloads($order_id, $orders_grant_downloads_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->ordersGrantDownloads: ', $e->getMessage(), PHP_EOL;
@@ -184,6 +187,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **order_id** | **string**|  | |
 | **orders_grant_downloads_request** | [**\LinkyHub\Api\Model\OrdersGrantDownloadsRequest**](../Model/OrdersGrantDownloadsRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -402,7 +406,7 @@ try {
 ## `ordersResendReceipt()`
 
 ```php
-ordersResendReceipt($order_id): object
+ordersResendReceipt($order_id, $idempotency_key): object
 ```
 
 Email the buyer their receipt again.
@@ -428,9 +432,10 @@ $apiInstance = new LinkyHub\Api\Api\OrdersApi(
     $config
 );
 $order_id = 'order_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->ordersResendReceipt($order_id);
+    $result = $apiInstance->ordersResendReceipt($order_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->ordersResendReceipt: ', $e->getMessage(), PHP_EOL;
@@ -442,6 +447,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **order_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

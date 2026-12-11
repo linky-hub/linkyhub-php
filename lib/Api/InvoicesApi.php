@@ -149,15 +149,16 @@ class InvoicesApi
      * Create a one-line draft invoice.
      *
      * @param  \LinkyHub\Api\Model\InvoicesCreateRequest $invoices_create_request invoices_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function invoicesCreate($invoices_create_request, string $contentType = self::contentTypes['invoicesCreate'][0])
+    public function invoicesCreate($invoices_create_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesCreate'][0])
     {
-        list($response) = $this->invoicesCreateWithHttpInfo($invoices_create_request, $contentType);
+        list($response) = $this->invoicesCreateWithHttpInfo($invoices_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -167,15 +168,16 @@ class InvoicesApi
      * Create a one-line draft invoice.
      *
      * @param  \LinkyHub\Api\Model\InvoicesCreateRequest $invoices_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function invoicesCreateWithHttpInfo($invoices_create_request, string $contentType = self::contentTypes['invoicesCreate'][0])
+    public function invoicesCreateWithHttpInfo($invoices_create_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesCreate'][0])
     {
-        $request = $this->invoicesCreateRequest($invoices_create_request, $contentType);
+        $request = $this->invoicesCreateRequest($invoices_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -266,14 +268,15 @@ class InvoicesApi
      * Create a one-line draft invoice.
      *
      * @param  \LinkyHub\Api\Model\InvoicesCreateRequest $invoices_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesCreateAsync($invoices_create_request, string $contentType = self::contentTypes['invoicesCreate'][0])
+    public function invoicesCreateAsync($invoices_create_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesCreate'][0])
     {
-        return $this->invoicesCreateAsyncWithHttpInfo($invoices_create_request, $contentType)
+        return $this->invoicesCreateAsyncWithHttpInfo($invoices_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -287,15 +290,16 @@ class InvoicesApi
      * Create a one-line draft invoice.
      *
      * @param  \LinkyHub\Api\Model\InvoicesCreateRequest $invoices_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesCreateAsyncWithHttpInfo($invoices_create_request, string $contentType = self::contentTypes['invoicesCreate'][0])
+    public function invoicesCreateAsyncWithHttpInfo($invoices_create_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->invoicesCreateRequest($invoices_create_request, $contentType);
+        $request = $this->invoicesCreateRequest($invoices_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -337,12 +341,13 @@ class InvoicesApi
      * Create request for operation 'invoicesCreate'
      *
      * @param  \LinkyHub\Api\Model\InvoicesCreateRequest $invoices_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function invoicesCreateRequest($invoices_create_request, string $contentType = self::contentTypes['invoicesCreate'][0])
+    public function invoicesCreateRequest($invoices_create_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesCreate'][0])
     {
 
         // verify the required parameter 'invoices_create_request' is set
@@ -352,6 +357,13 @@ class InvoicesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/invoices';
         $formParams = [];
@@ -361,6 +373,10 @@ class InvoicesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -438,15 +454,16 @@ class InvoicesApi
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      *
      * @param  string $invoice_id invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function invoicesDelete($invoice_id, string $contentType = self::contentTypes['invoicesDelete'][0])
+    public function invoicesDelete($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesDelete'][0])
     {
-        list($response) = $this->invoicesDeleteWithHttpInfo($invoice_id, $contentType);
+        list($response) = $this->invoicesDeleteWithHttpInfo($invoice_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -456,15 +473,16 @@ class InvoicesApi
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function invoicesDeleteWithHttpInfo($invoice_id, string $contentType = self::contentTypes['invoicesDelete'][0])
+    public function invoicesDeleteWithHttpInfo($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesDelete'][0])
     {
-        $request = $this->invoicesDeleteRequest($invoice_id, $contentType);
+        $request = $this->invoicesDeleteRequest($invoice_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -555,14 +573,15 @@ class InvoicesApi
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesDeleteAsync($invoice_id, string $contentType = self::contentTypes['invoicesDelete'][0])
+    public function invoicesDeleteAsync($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesDelete'][0])
     {
-        return $this->invoicesDeleteAsyncWithHttpInfo($invoice_id, $contentType)
+        return $this->invoicesDeleteAsyncWithHttpInfo($invoice_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -576,15 +595,16 @@ class InvoicesApi
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesDeleteAsyncWithHttpInfo($invoice_id, string $contentType = self::contentTypes['invoicesDelete'][0])
+    public function invoicesDeleteAsyncWithHttpInfo($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->invoicesDeleteRequest($invoice_id, $contentType);
+        $request = $this->invoicesDeleteRequest($invoice_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -626,12 +646,13 @@ class InvoicesApi
      * Create request for operation 'invoicesDelete'
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function invoicesDeleteRequest($invoice_id, string $contentType = self::contentTypes['invoicesDelete'][0])
+    public function invoicesDeleteRequest($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesDelete'][0])
     {
 
         // verify the required parameter 'invoice_id' is set
@@ -647,6 +668,13 @@ class InvoicesApi
             throw new \InvalidArgumentException('invalid length for "$invoice_id" when calling InvoicesApi.invoicesDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/invoices/{invoiceId}';
         $formParams = [];
@@ -656,6 +684,10 @@ class InvoicesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($invoice_id !== null) {
@@ -1301,15 +1333,16 @@ class InvoicesApi
      *
      * @param  string $invoice_id invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesReplaceRequest $invoices_replace_request invoices_replace_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesReplace'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function invoicesReplace($invoice_id, $invoices_replace_request, string $contentType = self::contentTypes['invoicesReplace'][0])
+    public function invoicesReplace($invoice_id, $invoices_replace_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesReplace'][0])
     {
-        list($response) = $this->invoicesReplaceWithHttpInfo($invoice_id, $invoices_replace_request, $contentType);
+        list($response) = $this->invoicesReplaceWithHttpInfo($invoice_id, $invoices_replace_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1320,15 +1353,16 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesReplaceRequest $invoices_replace_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesReplace'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function invoicesReplaceWithHttpInfo($invoice_id, $invoices_replace_request, string $contentType = self::contentTypes['invoicesReplace'][0])
+    public function invoicesReplaceWithHttpInfo($invoice_id, $invoices_replace_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesReplace'][0])
     {
-        $request = $this->invoicesReplaceRequest($invoice_id, $invoices_replace_request, $contentType);
+        $request = $this->invoicesReplaceRequest($invoice_id, $invoices_replace_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1420,14 +1454,15 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesReplaceRequest $invoices_replace_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesReplace'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesReplaceAsync($invoice_id, $invoices_replace_request, string $contentType = self::contentTypes['invoicesReplace'][0])
+    public function invoicesReplaceAsync($invoice_id, $invoices_replace_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesReplace'][0])
     {
-        return $this->invoicesReplaceAsyncWithHttpInfo($invoice_id, $invoices_replace_request, $contentType)
+        return $this->invoicesReplaceAsyncWithHttpInfo($invoice_id, $invoices_replace_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1442,15 +1477,16 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesReplaceRequest $invoices_replace_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesReplace'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesReplaceAsyncWithHttpInfo($invoice_id, $invoices_replace_request, string $contentType = self::contentTypes['invoicesReplace'][0])
+    public function invoicesReplaceAsyncWithHttpInfo($invoice_id, $invoices_replace_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesReplace'][0])
     {
         $returnType = 'object';
-        $request = $this->invoicesReplaceRequest($invoice_id, $invoices_replace_request, $contentType);
+        $request = $this->invoicesReplaceRequest($invoice_id, $invoices_replace_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1493,12 +1529,13 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesReplaceRequest $invoices_replace_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesReplace'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function invoicesReplaceRequest($invoice_id, $invoices_replace_request, string $contentType = self::contentTypes['invoicesReplace'][0])
+    public function invoicesReplaceRequest($invoice_id, $invoices_replace_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesReplace'][0])
     {
 
         // verify the required parameter 'invoice_id' is set
@@ -1521,6 +1558,13 @@ class InvoicesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesReplace, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesReplace, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/invoices/{invoiceId}';
         $formParams = [];
@@ -1530,6 +1574,10 @@ class InvoicesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($invoice_id !== null) {
@@ -1615,15 +1663,16 @@ class InvoicesApi
      * Mark an invoice sent and email the client its link.
      *
      * @param  string $invoice_id invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesSend'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function invoicesSend($invoice_id, string $contentType = self::contentTypes['invoicesSend'][0])
+    public function invoicesSend($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesSend'][0])
     {
-        list($response) = $this->invoicesSendWithHttpInfo($invoice_id, $contentType);
+        list($response) = $this->invoicesSendWithHttpInfo($invoice_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1633,15 +1682,16 @@ class InvoicesApi
      * Mark an invoice sent and email the client its link.
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesSend'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function invoicesSendWithHttpInfo($invoice_id, string $contentType = self::contentTypes['invoicesSend'][0])
+    public function invoicesSendWithHttpInfo($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesSend'][0])
     {
-        $request = $this->invoicesSendRequest($invoice_id, $contentType);
+        $request = $this->invoicesSendRequest($invoice_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1732,14 +1782,15 @@ class InvoicesApi
      * Mark an invoice sent and email the client its link.
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesSend'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesSendAsync($invoice_id, string $contentType = self::contentTypes['invoicesSend'][0])
+    public function invoicesSendAsync($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesSend'][0])
     {
-        return $this->invoicesSendAsyncWithHttpInfo($invoice_id, $contentType)
+        return $this->invoicesSendAsyncWithHttpInfo($invoice_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1753,15 +1804,16 @@ class InvoicesApi
      * Mark an invoice sent and email the client its link.
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesSend'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesSendAsyncWithHttpInfo($invoice_id, string $contentType = self::contentTypes['invoicesSend'][0])
+    public function invoicesSendAsyncWithHttpInfo($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesSend'][0])
     {
         $returnType = 'object';
-        $request = $this->invoicesSendRequest($invoice_id, $contentType);
+        $request = $this->invoicesSendRequest($invoice_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1803,12 +1855,13 @@ class InvoicesApi
      * Create request for operation 'invoicesSend'
      *
      * @param  string $invoice_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesSend'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function invoicesSendRequest($invoice_id, string $contentType = self::contentTypes['invoicesSend'][0])
+    public function invoicesSendRequest($invoice_id, $idempotency_key = null, string $contentType = self::contentTypes['invoicesSend'][0])
     {
 
         // verify the required parameter 'invoice_id' is set
@@ -1824,6 +1877,13 @@ class InvoicesApi
             throw new \InvalidArgumentException('invalid length for "$invoice_id" when calling InvoicesApi.invoicesSend, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesSend, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesSend, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/invoices/{invoiceId}/send';
         $formParams = [];
@@ -1833,6 +1893,10 @@ class InvoicesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($invoice_id !== null) {
@@ -1912,15 +1976,16 @@ class InvoicesApi
      *
      * @param  string $invoice_id invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesUpdateRequest $invoices_update_request invoices_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function invoicesUpdate($invoice_id, $invoices_update_request, string $contentType = self::contentTypes['invoicesUpdate'][0])
+    public function invoicesUpdate($invoice_id, $invoices_update_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesUpdate'][0])
     {
-        list($response) = $this->invoicesUpdateWithHttpInfo($invoice_id, $invoices_update_request, $contentType);
+        list($response) = $this->invoicesUpdateWithHttpInfo($invoice_id, $invoices_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1931,15 +1996,16 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesUpdateRequest $invoices_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function invoicesUpdateWithHttpInfo($invoice_id, $invoices_update_request, string $contentType = self::contentTypes['invoicesUpdate'][0])
+    public function invoicesUpdateWithHttpInfo($invoice_id, $invoices_update_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesUpdate'][0])
     {
-        $request = $this->invoicesUpdateRequest($invoice_id, $invoices_update_request, $contentType);
+        $request = $this->invoicesUpdateRequest($invoice_id, $invoices_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2031,14 +2097,15 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesUpdateRequest $invoices_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesUpdateAsync($invoice_id, $invoices_update_request, string $contentType = self::contentTypes['invoicesUpdate'][0])
+    public function invoicesUpdateAsync($invoice_id, $invoices_update_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesUpdate'][0])
     {
-        return $this->invoicesUpdateAsyncWithHttpInfo($invoice_id, $invoices_update_request, $contentType)
+        return $this->invoicesUpdateAsyncWithHttpInfo($invoice_id, $invoices_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2053,15 +2120,16 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesUpdateRequest $invoices_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function invoicesUpdateAsyncWithHttpInfo($invoice_id, $invoices_update_request, string $contentType = self::contentTypes['invoicesUpdate'][0])
+    public function invoicesUpdateAsyncWithHttpInfo($invoice_id, $invoices_update_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->invoicesUpdateRequest($invoice_id, $invoices_update_request, $contentType);
+        $request = $this->invoicesUpdateRequest($invoice_id, $invoices_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2104,12 +2172,13 @@ class InvoicesApi
      *
      * @param  string $invoice_id (required)
      * @param  \LinkyHub\Api\Model\InvoicesUpdateRequest $invoices_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['invoicesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function invoicesUpdateRequest($invoice_id, $invoices_update_request, string $contentType = self::contentTypes['invoicesUpdate'][0])
+    public function invoicesUpdateRequest($invoice_id, $invoices_update_request, $idempotency_key = null, string $contentType = self::contentTypes['invoicesUpdate'][0])
     {
 
         // verify the required parameter 'invoice_id' is set
@@ -2132,6 +2201,13 @@ class InvoicesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InvoicesApi.invoicesUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/invoices/{invoiceId}';
         $formParams = [];
@@ -2141,6 +2217,10 @@ class InvoicesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($invoice_id !== null) {

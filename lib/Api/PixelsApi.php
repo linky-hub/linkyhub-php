@@ -137,15 +137,16 @@ class PixelsApi
      * Remove a provider’s pixel from the page.
      *
      * @param  string $provider provider (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pixelsDelete($provider, string $contentType = self::contentTypes['pixelsDelete'][0])
+    public function pixelsDelete($provider, $idempotency_key = null, string $contentType = self::contentTypes['pixelsDelete'][0])
     {
-        list($response) = $this->pixelsDeleteWithHttpInfo($provider, $contentType);
+        list($response) = $this->pixelsDeleteWithHttpInfo($provider, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -155,15 +156,16 @@ class PixelsApi
      * Remove a provider’s pixel from the page.
      *
      * @param  string $provider (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pixelsDeleteWithHttpInfo($provider, string $contentType = self::contentTypes['pixelsDelete'][0])
+    public function pixelsDeleteWithHttpInfo($provider, $idempotency_key = null, string $contentType = self::contentTypes['pixelsDelete'][0])
     {
-        $request = $this->pixelsDeleteRequest($provider, $contentType);
+        $request = $this->pixelsDeleteRequest($provider, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -254,14 +256,15 @@ class PixelsApi
      * Remove a provider’s pixel from the page.
      *
      * @param  string $provider (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pixelsDeleteAsync($provider, string $contentType = self::contentTypes['pixelsDelete'][0])
+    public function pixelsDeleteAsync($provider, $idempotency_key = null, string $contentType = self::contentTypes['pixelsDelete'][0])
     {
-        return $this->pixelsDeleteAsyncWithHttpInfo($provider, $contentType)
+        return $this->pixelsDeleteAsyncWithHttpInfo($provider, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -275,15 +278,16 @@ class PixelsApi
      * Remove a provider’s pixel from the page.
      *
      * @param  string $provider (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pixelsDeleteAsyncWithHttpInfo($provider, string $contentType = self::contentTypes['pixelsDelete'][0])
+    public function pixelsDeleteAsyncWithHttpInfo($provider, $idempotency_key = null, string $contentType = self::contentTypes['pixelsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->pixelsDeleteRequest($provider, $contentType);
+        $request = $this->pixelsDeleteRequest($provider, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -325,12 +329,13 @@ class PixelsApi
      * Create request for operation 'pixelsDelete'
      *
      * @param  string $provider (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pixelsDeleteRequest($provider, string $contentType = self::contentTypes['pixelsDelete'][0])
+    public function pixelsDeleteRequest($provider, $idempotency_key = null, string $contentType = self::contentTypes['pixelsDelete'][0])
     {
 
         // verify the required parameter 'provider' is set
@@ -340,6 +345,13 @@ class PixelsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PixelsApi.pixelsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PixelsApi.pixelsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pixels/{provider}';
         $formParams = [];
@@ -349,6 +361,10 @@ class PixelsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($provider !== null) {
@@ -698,15 +714,16 @@ class PixelsApi
      *
      * @param  string $provider provider (required)
      * @param  \LinkyHub\Api\Model\PixelsSetRequest $pixels_set_request pixels_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsSet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pixelsSet($provider, $pixels_set_request, string $contentType = self::contentTypes['pixelsSet'][0])
+    public function pixelsSet($provider, $pixels_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pixelsSet'][0])
     {
-        list($response) = $this->pixelsSetWithHttpInfo($provider, $pixels_set_request, $contentType);
+        list($response) = $this->pixelsSetWithHttpInfo($provider, $pixels_set_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -717,15 +734,16 @@ class PixelsApi
      *
      * @param  string $provider (required)
      * @param  \LinkyHub\Api\Model\PixelsSetRequest $pixels_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsSet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pixelsSetWithHttpInfo($provider, $pixels_set_request, string $contentType = self::contentTypes['pixelsSet'][0])
+    public function pixelsSetWithHttpInfo($provider, $pixels_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pixelsSet'][0])
     {
-        $request = $this->pixelsSetRequest($provider, $pixels_set_request, $contentType);
+        $request = $this->pixelsSetRequest($provider, $pixels_set_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -817,14 +835,15 @@ class PixelsApi
      *
      * @param  string $provider (required)
      * @param  \LinkyHub\Api\Model\PixelsSetRequest $pixels_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pixelsSetAsync($provider, $pixels_set_request, string $contentType = self::contentTypes['pixelsSet'][0])
+    public function pixelsSetAsync($provider, $pixels_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pixelsSet'][0])
     {
-        return $this->pixelsSetAsyncWithHttpInfo($provider, $pixels_set_request, $contentType)
+        return $this->pixelsSetAsyncWithHttpInfo($provider, $pixels_set_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -839,15 +858,16 @@ class PixelsApi
      *
      * @param  string $provider (required)
      * @param  \LinkyHub\Api\Model\PixelsSetRequest $pixels_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pixelsSetAsyncWithHttpInfo($provider, $pixels_set_request, string $contentType = self::contentTypes['pixelsSet'][0])
+    public function pixelsSetAsyncWithHttpInfo($provider, $pixels_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pixelsSet'][0])
     {
         $returnType = 'object';
-        $request = $this->pixelsSetRequest($provider, $pixels_set_request, $contentType);
+        $request = $this->pixelsSetRequest($provider, $pixels_set_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -890,12 +910,13 @@ class PixelsApi
      *
      * @param  string $provider (required)
      * @param  \LinkyHub\Api\Model\PixelsSetRequest $pixels_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pixelsSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pixelsSetRequest($provider, $pixels_set_request, string $contentType = self::contentTypes['pixelsSet'][0])
+    public function pixelsSetRequest($provider, $pixels_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pixelsSet'][0])
     {
 
         // verify the required parameter 'provider' is set
@@ -912,6 +933,13 @@ class PixelsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PixelsApi.pixelsSet, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PixelsApi.pixelsSet, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pixels/{provider}';
         $formParams = [];
@@ -921,6 +949,10 @@ class PixelsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($provider !== null) {

@@ -19,7 +19,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `eventsCancel()`
 
 ```php
-eventsCancel($event_id): object
+eventsCancel($event_id, $idempotency_key): object
 ```
 
 Mark an event cancelled. Use this instead of delete once people have registered.
@@ -45,9 +45,10 @@ $apiInstance = new LinkyHub\Api\Api\EventsApi(
     $config
 );
 $event_id = 'event_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->eventsCancel($event_id);
+    $result = $apiInstance->eventsCancel($event_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EventsApi->eventsCancel: ', $e->getMessage(), PHP_EOL;
@@ -59,6 +60,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **event_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -80,7 +82,7 @@ try {
 ## `eventsCreate()`
 
 ```php
-eventsCreate($events_create_request): object
+eventsCreate($events_create_request, $idempotency_key): object
 ```
 
 Create an event. Drafts are private until published.
@@ -106,9 +108,10 @@ $apiInstance = new LinkyHub\Api\Api\EventsApi(
     $config
 );
 $events_create_request = new \LinkyHub\Api\Model\EventsCreateRequest(); // \LinkyHub\Api\Model\EventsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->eventsCreate($events_create_request);
+    $result = $apiInstance->eventsCreate($events_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EventsApi->eventsCreate: ', $e->getMessage(), PHP_EOL;
@@ -120,6 +123,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **events_create_request** | [**\LinkyHub\Api\Model\EventsCreateRequest**](../Model/EventsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -141,7 +145,7 @@ try {
 ## `eventsDelete()`
 
 ```php
-eventsDelete($event_id): object
+eventsDelete($event_id, $idempotency_key): object
 ```
 
 Delete an event.
@@ -167,9 +171,10 @@ $apiInstance = new LinkyHub\Api\Api\EventsApi(
     $config
 );
 $event_id = 'event_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->eventsDelete($event_id);
+    $result = $apiInstance->eventsDelete($event_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EventsApi->eventsDelete: ', $e->getMessage(), PHP_EOL;
@@ -181,6 +186,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **event_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -382,7 +388,7 @@ try {
 ## `eventsStatus()`
 
 ```php
-eventsStatus($event_id, $events_status_request): object
+eventsStatus($event_id, $events_status_request, $idempotency_key): object
 ```
 
 Publish, go live, end or cancel an event, without resending its details.
@@ -409,9 +415,10 @@ $apiInstance = new LinkyHub\Api\Api\EventsApi(
 );
 $event_id = 'event_id_example'; // string
 $events_status_request = new \LinkyHub\Api\Model\EventsStatusRequest(); // \LinkyHub\Api\Model\EventsStatusRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->eventsStatus($event_id, $events_status_request);
+    $result = $apiInstance->eventsStatus($event_id, $events_status_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EventsApi->eventsStatus: ', $e->getMessage(), PHP_EOL;
@@ -424,6 +431,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **event_id** | **string**|  | |
 | **events_status_request** | [**\LinkyHub\Api\Model\EventsStatusRequest**](../Model/EventsStatusRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -445,7 +453,7 @@ try {
 ## `eventsUpdate()`
 
 ```php
-eventsUpdate($event_id, $events_create_request): object
+eventsUpdate($event_id, $events_create_request, $idempotency_key): object
 ```
 
 Replace an event’s details. Registrants see the change immediately.
@@ -472,9 +480,10 @@ $apiInstance = new LinkyHub\Api\Api\EventsApi(
 );
 $event_id = 'event_id_example'; // string
 $events_create_request = new \LinkyHub\Api\Model\EventsCreateRequest(); // \LinkyHub\Api\Model\EventsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->eventsUpdate($event_id, $events_create_request);
+    $result = $apiInstance->eventsUpdate($event_id, $events_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EventsApi->eventsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -487,6 +496,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **event_id** | **string**|  | |
 | **events_create_request** | [**\LinkyHub\Api\Model\EventsCreateRequest**](../Model/EventsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

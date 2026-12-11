@@ -413,15 +413,16 @@ class AffiliatesApi
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      *
      * @param  string $affiliate_id affiliate_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesMarkPaid'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function affiliatesMarkPaid($affiliate_id, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
+    public function affiliatesMarkPaid($affiliate_id, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
     {
-        list($response) = $this->affiliatesMarkPaidWithHttpInfo($affiliate_id, $contentType);
+        list($response) = $this->affiliatesMarkPaidWithHttpInfo($affiliate_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -431,15 +432,16 @@ class AffiliatesApi
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      *
      * @param  string $affiliate_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesMarkPaid'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function affiliatesMarkPaidWithHttpInfo($affiliate_id, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
+    public function affiliatesMarkPaidWithHttpInfo($affiliate_id, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
     {
-        $request = $this->affiliatesMarkPaidRequest($affiliate_id, $contentType);
+        $request = $this->affiliatesMarkPaidRequest($affiliate_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -530,14 +532,15 @@ class AffiliatesApi
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      *
      * @param  string $affiliate_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesMarkPaid'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function affiliatesMarkPaidAsync($affiliate_id, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
+    public function affiliatesMarkPaidAsync($affiliate_id, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
     {
-        return $this->affiliatesMarkPaidAsyncWithHttpInfo($affiliate_id, $contentType)
+        return $this->affiliatesMarkPaidAsyncWithHttpInfo($affiliate_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -551,15 +554,16 @@ class AffiliatesApi
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      *
      * @param  string $affiliate_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesMarkPaid'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function affiliatesMarkPaidAsyncWithHttpInfo($affiliate_id, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
+    public function affiliatesMarkPaidAsyncWithHttpInfo($affiliate_id, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
     {
         $returnType = 'object';
-        $request = $this->affiliatesMarkPaidRequest($affiliate_id, $contentType);
+        $request = $this->affiliatesMarkPaidRequest($affiliate_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -601,12 +605,13 @@ class AffiliatesApi
      * Create request for operation 'affiliatesMarkPaid'
      *
      * @param  string $affiliate_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesMarkPaid'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function affiliatesMarkPaidRequest($affiliate_id, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
+    public function affiliatesMarkPaidRequest($affiliate_id, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesMarkPaid'][0])
     {
 
         // verify the required parameter 'affiliate_id' is set
@@ -622,6 +627,13 @@ class AffiliatesApi
             throw new \InvalidArgumentException('invalid length for "$affiliate_id" when calling AffiliatesApi.affiliatesMarkPaid, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AffiliatesApi.affiliatesMarkPaid, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AffiliatesApi.affiliatesMarkPaid, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/affiliates/{affiliateId}/mark-paid';
         $formParams = [];
@@ -631,6 +643,10 @@ class AffiliatesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($affiliate_id !== null) {
@@ -979,15 +995,16 @@ class AffiliatesApi
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      *
      * @param  \LinkyHub\Api\Model\AffiliatesProgramSetRequest $affiliates_program_set_request affiliates_program_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesProgramSet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function affiliatesProgramSet($affiliates_program_set_request, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
+    public function affiliatesProgramSet($affiliates_program_set_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
     {
-        list($response) = $this->affiliatesProgramSetWithHttpInfo($affiliates_program_set_request, $contentType);
+        list($response) = $this->affiliatesProgramSetWithHttpInfo($affiliates_program_set_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -997,15 +1014,16 @@ class AffiliatesApi
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      *
      * @param  \LinkyHub\Api\Model\AffiliatesProgramSetRequest $affiliates_program_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesProgramSet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function affiliatesProgramSetWithHttpInfo($affiliates_program_set_request, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
+    public function affiliatesProgramSetWithHttpInfo($affiliates_program_set_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
     {
-        $request = $this->affiliatesProgramSetRequest($affiliates_program_set_request, $contentType);
+        $request = $this->affiliatesProgramSetRequest($affiliates_program_set_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1096,14 +1114,15 @@ class AffiliatesApi
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      *
      * @param  \LinkyHub\Api\Model\AffiliatesProgramSetRequest $affiliates_program_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesProgramSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function affiliatesProgramSetAsync($affiliates_program_set_request, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
+    public function affiliatesProgramSetAsync($affiliates_program_set_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
     {
-        return $this->affiliatesProgramSetAsyncWithHttpInfo($affiliates_program_set_request, $contentType)
+        return $this->affiliatesProgramSetAsyncWithHttpInfo($affiliates_program_set_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1117,15 +1136,16 @@ class AffiliatesApi
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      *
      * @param  \LinkyHub\Api\Model\AffiliatesProgramSetRequest $affiliates_program_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesProgramSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function affiliatesProgramSetAsyncWithHttpInfo($affiliates_program_set_request, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
+    public function affiliatesProgramSetAsyncWithHttpInfo($affiliates_program_set_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
     {
         $returnType = 'object';
-        $request = $this->affiliatesProgramSetRequest($affiliates_program_set_request, $contentType);
+        $request = $this->affiliatesProgramSetRequest($affiliates_program_set_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1167,12 +1187,13 @@ class AffiliatesApi
      * Create request for operation 'affiliatesProgramSet'
      *
      * @param  \LinkyHub\Api\Model\AffiliatesProgramSetRequest $affiliates_program_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesProgramSet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function affiliatesProgramSetRequest($affiliates_program_set_request, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
+    public function affiliatesProgramSetRequest($affiliates_program_set_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesProgramSet'][0])
     {
 
         // verify the required parameter 'affiliates_program_set_request' is set
@@ -1182,6 +1203,13 @@ class AffiliatesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AffiliatesApi.affiliatesProgramSet, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AffiliatesApi.affiliatesProgramSet, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/affiliates/program';
         $formParams = [];
@@ -1191,6 +1219,10 @@ class AffiliatesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -1269,15 +1301,16 @@ class AffiliatesApi
      *
      * @param  string $affiliate_id affiliate_id (required)
      * @param  \LinkyHub\Api\Model\AffiliatesUpdateRequest $affiliates_update_request affiliates_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function affiliatesUpdate($affiliate_id, $affiliates_update_request, string $contentType = self::contentTypes['affiliatesUpdate'][0])
+    public function affiliatesUpdate($affiliate_id, $affiliates_update_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesUpdate'][0])
     {
-        list($response) = $this->affiliatesUpdateWithHttpInfo($affiliate_id, $affiliates_update_request, $contentType);
+        list($response) = $this->affiliatesUpdateWithHttpInfo($affiliate_id, $affiliates_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1288,15 +1321,16 @@ class AffiliatesApi
      *
      * @param  string $affiliate_id (required)
      * @param  \LinkyHub\Api\Model\AffiliatesUpdateRequest $affiliates_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function affiliatesUpdateWithHttpInfo($affiliate_id, $affiliates_update_request, string $contentType = self::contentTypes['affiliatesUpdate'][0])
+    public function affiliatesUpdateWithHttpInfo($affiliate_id, $affiliates_update_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesUpdate'][0])
     {
-        $request = $this->affiliatesUpdateRequest($affiliate_id, $affiliates_update_request, $contentType);
+        $request = $this->affiliatesUpdateRequest($affiliate_id, $affiliates_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1388,14 +1422,15 @@ class AffiliatesApi
      *
      * @param  string $affiliate_id (required)
      * @param  \LinkyHub\Api\Model\AffiliatesUpdateRequest $affiliates_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function affiliatesUpdateAsync($affiliate_id, $affiliates_update_request, string $contentType = self::contentTypes['affiliatesUpdate'][0])
+    public function affiliatesUpdateAsync($affiliate_id, $affiliates_update_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesUpdate'][0])
     {
-        return $this->affiliatesUpdateAsyncWithHttpInfo($affiliate_id, $affiliates_update_request, $contentType)
+        return $this->affiliatesUpdateAsyncWithHttpInfo($affiliate_id, $affiliates_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1410,15 +1445,16 @@ class AffiliatesApi
      *
      * @param  string $affiliate_id (required)
      * @param  \LinkyHub\Api\Model\AffiliatesUpdateRequest $affiliates_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function affiliatesUpdateAsyncWithHttpInfo($affiliate_id, $affiliates_update_request, string $contentType = self::contentTypes['affiliatesUpdate'][0])
+    public function affiliatesUpdateAsyncWithHttpInfo($affiliate_id, $affiliates_update_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->affiliatesUpdateRequest($affiliate_id, $affiliates_update_request, $contentType);
+        $request = $this->affiliatesUpdateRequest($affiliate_id, $affiliates_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1461,12 +1497,13 @@ class AffiliatesApi
      *
      * @param  string $affiliate_id (required)
      * @param  \LinkyHub\Api\Model\AffiliatesUpdateRequest $affiliates_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['affiliatesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function affiliatesUpdateRequest($affiliate_id, $affiliates_update_request, string $contentType = self::contentTypes['affiliatesUpdate'][0])
+    public function affiliatesUpdateRequest($affiliate_id, $affiliates_update_request, $idempotency_key = null, string $contentType = self::contentTypes['affiliatesUpdate'][0])
     {
 
         // verify the required parameter 'affiliate_id' is set
@@ -1489,6 +1526,13 @@ class AffiliatesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AffiliatesApi.affiliatesUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AffiliatesApi.affiliatesUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/affiliates/{affiliateId}';
         $formParams = [];
@@ -1498,6 +1542,10 @@ class AffiliatesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($affiliate_id !== null) {

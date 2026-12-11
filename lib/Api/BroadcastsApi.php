@@ -149,15 +149,16 @@ class BroadcastsApi
      * Stop a broadcast that has not started going out.
      *
      * @param  string $broadcast_id broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCancel'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function broadcastsCancel($broadcast_id, string $contentType = self::contentTypes['broadcastsCancel'][0])
+    public function broadcastsCancel($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCancel'][0])
     {
-        list($response) = $this->broadcastsCancelWithHttpInfo($broadcast_id, $contentType);
+        list($response) = $this->broadcastsCancelWithHttpInfo($broadcast_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -167,15 +168,16 @@ class BroadcastsApi
      * Stop a broadcast that has not started going out.
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCancel'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function broadcastsCancelWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['broadcastsCancel'][0])
+    public function broadcastsCancelWithHttpInfo($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCancel'][0])
     {
-        $request = $this->broadcastsCancelRequest($broadcast_id, $contentType);
+        $request = $this->broadcastsCancelRequest($broadcast_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -266,14 +268,15 @@ class BroadcastsApi
      * Stop a broadcast that has not started going out.
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCancel'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsCancelAsync($broadcast_id, string $contentType = self::contentTypes['broadcastsCancel'][0])
+    public function broadcastsCancelAsync($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCancel'][0])
     {
-        return $this->broadcastsCancelAsyncWithHttpInfo($broadcast_id, $contentType)
+        return $this->broadcastsCancelAsyncWithHttpInfo($broadcast_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -287,15 +290,16 @@ class BroadcastsApi
      * Stop a broadcast that has not started going out.
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCancel'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsCancelAsyncWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['broadcastsCancel'][0])
+    public function broadcastsCancelAsyncWithHttpInfo($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCancel'][0])
     {
         $returnType = 'object';
-        $request = $this->broadcastsCancelRequest($broadcast_id, $contentType);
+        $request = $this->broadcastsCancelRequest($broadcast_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -337,12 +341,13 @@ class BroadcastsApi
      * Create request for operation 'broadcastsCancel'
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCancel'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function broadcastsCancelRequest($broadcast_id, string $contentType = self::contentTypes['broadcastsCancel'][0])
+    public function broadcastsCancelRequest($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCancel'][0])
     {
 
         // verify the required parameter 'broadcast_id' is set
@@ -358,6 +363,13 @@ class BroadcastsApi
             throw new \InvalidArgumentException('invalid length for "$broadcast_id" when calling BroadcastsApi.broadcastsCancel, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsCancel, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsCancel, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/broadcasts/{broadcastId}/cancel';
         $formParams = [];
@@ -367,6 +379,10 @@ class BroadcastsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($broadcast_id !== null) {
@@ -445,15 +461,16 @@ class BroadcastsApi
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      *
      * @param  \LinkyHub\Api\Model\BroadcastsCreateRequest $broadcasts_create_request broadcasts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function broadcastsCreate($broadcasts_create_request, string $contentType = self::contentTypes['broadcastsCreate'][0])
+    public function broadcastsCreate($broadcasts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCreate'][0])
     {
-        list($response) = $this->broadcastsCreateWithHttpInfo($broadcasts_create_request, $contentType);
+        list($response) = $this->broadcastsCreateWithHttpInfo($broadcasts_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -463,15 +480,16 @@ class BroadcastsApi
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      *
      * @param  \LinkyHub\Api\Model\BroadcastsCreateRequest $broadcasts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function broadcastsCreateWithHttpInfo($broadcasts_create_request, string $contentType = self::contentTypes['broadcastsCreate'][0])
+    public function broadcastsCreateWithHttpInfo($broadcasts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCreate'][0])
     {
-        $request = $this->broadcastsCreateRequest($broadcasts_create_request, $contentType);
+        $request = $this->broadcastsCreateRequest($broadcasts_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -562,14 +580,15 @@ class BroadcastsApi
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      *
      * @param  \LinkyHub\Api\Model\BroadcastsCreateRequest $broadcasts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsCreateAsync($broadcasts_create_request, string $contentType = self::contentTypes['broadcastsCreate'][0])
+    public function broadcastsCreateAsync($broadcasts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCreate'][0])
     {
-        return $this->broadcastsCreateAsyncWithHttpInfo($broadcasts_create_request, $contentType)
+        return $this->broadcastsCreateAsyncWithHttpInfo($broadcasts_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -583,15 +602,16 @@ class BroadcastsApi
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      *
      * @param  \LinkyHub\Api\Model\BroadcastsCreateRequest $broadcasts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsCreateAsyncWithHttpInfo($broadcasts_create_request, string $contentType = self::contentTypes['broadcastsCreate'][0])
+    public function broadcastsCreateAsyncWithHttpInfo($broadcasts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->broadcastsCreateRequest($broadcasts_create_request, $contentType);
+        $request = $this->broadcastsCreateRequest($broadcasts_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -633,12 +653,13 @@ class BroadcastsApi
      * Create request for operation 'broadcastsCreate'
      *
      * @param  \LinkyHub\Api\Model\BroadcastsCreateRequest $broadcasts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function broadcastsCreateRequest($broadcasts_create_request, string $contentType = self::contentTypes['broadcastsCreate'][0])
+    public function broadcastsCreateRequest($broadcasts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsCreate'][0])
     {
 
         // verify the required parameter 'broadcasts_create_request' is set
@@ -648,6 +669,13 @@ class BroadcastsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/broadcasts';
         $formParams = [];
@@ -657,6 +685,10 @@ class BroadcastsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -1301,15 +1333,16 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsScheduleRequest $broadcasts_schedule_request broadcasts_schedule_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsSchedule'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function broadcastsSchedule($broadcast_id, $broadcasts_schedule_request, string $contentType = self::contentTypes['broadcastsSchedule'][0])
+    public function broadcastsSchedule($broadcast_id, $broadcasts_schedule_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsSchedule'][0])
     {
-        list($response) = $this->broadcastsScheduleWithHttpInfo($broadcast_id, $broadcasts_schedule_request, $contentType);
+        list($response) = $this->broadcastsScheduleWithHttpInfo($broadcast_id, $broadcasts_schedule_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1320,15 +1353,16 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsScheduleRequest $broadcasts_schedule_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsSchedule'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function broadcastsScheduleWithHttpInfo($broadcast_id, $broadcasts_schedule_request, string $contentType = self::contentTypes['broadcastsSchedule'][0])
+    public function broadcastsScheduleWithHttpInfo($broadcast_id, $broadcasts_schedule_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsSchedule'][0])
     {
-        $request = $this->broadcastsScheduleRequest($broadcast_id, $broadcasts_schedule_request, $contentType);
+        $request = $this->broadcastsScheduleRequest($broadcast_id, $broadcasts_schedule_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1420,14 +1454,15 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsScheduleRequest $broadcasts_schedule_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsSchedule'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsScheduleAsync($broadcast_id, $broadcasts_schedule_request, string $contentType = self::contentTypes['broadcastsSchedule'][0])
+    public function broadcastsScheduleAsync($broadcast_id, $broadcasts_schedule_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsSchedule'][0])
     {
-        return $this->broadcastsScheduleAsyncWithHttpInfo($broadcast_id, $broadcasts_schedule_request, $contentType)
+        return $this->broadcastsScheduleAsyncWithHttpInfo($broadcast_id, $broadcasts_schedule_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1442,15 +1477,16 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsScheduleRequest $broadcasts_schedule_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsSchedule'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsScheduleAsyncWithHttpInfo($broadcast_id, $broadcasts_schedule_request, string $contentType = self::contentTypes['broadcastsSchedule'][0])
+    public function broadcastsScheduleAsyncWithHttpInfo($broadcast_id, $broadcasts_schedule_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsSchedule'][0])
     {
         $returnType = 'object';
-        $request = $this->broadcastsScheduleRequest($broadcast_id, $broadcasts_schedule_request, $contentType);
+        $request = $this->broadcastsScheduleRequest($broadcast_id, $broadcasts_schedule_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1493,12 +1529,13 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsScheduleRequest $broadcasts_schedule_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsSchedule'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function broadcastsScheduleRequest($broadcast_id, $broadcasts_schedule_request, string $contentType = self::contentTypes['broadcastsSchedule'][0])
+    public function broadcastsScheduleRequest($broadcast_id, $broadcasts_schedule_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsSchedule'][0])
     {
 
         // verify the required parameter 'broadcast_id' is set
@@ -1521,6 +1558,13 @@ class BroadcastsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsSchedule, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsSchedule, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/broadcasts/{broadcastId}/schedule';
         $formParams = [];
@@ -1530,6 +1574,10 @@ class BroadcastsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($broadcast_id !== null) {
@@ -1615,15 +1663,16 @@ class BroadcastsApi
      * Email a broadcast to the creator’s own address only, marked as a test.
      *
      * @param  string $broadcast_id broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsTest'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function broadcastsTest($broadcast_id, string $contentType = self::contentTypes['broadcastsTest'][0])
+    public function broadcastsTest($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsTest'][0])
     {
-        list($response) = $this->broadcastsTestWithHttpInfo($broadcast_id, $contentType);
+        list($response) = $this->broadcastsTestWithHttpInfo($broadcast_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1633,15 +1682,16 @@ class BroadcastsApi
      * Email a broadcast to the creator’s own address only, marked as a test.
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsTest'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function broadcastsTestWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['broadcastsTest'][0])
+    public function broadcastsTestWithHttpInfo($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsTest'][0])
     {
-        $request = $this->broadcastsTestRequest($broadcast_id, $contentType);
+        $request = $this->broadcastsTestRequest($broadcast_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1732,14 +1782,15 @@ class BroadcastsApi
      * Email a broadcast to the creator’s own address only, marked as a test.
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsTestAsync($broadcast_id, string $contentType = self::contentTypes['broadcastsTest'][0])
+    public function broadcastsTestAsync($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsTest'][0])
     {
-        return $this->broadcastsTestAsyncWithHttpInfo($broadcast_id, $contentType)
+        return $this->broadcastsTestAsyncWithHttpInfo($broadcast_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1753,15 +1804,16 @@ class BroadcastsApi
      * Email a broadcast to the creator’s own address only, marked as a test.
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsTestAsyncWithHttpInfo($broadcast_id, string $contentType = self::contentTypes['broadcastsTest'][0])
+    public function broadcastsTestAsyncWithHttpInfo($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsTest'][0])
     {
         $returnType = 'object';
-        $request = $this->broadcastsTestRequest($broadcast_id, $contentType);
+        $request = $this->broadcastsTestRequest($broadcast_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1803,12 +1855,13 @@ class BroadcastsApi
      * Create request for operation 'broadcastsTest'
      *
      * @param  string $broadcast_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsTest'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function broadcastsTestRequest($broadcast_id, string $contentType = self::contentTypes['broadcastsTest'][0])
+    public function broadcastsTestRequest($broadcast_id, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsTest'][0])
     {
 
         // verify the required parameter 'broadcast_id' is set
@@ -1824,6 +1877,13 @@ class BroadcastsApi
             throw new \InvalidArgumentException('invalid length for "$broadcast_id" when calling BroadcastsApi.broadcastsTest, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsTest, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsTest, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/broadcasts/{broadcastId}/test';
         $formParams = [];
@@ -1833,6 +1893,10 @@ class BroadcastsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($broadcast_id !== null) {
@@ -1912,15 +1976,16 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsUpdateRequest $broadcasts_update_request broadcasts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function broadcastsUpdate($broadcast_id, $broadcasts_update_request, string $contentType = self::contentTypes['broadcastsUpdate'][0])
+    public function broadcastsUpdate($broadcast_id, $broadcasts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsUpdate'][0])
     {
-        list($response) = $this->broadcastsUpdateWithHttpInfo($broadcast_id, $broadcasts_update_request, $contentType);
+        list($response) = $this->broadcastsUpdateWithHttpInfo($broadcast_id, $broadcasts_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1931,15 +1996,16 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsUpdateRequest $broadcasts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function broadcastsUpdateWithHttpInfo($broadcast_id, $broadcasts_update_request, string $contentType = self::contentTypes['broadcastsUpdate'][0])
+    public function broadcastsUpdateWithHttpInfo($broadcast_id, $broadcasts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsUpdate'][0])
     {
-        $request = $this->broadcastsUpdateRequest($broadcast_id, $broadcasts_update_request, $contentType);
+        $request = $this->broadcastsUpdateRequest($broadcast_id, $broadcasts_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2031,14 +2097,15 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsUpdateRequest $broadcasts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsUpdateAsync($broadcast_id, $broadcasts_update_request, string $contentType = self::contentTypes['broadcastsUpdate'][0])
+    public function broadcastsUpdateAsync($broadcast_id, $broadcasts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsUpdate'][0])
     {
-        return $this->broadcastsUpdateAsyncWithHttpInfo($broadcast_id, $broadcasts_update_request, $contentType)
+        return $this->broadcastsUpdateAsyncWithHttpInfo($broadcast_id, $broadcasts_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2053,15 +2120,16 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsUpdateRequest $broadcasts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function broadcastsUpdateAsyncWithHttpInfo($broadcast_id, $broadcasts_update_request, string $contentType = self::contentTypes['broadcastsUpdate'][0])
+    public function broadcastsUpdateAsyncWithHttpInfo($broadcast_id, $broadcasts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->broadcastsUpdateRequest($broadcast_id, $broadcasts_update_request, $contentType);
+        $request = $this->broadcastsUpdateRequest($broadcast_id, $broadcasts_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2104,12 +2172,13 @@ class BroadcastsApi
      *
      * @param  string $broadcast_id (required)
      * @param  \LinkyHub\Api\Model\BroadcastsUpdateRequest $broadcasts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['broadcastsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function broadcastsUpdateRequest($broadcast_id, $broadcasts_update_request, string $contentType = self::contentTypes['broadcastsUpdate'][0])
+    public function broadcastsUpdateRequest($broadcast_id, $broadcasts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['broadcastsUpdate'][0])
     {
 
         // verify the required parameter 'broadcast_id' is set
@@ -2132,6 +2201,13 @@ class BroadcastsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BroadcastsApi.broadcastsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/broadcasts/{broadcastId}';
         $formParams = [];
@@ -2141,6 +2217,10 @@ class BroadcastsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($broadcast_id !== null) {

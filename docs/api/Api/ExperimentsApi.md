@@ -18,7 +18,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `experimentsCreate()`
 
 ```php
-experimentsCreate($experiments_create_request): object
+experimentsCreate($experiments_create_request, $idempotency_key): object
 ```
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
@@ -44,9 +44,10 @@ $apiInstance = new LinkyHub\Api\Api\ExperimentsApi(
     $config
 );
 $experiments_create_request = new \LinkyHub\Api\Model\ExperimentsCreateRequest(); // \LinkyHub\Api\Model\ExperimentsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->experimentsCreate($experiments_create_request);
+    $result = $apiInstance->experimentsCreate($experiments_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExperimentsApi->experimentsCreate: ', $e->getMessage(), PHP_EOL;
@@ -58,6 +59,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **experiments_create_request** | [**\LinkyHub\Api\Model\ExperimentsCreateRequest**](../Model/ExperimentsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -79,7 +81,7 @@ try {
 ## `experimentsDelete()`
 
 ```php
-experimentsDelete($experiment_id): object
+experimentsDelete($experiment_id, $idempotency_key): object
 ```
 
 Delete a test and its numbers. The block keeps its current settings.
@@ -105,9 +107,10 @@ $apiInstance = new LinkyHub\Api\Api\ExperimentsApi(
     $config
 );
 $experiment_id = 'experiment_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->experimentsDelete($experiment_id);
+    $result = $apiInstance->experimentsDelete($experiment_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExperimentsApi->experimentsDelete: ', $e->getMessage(), PHP_EOL;
@@ -119,6 +122,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **experiment_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -198,7 +202,7 @@ This endpoint does not need any parameter.
 ## `experimentsPromote()`
 
 ```php
-experimentsPromote($experiment_id, $experiments_promote_request): object
+experimentsPromote($experiment_id, $experiments_promote_request, $idempotency_key): object
 ```
 
 Make a variant the block’s real settings and stop the test.
@@ -225,9 +229,10 @@ $apiInstance = new LinkyHub\Api\Api\ExperimentsApi(
 );
 $experiment_id = 'experiment_id_example'; // string
 $experiments_promote_request = new \LinkyHub\Api\Model\ExperimentsPromoteRequest(); // \LinkyHub\Api\Model\ExperimentsPromoteRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->experimentsPromote($experiment_id, $experiments_promote_request);
+    $result = $apiInstance->experimentsPromote($experiment_id, $experiments_promote_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExperimentsApi->experimentsPromote: ', $e->getMessage(), PHP_EOL;
@@ -240,6 +245,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **experiment_id** | **string**|  | |
 | **experiments_promote_request** | [**\LinkyHub\Api\Model\ExperimentsPromoteRequest**](../Model/ExperimentsPromoteRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -261,7 +267,7 @@ try {
 ## `experimentsStart()`
 
 ```php
-experimentsStart($experiment_id): object
+experimentsStart($experiment_id, $idempotency_key): object
 ```
 
 Start (or resume) showing the variants to visitors.
@@ -287,9 +293,10 @@ $apiInstance = new LinkyHub\Api\Api\ExperimentsApi(
     $config
 );
 $experiment_id = 'experiment_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->experimentsStart($experiment_id);
+    $result = $apiInstance->experimentsStart($experiment_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExperimentsApi->experimentsStart: ', $e->getMessage(), PHP_EOL;
@@ -301,6 +308,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **experiment_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -322,7 +330,7 @@ try {
 ## `experimentsStop()`
 
 ```php
-experimentsStop($experiment_id): object
+experimentsStop($experiment_id, $idempotency_key): object
 ```
 
 Stop the test; every visitor sees the block as it is.
@@ -348,9 +356,10 @@ $apiInstance = new LinkyHub\Api\Api\ExperimentsApi(
     $config
 );
 $experiment_id = 'experiment_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->experimentsStop($experiment_id);
+    $result = $apiInstance->experimentsStop($experiment_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExperimentsApi->experimentsStop: ', $e->getMessage(), PHP_EOL;
@@ -362,6 +371,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **experiment_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -383,7 +393,7 @@ try {
 ## `experimentsUpdateVariant()`
 
 ```php
-experimentsUpdateVariant($variant_id, $experiments_update_variant_request): object
+experimentsUpdateVariant($variant_id, $experiments_update_variant_request, $idempotency_key): object
 ```
 
 Change a variant’s block settings and its share of traffic.
@@ -410,9 +420,10 @@ $apiInstance = new LinkyHub\Api\Api\ExperimentsApi(
 );
 $variant_id = 'variant_id_example'; // string
 $experiments_update_variant_request = new \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest(); // \LinkyHub\Api\Model\ExperimentsUpdateVariantRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->experimentsUpdateVariant($variant_id, $experiments_update_variant_request);
+    $result = $apiInstance->experimentsUpdateVariant($variant_id, $experiments_update_variant_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ExperimentsApi->experimentsUpdateVariant: ', $e->getMessage(), PHP_EOL;
@@ -425,6 +436,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **variant_id** | **string**|  | |
 | **experiments_update_variant_request** | [**\LinkyHub\Api\Model\ExperimentsUpdateVariantRequest**](../Model/ExperimentsUpdateVariantRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

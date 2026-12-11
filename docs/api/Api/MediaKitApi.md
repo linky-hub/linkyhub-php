@@ -72,7 +72,7 @@ This endpoint does not need any parameter.
 ## `mediaKitRotateLink()`
 
 ```php
-mediaKitRotateLink(): object
+mediaKitRotateLink($idempotency_key): object
 ```
 
 Give the media kit a new private link. Links already sent stop working.
@@ -97,9 +97,10 @@ $apiInstance = new LinkyHub\Api\Api\MediaKitApi(
     new GuzzleHttp\Client(),
     $config
 );
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->mediaKitRotateLink();
+    $result = $apiInstance->mediaKitRotateLink($idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MediaKitApi->mediaKitRotateLink: ', $e->getMessage(), PHP_EOL;
@@ -108,7 +109,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -130,7 +133,7 @@ This endpoint does not need any parameter.
 ## `mediaKitUpdate()`
 
 ```php
-mediaKitUpdate($media_kit_update_request): object
+mediaKitUpdate($media_kit_update_request, $idempotency_key): object
 ```
 
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
@@ -156,9 +159,10 @@ $apiInstance = new LinkyHub\Api\Api\MediaKitApi(
     $config
 );
 $media_kit_update_request = new \LinkyHub\Api\Model\MediaKitUpdateRequest(); // \LinkyHub\Api\Model\MediaKitUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->mediaKitUpdate($media_kit_update_request);
+    $result = $apiInstance->mediaKitUpdate($media_kit_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MediaKitApi->mediaKitUpdate: ', $e->getMessage(), PHP_EOL;
@@ -170,6 +174,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **media_kit_update_request** | [**\LinkyHub\Api\Model\MediaKitUpdateRequest**](../Model/MediaKitUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

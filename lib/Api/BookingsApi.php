@@ -407,15 +407,16 @@ class BookingsApi
      * Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      *
      * @param  \LinkyHub\Api\Model\BookingsAvailabilitySetRequest $bookings_availability_set_request bookings_availability_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookingsAvailabilitySet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function bookingsAvailabilitySet($bookings_availability_set_request, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
+    public function bookingsAvailabilitySet($bookings_availability_set_request, $idempotency_key = null, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
     {
-        list($response) = $this->bookingsAvailabilitySetWithHttpInfo($bookings_availability_set_request, $contentType);
+        list($response) = $this->bookingsAvailabilitySetWithHttpInfo($bookings_availability_set_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -425,15 +426,16 @@ class BookingsApi
      * Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      *
      * @param  \LinkyHub\Api\Model\BookingsAvailabilitySetRequest $bookings_availability_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookingsAvailabilitySet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function bookingsAvailabilitySetWithHttpInfo($bookings_availability_set_request, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
+    public function bookingsAvailabilitySetWithHttpInfo($bookings_availability_set_request, $idempotency_key = null, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
     {
-        $request = $this->bookingsAvailabilitySetRequest($bookings_availability_set_request, $contentType);
+        $request = $this->bookingsAvailabilitySetRequest($bookings_availability_set_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -524,14 +526,15 @@ class BookingsApi
      * Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      *
      * @param  \LinkyHub\Api\Model\BookingsAvailabilitySetRequest $bookings_availability_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookingsAvailabilitySet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bookingsAvailabilitySetAsync($bookings_availability_set_request, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
+    public function bookingsAvailabilitySetAsync($bookings_availability_set_request, $idempotency_key = null, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
     {
-        return $this->bookingsAvailabilitySetAsyncWithHttpInfo($bookings_availability_set_request, $contentType)
+        return $this->bookingsAvailabilitySetAsyncWithHttpInfo($bookings_availability_set_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -545,15 +548,16 @@ class BookingsApi
      * Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      *
      * @param  \LinkyHub\Api\Model\BookingsAvailabilitySetRequest $bookings_availability_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookingsAvailabilitySet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bookingsAvailabilitySetAsyncWithHttpInfo($bookings_availability_set_request, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
+    public function bookingsAvailabilitySetAsyncWithHttpInfo($bookings_availability_set_request, $idempotency_key = null, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
     {
         $returnType = 'object';
-        $request = $this->bookingsAvailabilitySetRequest($bookings_availability_set_request, $contentType);
+        $request = $this->bookingsAvailabilitySetRequest($bookings_availability_set_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -595,12 +599,13 @@ class BookingsApi
      * Create request for operation 'bookingsAvailabilitySet'
      *
      * @param  \LinkyHub\Api\Model\BookingsAvailabilitySetRequest $bookings_availability_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bookingsAvailabilitySet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function bookingsAvailabilitySetRequest($bookings_availability_set_request, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
+    public function bookingsAvailabilitySetRequest($bookings_availability_set_request, $idempotency_key = null, string $contentType = self::contentTypes['bookingsAvailabilitySet'][0])
     {
 
         // verify the required parameter 'bookings_availability_set_request' is set
@@ -610,6 +615,13 @@ class BookingsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BookingsApi.bookingsAvailabilitySet, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BookingsApi.bookingsAvailabilitySet, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/bookings/availability';
         $formParams = [];
@@ -619,6 +631,10 @@ class BookingsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

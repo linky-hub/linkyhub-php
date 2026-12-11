@@ -13,7 +13,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `importApply()`
 
 ```php
-importApply($import_apply_request): object
+importApply($import_apply_request, $idempotency_key): object
 ```
 
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
@@ -39,9 +39,10 @@ $apiInstance = new LinkyHub\Api\Api\ImportApi(
     $config
 );
 $import_apply_request = new \LinkyHub\Api\Model\ImportApplyRequest(); // \LinkyHub\Api\Model\ImportApplyRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->importApply($import_apply_request);
+    $result = $apiInstance->importApply($import_apply_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ImportApi->importApply: ', $e->getMessage(), PHP_EOL;
@@ -53,6 +54,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **import_apply_request** | [**\LinkyHub\Api\Model\ImportApplyRequest**](../Model/ImportApplyRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -74,7 +76,7 @@ try {
 ## `importPreview()`
 
 ```php
-importPreview($import_preview_request): object
+importPreview($import_preview_request, $idempotency_key): object
 ```
 
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
@@ -100,9 +102,10 @@ $apiInstance = new LinkyHub\Api\Api\ImportApi(
     $config
 );
 $import_preview_request = new \LinkyHub\Api\Model\ImportPreviewRequest(); // \LinkyHub\Api\Model\ImportPreviewRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->importPreview($import_preview_request);
+    $result = $apiInstance->importPreview($import_preview_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ImportApi->importPreview: ', $e->getMessage(), PHP_EOL;
@@ -114,6 +117,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **import_preview_request** | [**\LinkyHub\Api\Model\ImportPreviewRequest**](../Model/ImportPreviewRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -134,15 +134,16 @@ class AiApi
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      *
      * @param  \LinkyHub\Api\Model\AiBioRequest $ai_bio_request ai_bio_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiBio'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function aiBio($ai_bio_request, string $contentType = self::contentTypes['aiBio'][0])
+    public function aiBio($ai_bio_request, $idempotency_key = null, string $contentType = self::contentTypes['aiBio'][0])
     {
-        list($response) = $this->aiBioWithHttpInfo($ai_bio_request, $contentType);
+        list($response) = $this->aiBioWithHttpInfo($ai_bio_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -152,15 +153,16 @@ class AiApi
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      *
      * @param  \LinkyHub\Api\Model\AiBioRequest $ai_bio_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiBio'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function aiBioWithHttpInfo($ai_bio_request, string $contentType = self::contentTypes['aiBio'][0])
+    public function aiBioWithHttpInfo($ai_bio_request, $idempotency_key = null, string $contentType = self::contentTypes['aiBio'][0])
     {
-        $request = $this->aiBioRequest($ai_bio_request, $contentType);
+        $request = $this->aiBioRequest($ai_bio_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -251,14 +253,15 @@ class AiApi
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      *
      * @param  \LinkyHub\Api\Model\AiBioRequest $ai_bio_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiBio'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function aiBioAsync($ai_bio_request, string $contentType = self::contentTypes['aiBio'][0])
+    public function aiBioAsync($ai_bio_request, $idempotency_key = null, string $contentType = self::contentTypes['aiBio'][0])
     {
-        return $this->aiBioAsyncWithHttpInfo($ai_bio_request, $contentType)
+        return $this->aiBioAsyncWithHttpInfo($ai_bio_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -272,15 +275,16 @@ class AiApi
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      *
      * @param  \LinkyHub\Api\Model\AiBioRequest $ai_bio_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiBio'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function aiBioAsyncWithHttpInfo($ai_bio_request, string $contentType = self::contentTypes['aiBio'][0])
+    public function aiBioAsyncWithHttpInfo($ai_bio_request, $idempotency_key = null, string $contentType = self::contentTypes['aiBio'][0])
     {
         $returnType = 'object';
-        $request = $this->aiBioRequest($ai_bio_request, $contentType);
+        $request = $this->aiBioRequest($ai_bio_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -322,12 +326,13 @@ class AiApi
      * Create request for operation 'aiBio'
      *
      * @param  \LinkyHub\Api\Model\AiBioRequest $ai_bio_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiBio'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function aiBioRequest($ai_bio_request, string $contentType = self::contentTypes['aiBio'][0])
+    public function aiBioRequest($ai_bio_request, $idempotency_key = null, string $contentType = self::contentTypes['aiBio'][0])
     {
 
         // verify the required parameter 'ai_bio_request' is set
@@ -337,6 +342,13 @@ class AiApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AiApi.aiBio, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AiApi.aiBio, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/ai/bio';
         $formParams = [];
@@ -346,6 +358,10 @@ class AiApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -422,15 +438,16 @@ class AiApi
      *
      * Review the creator’s page and suggest improvements. Nothing is changed.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiOptimize'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function aiOptimize(string $contentType = self::contentTypes['aiOptimize'][0])
+    public function aiOptimize($idempotency_key = null, string $contentType = self::contentTypes['aiOptimize'][0])
     {
-        list($response) = $this->aiOptimizeWithHttpInfo($contentType);
+        list($response) = $this->aiOptimizeWithHttpInfo($idempotency_key, $contentType);
         return $response;
     }
 
@@ -439,15 +456,16 @@ class AiApi
      *
      * Review the creator’s page and suggest improvements. Nothing is changed.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiOptimize'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function aiOptimizeWithHttpInfo(string $contentType = self::contentTypes['aiOptimize'][0])
+    public function aiOptimizeWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['aiOptimize'][0])
     {
-        $request = $this->aiOptimizeRequest($contentType);
+        $request = $this->aiOptimizeRequest($idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -537,14 +555,15 @@ class AiApi
      *
      * Review the creator’s page and suggest improvements. Nothing is changed.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiOptimize'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function aiOptimizeAsync(string $contentType = self::contentTypes['aiOptimize'][0])
+    public function aiOptimizeAsync($idempotency_key = null, string $contentType = self::contentTypes['aiOptimize'][0])
     {
-        return $this->aiOptimizeAsyncWithHttpInfo($contentType)
+        return $this->aiOptimizeAsyncWithHttpInfo($idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -557,15 +576,16 @@ class AiApi
      *
      * Review the creator’s page and suggest improvements. Nothing is changed.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiOptimize'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function aiOptimizeAsyncWithHttpInfo(string $contentType = self::contentTypes['aiOptimize'][0])
+    public function aiOptimizeAsyncWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['aiOptimize'][0])
     {
         $returnType = 'object';
-        $request = $this->aiOptimizeRequest($contentType);
+        $request = $this->aiOptimizeRequest($idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -606,14 +626,22 @@ class AiApi
     /**
      * Create request for operation 'aiOptimize'
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['aiOptimize'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function aiOptimizeRequest(string $contentType = self::contentTypes['aiOptimize'][0])
+    public function aiOptimizeRequest($idempotency_key = null, string $contentType = self::contentTypes['aiOptimize'][0])
     {
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AiApi.aiOptimize, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling AiApi.aiOptimize, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/ai/optimize';
         $formParams = [];
@@ -623,6 +651,10 @@ class AiApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

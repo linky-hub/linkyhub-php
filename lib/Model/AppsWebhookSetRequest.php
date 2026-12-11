@@ -241,6 +241,7 @@ class AppsWebhookSetRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     public const EVENTS_INVENTORY_LOW = 'inventory.low';
     public const EVENTS_SUBSCRIBER_CREATED = 'subscriber.created';
     public const EVENTS_EVENT_REGISTRATION = 'event.registration';
+    public const EVENTS_LINK_CLICKED = 'link.clicked';
     public const EVENTS_GRANT_REVOKED = 'grant.revoked';
     public const EVENTS_USER_UPDATED = 'user.updated';
     public const EVENTS_USER_DELETED = 'user.deleted';
@@ -260,6 +261,7 @@ class AppsWebhookSetRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             self::EVENTS_INVENTORY_LOW,
             self::EVENTS_SUBSCRIBER_CREATED,
             self::EVENTS_EVENT_REGISTRATION,
+            self::EVENTS_LINK_CLICKED,
             self::EVENTS_GRANT_REVOKED,
             self::EVENTS_USER_UPDATED,
             self::EVENTS_USER_DELETED,

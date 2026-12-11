@@ -1,0 +1,16 @@
+# # PagesThemeRequestThemeResponsiveMobileComponentsControls
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**accent** | **string** | Checked colour | [optional]
+**mark** | **string** | Check mark / knob | [optional]
+**border** | **string** | Border | [optional]
+**bg** | **string** | Unchecked fill | [optional]
+**size** | **int** | Size (px) | [optional]
+**checkbox_radius** | **int** | Checkbox radius (px) | [optional]
+**check_style** | **string** | Check style | [optional]
+**switch_radius** | **int** | Switch radius (px) | [optional]
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

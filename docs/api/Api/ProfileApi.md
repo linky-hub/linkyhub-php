@@ -19,7 +19,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `profileAvatarDelete()`
 
 ```php
-profileAvatarDelete(): object
+profileAvatarDelete($idempotency_key): object
 ```
 
 Remove the avatar.
@@ -44,9 +44,10 @@ $apiInstance = new LinkyHub\Api\Api\ProfileApi(
     new GuzzleHttp\Client(),
     $config
 );
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->profileAvatarDelete();
+    $result = $apiInstance->profileAvatarDelete($idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProfileApi->profileAvatarDelete: ', $e->getMessage(), PHP_EOL;
@@ -55,7 +56,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -77,7 +80,7 @@ This endpoint does not need any parameter.
 ## `profileAvatarUpload()`
 
 ```php
-profileAvatarUpload($file): object
+profileAvatarUpload($file, $idempotency_key): object
 ```
 
 Replace the avatar (multipart, part \"file\").
@@ -103,9 +106,10 @@ $apiInstance = new LinkyHub\Api\Api\ProfileApi(
     $config
 );
 $file = 'file_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->profileAvatarUpload($file);
+    $result = $apiInstance->profileAvatarUpload($file, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProfileApi->profileAvatarUpload: ', $e->getMessage(), PHP_EOL;
@@ -117,6 +121,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **file** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -254,7 +259,7 @@ This endpoint does not need any parameter.
 ## `profileSettingsUpdate()`
 
 ```php
-profileSettingsUpdate($profile_settings_update_request): object
+profileSettingsUpdate($profile_settings_update_request, $idempotency_key): object
 ```
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
@@ -280,9 +285,10 @@ $apiInstance = new LinkyHub\Api\Api\ProfileApi(
     $config
 );
 $profile_settings_update_request = new \LinkyHub\Api\Model\ProfileSettingsUpdateRequest(); // \LinkyHub\Api\Model\ProfileSettingsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->profileSettingsUpdate($profile_settings_update_request);
+    $result = $apiInstance->profileSettingsUpdate($profile_settings_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProfileApi->profileSettingsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -294,6 +300,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **profile_settings_update_request** | [**\LinkyHub\Api\Model\ProfileSettingsUpdateRequest**](../Model/ProfileSettingsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -315,7 +322,7 @@ try {
 ## `profileUpdate()`
 
 ```php
-profileUpdate($profile_update_request): object
+profileUpdate($profile_update_request, $idempotency_key): object
 ```
 
 Change the display name, bio or social links. Social links replace the whole set.
@@ -341,9 +348,10 @@ $apiInstance = new LinkyHub\Api\Api\ProfileApi(
     $config
 );
 $profile_update_request = new \LinkyHub\Api\Model\ProfileUpdateRequest(); // \LinkyHub\Api\Model\ProfileUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->profileUpdate($profile_update_request);
+    $result = $apiInstance->profileUpdate($profile_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProfileApi->profileUpdate: ', $e->getMessage(), PHP_EOL;
@@ -355,6 +363,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **profile_update_request** | [**\LinkyHub\Api\Model\ProfileUpdateRequest**](../Model/ProfileUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -437,7 +446,7 @@ try {
 ## `profileUsernameUpdate()`
 
 ```php
-profileUsernameUpdate($profile_username_update_request): object
+profileUsernameUpdate($profile_username_update_request, $idempotency_key): object
 ```
 
 Change the username. The page moves to the new address and old links to it stop working.
@@ -463,9 +472,10 @@ $apiInstance = new LinkyHub\Api\Api\ProfileApi(
     $config
 );
 $profile_username_update_request = new \LinkyHub\Api\Model\ProfileUsernameUpdateRequest(); // \LinkyHub\Api\Model\ProfileUsernameUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->profileUsernameUpdate($profile_username_update_request);
+    $result = $apiInstance->profileUsernameUpdate($profile_username_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProfileApi->profileUsernameUpdate: ', $e->getMessage(), PHP_EOL;
@@ -477,6 +487,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **profile_username_update_request** | [**\LinkyHub\Api\Model\ProfileUsernameUpdateRequest**](../Model/ProfileUsernameUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

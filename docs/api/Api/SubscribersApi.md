@@ -14,7 +14,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `subscribersDelete()`
 
 ```php
-subscribersDelete($subscriber_id): object
+subscribersDelete($subscriber_id, $idempotency_key): object
 ```
 
 Remove someone from the email list.
@@ -40,9 +40,10 @@ $apiInstance = new LinkyHub\Api\Api\SubscribersApi(
     $config
 );
 $subscriber_id = 'subscriber_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->subscribersDelete($subscriber_id);
+    $result = $apiInstance->subscribersDelete($subscriber_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SubscribersApi->subscribersDelete: ', $e->getMessage(), PHP_EOL;
@@ -54,6 +55,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **subscriber_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
