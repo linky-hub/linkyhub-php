@@ -59,8 +59,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPITypes = [
         'settings' => 'object',
         'hidden' => 'bool',
+        'style' => '\LinkyHub\Api\Model\BlocksUpdateRequestStyle',
         'visible_from' => '\DateTime',
-        'visible_until' => '\DateTime'
+        'visible_until' => '\DateTime',
+        'dry_run' => 'bool',
+        'allow_empty' => 'bool'
     ];
 
     /**
@@ -73,8 +76,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'settings' => null,
         'hidden' => null,
+        'style' => null,
         'visible_from' => 'date-time',
-        'visible_until' => 'date-time'
+        'visible_until' => 'date-time',
+        'dry_run' => null,
+        'allow_empty' => null
     ];
 
     /**
@@ -85,8 +91,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static array $openAPINullables = [
         'settings' => false,
         'hidden' => false,
+        'style' => false,
         'visible_from' => true,
-        'visible_until' => true
+        'visible_until' => true,
+        'dry_run' => false,
+        'allow_empty' => false
     ];
 
     /**
@@ -177,8 +186,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'settings' => 'settings',
         'hidden' => 'hidden',
+        'style' => 'style',
         'visible_from' => 'visibleFrom',
-        'visible_until' => 'visibleUntil'
+        'visible_until' => 'visibleUntil',
+        'dry_run' => 'dryRun',
+        'allow_empty' => 'allowEmpty'
     ];
 
     /**
@@ -189,8 +201,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'settings' => 'setSettings',
         'hidden' => 'setHidden',
+        'style' => 'setStyle',
         'visible_from' => 'setVisibleFrom',
-        'visible_until' => 'setVisibleUntil'
+        'visible_until' => 'setVisibleUntil',
+        'dry_run' => 'setDryRun',
+        'allow_empty' => 'setAllowEmpty'
     ];
 
     /**
@@ -201,8 +216,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'settings' => 'getSettings',
         'hidden' => 'getHidden',
+        'style' => 'getStyle',
         'visible_from' => 'getVisibleFrom',
-        'visible_until' => 'getVisibleUntil'
+        'visible_until' => 'getVisibleUntil',
+        'dry_run' => 'getDryRun',
+        'allow_empty' => 'getAllowEmpty'
     ];
 
     /**
@@ -264,8 +282,11 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $this->setIfExists('settings', $data ?? [], null);
         $this->setIfExists('hidden', $data ?? [], null);
+        $this->setIfExists('style', $data ?? [], null);
         $this->setIfExists('visible_from', $data ?? [], null);
         $this->setIfExists('visible_until', $data ?? [], null);
+        $this->setIfExists('dry_run', $data ?? [], null);
+        $this->setIfExists('allow_empty', $data ?? [], null);
     }
 
     /**
@@ -365,6 +386,33 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
+     * Gets style
+     *
+     * @return \LinkyHub\Api\Model\BlocksUpdateRequestStyle|null
+     */
+    public function getStyle()
+    {
+        return $this->container['style'];
+    }
+
+    /**
+     * Sets style
+     *
+     * @param \LinkyHub\Api\Model\BlocksUpdateRequestStyle|null $style style
+     *
+     * @return self
+     */
+    public function setStyle($style)
+    {
+        if (is_null($style)) {
+            throw new \InvalidArgumentException('non-nullable style cannot be null');
+        }
+        $this->container['style'] = $style;
+
+        return $this;
+    }
+
+    /**
      * Gets visible_from
      *
      * @return \DateTime|null
@@ -428,6 +476,60 @@ class BlocksUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['visible_until'] = $visible_until;
+
+        return $this;
+    }
+
+    /**
+     * Gets dry_run
+     *
+     * @return bool|null
+     */
+    public function getDryRun()
+    {
+        return $this->container['dry_run'];
+    }
+
+    /**
+     * Sets dry_run
+     *
+     * @param bool|null $dry_run Validate the settings only; changes nothing.
+     *
+     * @return self
+     */
+    public function setDryRun($dry_run)
+    {
+        if (is_null($dry_run)) {
+            throw new \InvalidArgumentException('non-nullable dry_run cannot be null');
+        }
+        $this->container['dry_run'] = $dry_run;
+
+        return $this;
+    }
+
+    /**
+     * Gets allow_empty
+     *
+     * @return bool|null
+     */
+    public function getAllowEmpty()
+    {
+        return $this->container['allow_empty'];
+    }
+
+    /**
+     * Sets allow_empty
+     *
+     * @param bool|null $allow_empty Allow emptying the type’s required content (see blocks.create).
+     *
+     * @return self
+     */
+    public function setAllowEmpty($allow_empty)
+    {
+        if (is_null($allow_empty)) {
+            throw new \InvalidArgumentException('non-nullable allow_empty cannot be null');
+        }
+        $this->container['allow_empty'] = $allow_empty;
 
         return $this;
     }

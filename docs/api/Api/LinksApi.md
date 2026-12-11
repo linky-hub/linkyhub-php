@@ -15,7 +15,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `linksCreate()`
 
 ```php
-linksCreate($links_create_request): object
+linksCreate($links_create_request, $idempotency_key): object
 ```
 
 Create a short link to a public URL. The slug is generated unless given.
@@ -41,9 +41,10 @@ $apiInstance = new LinkyHub\Api\Api\LinksApi(
     $config
 );
 $links_create_request = new \LinkyHub\Api\Model\LinksCreateRequest(); // \LinkyHub\Api\Model\LinksCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->linksCreate($links_create_request);
+    $result = $apiInstance->linksCreate($links_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LinksApi->linksCreate: ', $e->getMessage(), PHP_EOL;
@@ -55,6 +56,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **links_create_request** | [**\LinkyHub\Api\Model\LinksCreateRequest**](../Model/LinksCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -76,7 +78,7 @@ try {
 ## `linksDelete()`
 
 ```php
-linksDelete($link_id): object
+linksDelete($link_id, $idempotency_key): object
 ```
 
 Delete a short link. Anyone following it afterwards gets a 404.
@@ -102,9 +104,10 @@ $apiInstance = new LinkyHub\Api\Api\LinksApi(
     $config
 );
 $link_id = 'link_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->linksDelete($link_id);
+    $result = $apiInstance->linksDelete($link_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LinksApi->linksDelete: ', $e->getMessage(), PHP_EOL;
@@ -116,6 +119,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **link_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -195,7 +199,7 @@ This endpoint does not need any parameter.
 ## `linksUpdate()`
 
 ```php
-linksUpdate($link_id, $links_update_request): object
+linksUpdate($link_id, $links_update_request, $idempotency_key): object
 ```
 
 Change where a short link points, its title, or switch it off.
@@ -222,9 +226,10 @@ $apiInstance = new LinkyHub\Api\Api\LinksApi(
 );
 $link_id = 'link_id_example'; // string
 $links_update_request = new \LinkyHub\Api\Model\LinksUpdateRequest(); // \LinkyHub\Api\Model\LinksUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->linksUpdate($link_id, $links_update_request);
+    $result = $apiInstance->linksUpdate($link_id, $links_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LinksApi->linksUpdate: ', $e->getMessage(), PHP_EOL;
@@ -237,6 +242,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **link_id** | **string**|  | |
 | **links_update_request** | [**\LinkyHub\Api\Model\LinksUpdateRequest**](../Model/LinksUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

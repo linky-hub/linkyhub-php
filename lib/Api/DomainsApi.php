@@ -137,36 +137,38 @@ class DomainsApi
     /**
      * Operation domainsCreate
      *
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      *
      * @param  \LinkyHub\Api\Model\DomainsCreateRequest $domains_create_request domains_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function domainsCreate($domains_create_request, string $contentType = self::contentTypes['domainsCreate'][0])
+    public function domainsCreate($domains_create_request, $idempotency_key = null, string $contentType = self::contentTypes['domainsCreate'][0])
     {
-        list($response) = $this->domainsCreateWithHttpInfo($domains_create_request, $contentType);
+        list($response) = $this->domainsCreateWithHttpInfo($domains_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
      * Operation domainsCreateWithHttpInfo
      *
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      *
      * @param  \LinkyHub\Api\Model\DomainsCreateRequest $domains_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function domainsCreateWithHttpInfo($domains_create_request, string $contentType = self::contentTypes['domainsCreate'][0])
+    public function domainsCreateWithHttpInfo($domains_create_request, $idempotency_key = null, string $contentType = self::contentTypes['domainsCreate'][0])
     {
-        $request = $this->domainsCreateRequest($domains_create_request, $contentType);
+        $request = $this->domainsCreateRequest($domains_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -254,17 +256,18 @@ class DomainsApi
     /**
      * Operation domainsCreateAsync
      *
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      *
      * @param  \LinkyHub\Api\Model\DomainsCreateRequest $domains_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function domainsCreateAsync($domains_create_request, string $contentType = self::contentTypes['domainsCreate'][0])
+    public function domainsCreateAsync($domains_create_request, $idempotency_key = null, string $contentType = self::contentTypes['domainsCreate'][0])
     {
-        return $this->domainsCreateAsyncWithHttpInfo($domains_create_request, $contentType)
+        return $this->domainsCreateAsyncWithHttpInfo($domains_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -275,18 +278,19 @@ class DomainsApi
     /**
      * Operation domainsCreateAsyncWithHttpInfo
      *
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      *
      * @param  \LinkyHub\Api\Model\DomainsCreateRequest $domains_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function domainsCreateAsyncWithHttpInfo($domains_create_request, string $contentType = self::contentTypes['domainsCreate'][0])
+    public function domainsCreateAsyncWithHttpInfo($domains_create_request, $idempotency_key = null, string $contentType = self::contentTypes['domainsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->domainsCreateRequest($domains_create_request, $contentType);
+        $request = $this->domainsCreateRequest($domains_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,12 +332,13 @@ class DomainsApi
      * Create request for operation 'domainsCreate'
      *
      * @param  \LinkyHub\Api\Model\DomainsCreateRequest $domains_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function domainsCreateRequest($domains_create_request, string $contentType = self::contentTypes['domainsCreate'][0])
+    public function domainsCreateRequest($domains_create_request, $idempotency_key = null, string $contentType = self::contentTypes['domainsCreate'][0])
     {
 
         // verify the required parameter 'domains_create_request' is set
@@ -343,6 +348,13 @@ class DomainsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DomainsApi.domainsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DomainsApi.domainsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/domains';
         $formParams = [];
@@ -352,6 +364,10 @@ class DomainsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -429,15 +445,16 @@ class DomainsApi
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      *
      * @param  string $domain_id domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function domainsDelete($domain_id, string $contentType = self::contentTypes['domainsDelete'][0])
+    public function domainsDelete($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsDelete'][0])
     {
-        list($response) = $this->domainsDeleteWithHttpInfo($domain_id, $contentType);
+        list($response) = $this->domainsDeleteWithHttpInfo($domain_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -447,15 +464,16 @@ class DomainsApi
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function domainsDeleteWithHttpInfo($domain_id, string $contentType = self::contentTypes['domainsDelete'][0])
+    public function domainsDeleteWithHttpInfo($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsDelete'][0])
     {
-        $request = $this->domainsDeleteRequest($domain_id, $contentType);
+        $request = $this->domainsDeleteRequest($domain_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -546,14 +564,15 @@ class DomainsApi
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function domainsDeleteAsync($domain_id, string $contentType = self::contentTypes['domainsDelete'][0])
+    public function domainsDeleteAsync($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsDelete'][0])
     {
-        return $this->domainsDeleteAsyncWithHttpInfo($domain_id, $contentType)
+        return $this->domainsDeleteAsyncWithHttpInfo($domain_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -567,15 +586,16 @@ class DomainsApi
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function domainsDeleteAsyncWithHttpInfo($domain_id, string $contentType = self::contentTypes['domainsDelete'][0])
+    public function domainsDeleteAsyncWithHttpInfo($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->domainsDeleteRequest($domain_id, $contentType);
+        $request = $this->domainsDeleteRequest($domain_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -617,12 +637,13 @@ class DomainsApi
      * Create request for operation 'domainsDelete'
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function domainsDeleteRequest($domain_id, string $contentType = self::contentTypes['domainsDelete'][0])
+    public function domainsDeleteRequest($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsDelete'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -638,6 +659,13 @@ class DomainsApi
             throw new \InvalidArgumentException('invalid length for "$domain_id" when calling DomainsApi.domainsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DomainsApi.domainsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DomainsApi.domainsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/domains/{domainId}';
         $formParams = [];
@@ -647,6 +675,10 @@ class DomainsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($domain_id !== null) {
@@ -995,15 +1027,16 @@ class DomainsApi
      * Check the domain’s TXT and CNAME records and advance its status.
      *
      * @param  string $domain_id domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsVerify'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function domainsVerify($domain_id, string $contentType = self::contentTypes['domainsVerify'][0])
+    public function domainsVerify($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsVerify'][0])
     {
-        list($response) = $this->domainsVerifyWithHttpInfo($domain_id, $contentType);
+        list($response) = $this->domainsVerifyWithHttpInfo($domain_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1013,15 +1046,16 @@ class DomainsApi
      * Check the domain’s TXT and CNAME records and advance its status.
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsVerify'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function domainsVerifyWithHttpInfo($domain_id, string $contentType = self::contentTypes['domainsVerify'][0])
+    public function domainsVerifyWithHttpInfo($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsVerify'][0])
     {
-        $request = $this->domainsVerifyRequest($domain_id, $contentType);
+        $request = $this->domainsVerifyRequest($domain_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1112,14 +1146,15 @@ class DomainsApi
      * Check the domain’s TXT and CNAME records and advance its status.
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsVerify'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function domainsVerifyAsync($domain_id, string $contentType = self::contentTypes['domainsVerify'][0])
+    public function domainsVerifyAsync($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsVerify'][0])
     {
-        return $this->domainsVerifyAsyncWithHttpInfo($domain_id, $contentType)
+        return $this->domainsVerifyAsyncWithHttpInfo($domain_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1133,15 +1168,16 @@ class DomainsApi
      * Check the domain’s TXT and CNAME records and advance its status.
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsVerify'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function domainsVerifyAsyncWithHttpInfo($domain_id, string $contentType = self::contentTypes['domainsVerify'][0])
+    public function domainsVerifyAsyncWithHttpInfo($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsVerify'][0])
     {
         $returnType = 'object';
-        $request = $this->domainsVerifyRequest($domain_id, $contentType);
+        $request = $this->domainsVerifyRequest($domain_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1183,12 +1219,13 @@ class DomainsApi
      * Create request for operation 'domainsVerify'
      *
      * @param  string $domain_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['domainsVerify'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function domainsVerifyRequest($domain_id, string $contentType = self::contentTypes['domainsVerify'][0])
+    public function domainsVerifyRequest($domain_id, $idempotency_key = null, string $contentType = self::contentTypes['domainsVerify'][0])
     {
 
         // verify the required parameter 'domain_id' is set
@@ -1204,6 +1241,13 @@ class DomainsApi
             throw new \InvalidArgumentException('invalid length for "$domain_id" when calling DomainsApi.domainsVerify, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DomainsApi.domainsVerify, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DomainsApi.domainsVerify, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/domains/{domainId}/verify';
         $formParams = [];
@@ -1213,6 +1257,10 @@ class DomainsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($domain_id !== null) {

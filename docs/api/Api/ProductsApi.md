@@ -82,7 +82,7 @@ try {
 ## `productsDelete()`
 
 ```php
-productsDelete($product_id): object
+productsDelete($product_id, $idempotency_key): object
 ```
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
@@ -108,9 +108,10 @@ $apiInstance = new LinkyHub\Api\Api\ProductsApi(
     $config
 );
 $product_id = 'product_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->productsDelete($product_id);
+    $result = $apiInstance->productsDelete($product_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductsApi->productsDelete: ', $e->getMessage(), PHP_EOL;
@@ -122,6 +123,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -143,7 +145,7 @@ try {
 ## `productsFilesAdd()`
 
 ```php
-productsFilesAdd($product_id, $file): object
+productsFilesAdd($product_id, $file, $idempotency_key): object
 ```
 
 Attach a file buyers receive after paying (multipart, part \"file\").
@@ -170,9 +172,10 @@ $apiInstance = new LinkyHub\Api\Api\ProductsApi(
 );
 $product_id = 'product_id_example'; // string
 $file = 'file_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->productsFilesAdd($product_id, $file);
+    $result = $apiInstance->productsFilesAdd($product_id, $file, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductsApi->productsFilesAdd: ', $e->getMessage(), PHP_EOL;
@@ -185,6 +188,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
 | **file** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -206,7 +210,7 @@ try {
 ## `productsFilesDelete()`
 
 ```php
-productsFilesDelete($product_id, $asset_id): object
+productsFilesDelete($product_id, $asset_id, $idempotency_key): object
 ```
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
@@ -233,9 +237,10 @@ $apiInstance = new LinkyHub\Api\Api\ProductsApi(
 );
 $product_id = 'product_id_example'; // string
 $asset_id = 'asset_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->productsFilesDelete($product_id, $asset_id);
+    $result = $apiInstance->productsFilesDelete($product_id, $asset_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductsApi->productsFilesDelete: ', $e->getMessage(), PHP_EOL;
@@ -248,6 +253,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
 | **asset_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -397,7 +403,7 @@ try {
 ## `productsMakeCourse()`
 
 ```php
-productsMakeCourse($product_id): object
+productsMakeCourse($product_id, $idempotency_key): object
 ```
 
 Turn a product into a course, so buyers get its lessons.
@@ -423,9 +429,10 @@ $apiInstance = new LinkyHub\Api\Api\ProductsApi(
     $config
 );
 $product_id = 'product_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->productsMakeCourse($product_id);
+    $result = $apiInstance->productsMakeCourse($product_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductsApi->productsMakeCourse: ', $e->getMessage(), PHP_EOL;
@@ -437,6 +444,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -458,7 +466,7 @@ try {
 ## `productsUpdate()`
 
 ```php
-productsUpdate($product_id, $products_update_request): \LinkyHub\Api\Model\ProductsList200ResponseDataInner
+productsUpdate($product_id, $products_update_request, $idempotency_key): \LinkyHub\Api\Model\ProductsList200ResponseDataInner
 ```
 
 Change a product. Only the fields sent change; images replace the whole gallery.
@@ -485,9 +493,10 @@ $apiInstance = new LinkyHub\Api\Api\ProductsApi(
 );
 $product_id = 'product_id_example'; // string
 $products_update_request = new \LinkyHub\Api\Model\ProductsUpdateRequest(); // \LinkyHub\Api\Model\ProductsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->productsUpdate($product_id, $products_update_request);
+    $result = $apiInstance->productsUpdate($product_id, $products_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductsApi->productsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -500,6 +509,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
 | **products_update_request** | [**\LinkyHub\Api\Model\ProductsUpdateRequest**](../Model/ProductsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

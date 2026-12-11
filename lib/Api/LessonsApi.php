@@ -144,15 +144,16 @@ class LessonsApi
      *
      * @param  string $product_id product_id (required)
      * @param  \LinkyHub\Api\Model\LessonsCreateRequest $lessons_create_request lessons_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function lessonsCreate($product_id, $lessons_create_request, string $contentType = self::contentTypes['lessonsCreate'][0])
+    public function lessonsCreate($product_id, $lessons_create_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsCreate'][0])
     {
-        list($response) = $this->lessonsCreateWithHttpInfo($product_id, $lessons_create_request, $contentType);
+        list($response) = $this->lessonsCreateWithHttpInfo($product_id, $lessons_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -163,15 +164,16 @@ class LessonsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\LessonsCreateRequest $lessons_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function lessonsCreateWithHttpInfo($product_id, $lessons_create_request, string $contentType = self::contentTypes['lessonsCreate'][0])
+    public function lessonsCreateWithHttpInfo($product_id, $lessons_create_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsCreate'][0])
     {
-        $request = $this->lessonsCreateRequest($product_id, $lessons_create_request, $contentType);
+        $request = $this->lessonsCreateRequest($product_id, $lessons_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -263,14 +265,15 @@ class LessonsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\LessonsCreateRequest $lessons_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsCreateAsync($product_id, $lessons_create_request, string $contentType = self::contentTypes['lessonsCreate'][0])
+    public function lessonsCreateAsync($product_id, $lessons_create_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsCreate'][0])
     {
-        return $this->lessonsCreateAsyncWithHttpInfo($product_id, $lessons_create_request, $contentType)
+        return $this->lessonsCreateAsyncWithHttpInfo($product_id, $lessons_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -285,15 +288,16 @@ class LessonsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\LessonsCreateRequest $lessons_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsCreateAsyncWithHttpInfo($product_id, $lessons_create_request, string $contentType = self::contentTypes['lessonsCreate'][0])
+    public function lessonsCreateAsyncWithHttpInfo($product_id, $lessons_create_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->lessonsCreateRequest($product_id, $lessons_create_request, $contentType);
+        $request = $this->lessonsCreateRequest($product_id, $lessons_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -336,12 +340,13 @@ class LessonsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\LessonsCreateRequest $lessons_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function lessonsCreateRequest($product_id, $lessons_create_request, string $contentType = self::contentTypes['lessonsCreate'][0])
+    public function lessonsCreateRequest($product_id, $lessons_create_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsCreate'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -364,6 +369,13 @@ class LessonsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}/lessons';
         $formParams = [];
@@ -373,6 +385,10 @@ class LessonsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {
@@ -458,15 +474,16 @@ class LessonsApi
      * Delete a lesson.
      *
      * @param  string $lesson_id lesson_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function lessonsDelete($lesson_id, string $contentType = self::contentTypes['lessonsDelete'][0])
+    public function lessonsDelete($lesson_id, $idempotency_key = null, string $contentType = self::contentTypes['lessonsDelete'][0])
     {
-        list($response) = $this->lessonsDeleteWithHttpInfo($lesson_id, $contentType);
+        list($response) = $this->lessonsDeleteWithHttpInfo($lesson_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -476,15 +493,16 @@ class LessonsApi
      * Delete a lesson.
      *
      * @param  string $lesson_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function lessonsDeleteWithHttpInfo($lesson_id, string $contentType = self::contentTypes['lessonsDelete'][0])
+    public function lessonsDeleteWithHttpInfo($lesson_id, $idempotency_key = null, string $contentType = self::contentTypes['lessonsDelete'][0])
     {
-        $request = $this->lessonsDeleteRequest($lesson_id, $contentType);
+        $request = $this->lessonsDeleteRequest($lesson_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -575,14 +593,15 @@ class LessonsApi
      * Delete a lesson.
      *
      * @param  string $lesson_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsDeleteAsync($lesson_id, string $contentType = self::contentTypes['lessonsDelete'][0])
+    public function lessonsDeleteAsync($lesson_id, $idempotency_key = null, string $contentType = self::contentTypes['lessonsDelete'][0])
     {
-        return $this->lessonsDeleteAsyncWithHttpInfo($lesson_id, $contentType)
+        return $this->lessonsDeleteAsyncWithHttpInfo($lesson_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -596,15 +615,16 @@ class LessonsApi
      * Delete a lesson.
      *
      * @param  string $lesson_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsDeleteAsyncWithHttpInfo($lesson_id, string $contentType = self::contentTypes['lessonsDelete'][0])
+    public function lessonsDeleteAsyncWithHttpInfo($lesson_id, $idempotency_key = null, string $contentType = self::contentTypes['lessonsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->lessonsDeleteRequest($lesson_id, $contentType);
+        $request = $this->lessonsDeleteRequest($lesson_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -646,12 +666,13 @@ class LessonsApi
      * Create request for operation 'lessonsDelete'
      *
      * @param  string $lesson_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function lessonsDeleteRequest($lesson_id, string $contentType = self::contentTypes['lessonsDelete'][0])
+    public function lessonsDeleteRequest($lesson_id, $idempotency_key = null, string $contentType = self::contentTypes['lessonsDelete'][0])
     {
 
         // verify the required parameter 'lesson_id' is set
@@ -667,6 +688,13 @@ class LessonsApi
             throw new \InvalidArgumentException('invalid length for "$lesson_id" when calling LessonsApi.lessonsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/lessons/{lessonId}';
         $formParams = [];
@@ -676,6 +704,10 @@ class LessonsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($lesson_id !== null) {
@@ -1051,15 +1083,16 @@ class LessonsApi
      *
      * @param  string $lesson_id lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsMoveRequest $lessons_move_request lessons_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsMove'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function lessonsMove($lesson_id, $lessons_move_request, string $contentType = self::contentTypes['lessonsMove'][0])
+    public function lessonsMove($lesson_id, $lessons_move_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsMove'][0])
     {
-        list($response) = $this->lessonsMoveWithHttpInfo($lesson_id, $lessons_move_request, $contentType);
+        list($response) = $this->lessonsMoveWithHttpInfo($lesson_id, $lessons_move_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1070,15 +1103,16 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsMoveRequest $lessons_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsMove'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function lessonsMoveWithHttpInfo($lesson_id, $lessons_move_request, string $contentType = self::contentTypes['lessonsMove'][0])
+    public function lessonsMoveWithHttpInfo($lesson_id, $lessons_move_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsMove'][0])
     {
-        $request = $this->lessonsMoveRequest($lesson_id, $lessons_move_request, $contentType);
+        $request = $this->lessonsMoveRequest($lesson_id, $lessons_move_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1170,14 +1204,15 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsMoveRequest $lessons_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsMove'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsMoveAsync($lesson_id, $lessons_move_request, string $contentType = self::contentTypes['lessonsMove'][0])
+    public function lessonsMoveAsync($lesson_id, $lessons_move_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsMove'][0])
     {
-        return $this->lessonsMoveAsyncWithHttpInfo($lesson_id, $lessons_move_request, $contentType)
+        return $this->lessonsMoveAsyncWithHttpInfo($lesson_id, $lessons_move_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1192,15 +1227,16 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsMoveRequest $lessons_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsMove'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsMoveAsyncWithHttpInfo($lesson_id, $lessons_move_request, string $contentType = self::contentTypes['lessonsMove'][0])
+    public function lessonsMoveAsyncWithHttpInfo($lesson_id, $lessons_move_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsMove'][0])
     {
         $returnType = 'object';
-        $request = $this->lessonsMoveRequest($lesson_id, $lessons_move_request, $contentType);
+        $request = $this->lessonsMoveRequest($lesson_id, $lessons_move_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1243,12 +1279,13 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsMoveRequest $lessons_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsMove'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function lessonsMoveRequest($lesson_id, $lessons_move_request, string $contentType = self::contentTypes['lessonsMove'][0])
+    public function lessonsMoveRequest($lesson_id, $lessons_move_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsMove'][0])
     {
 
         // verify the required parameter 'lesson_id' is set
@@ -1271,6 +1308,13 @@ class LessonsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsMove, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsMove, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/lessons/{lessonId}/move';
         $formParams = [];
@@ -1280,6 +1324,10 @@ class LessonsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($lesson_id !== null) {
@@ -1366,15 +1414,16 @@ class LessonsApi
      *
      * @param  string $lesson_id lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsUpdateRequest $lessons_update_request lessons_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function lessonsUpdate($lesson_id, $lessons_update_request, string $contentType = self::contentTypes['lessonsUpdate'][0])
+    public function lessonsUpdate($lesson_id, $lessons_update_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsUpdate'][0])
     {
-        list($response) = $this->lessonsUpdateWithHttpInfo($lesson_id, $lessons_update_request, $contentType);
+        list($response) = $this->lessonsUpdateWithHttpInfo($lesson_id, $lessons_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1385,15 +1434,16 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsUpdateRequest $lessons_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function lessonsUpdateWithHttpInfo($lesson_id, $lessons_update_request, string $contentType = self::contentTypes['lessonsUpdate'][0])
+    public function lessonsUpdateWithHttpInfo($lesson_id, $lessons_update_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsUpdate'][0])
     {
-        $request = $this->lessonsUpdateRequest($lesson_id, $lessons_update_request, $contentType);
+        $request = $this->lessonsUpdateRequest($lesson_id, $lessons_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1485,14 +1535,15 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsUpdateRequest $lessons_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsUpdateAsync($lesson_id, $lessons_update_request, string $contentType = self::contentTypes['lessonsUpdate'][0])
+    public function lessonsUpdateAsync($lesson_id, $lessons_update_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsUpdate'][0])
     {
-        return $this->lessonsUpdateAsyncWithHttpInfo($lesson_id, $lessons_update_request, $contentType)
+        return $this->lessonsUpdateAsyncWithHttpInfo($lesson_id, $lessons_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1507,15 +1558,16 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsUpdateRequest $lessons_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function lessonsUpdateAsyncWithHttpInfo($lesson_id, $lessons_update_request, string $contentType = self::contentTypes['lessonsUpdate'][0])
+    public function lessonsUpdateAsyncWithHttpInfo($lesson_id, $lessons_update_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->lessonsUpdateRequest($lesson_id, $lessons_update_request, $contentType);
+        $request = $this->lessonsUpdateRequest($lesson_id, $lessons_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1558,12 +1610,13 @@ class LessonsApi
      *
      * @param  string $lesson_id (required)
      * @param  \LinkyHub\Api\Model\LessonsUpdateRequest $lessons_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lessonsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function lessonsUpdateRequest($lesson_id, $lessons_update_request, string $contentType = self::contentTypes['lessonsUpdate'][0])
+    public function lessonsUpdateRequest($lesson_id, $lessons_update_request, $idempotency_key = null, string $contentType = self::contentTypes['lessonsUpdate'][0])
     {
 
         // verify the required parameter 'lesson_id' is set
@@ -1586,6 +1639,13 @@ class LessonsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LessonsApi.lessonsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/lessons/{lessonId}';
         $formParams = [];
@@ -1595,6 +1655,10 @@ class LessonsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($lesson_id !== null) {

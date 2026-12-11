@@ -249,6 +249,7 @@ class ProfileUpdateRequestSocialLinksInner implements ModelInterface, ArrayAcces
     public const PLATFORM_PINTEREST = 'PINTEREST';
     public const PLATFORM_REDDIT = 'REDDIT';
     public const PLATFORM_TUMBLR = 'TUMBLR';
+    public const PLATFORM_DAILYMOTION = 'DAILYMOTION';
     public const PLATFORM_BLUESKY = 'BLUESKY';
     public const PLATFORM_MASTODON = 'MASTODON';
     public const PLATFORM_WHATSAPP = 'WHATSAPP';
@@ -271,6 +272,12 @@ class ProfileUpdateRequestSocialLinksInner implements ModelInterface, ArrayAcces
     public const PLATFORM_SHOPIFY = 'SHOPIFY';
     public const PLATFORM_AMAZON = 'AMAZON';
     public const PLATFORM_KICKSTARTER = 'KICKSTARTER';
+    public const PLATFORM_EBAY = 'EBAY';
+    public const PLATFORM_POSHMARK = 'POSHMARK';
+    public const PLATFORM_MERCARI = 'MERCARI';
+    public const PLATFORM_DEPOP = 'DEPOP';
+    public const PLATFORM_GRAILED = 'GRAILED';
+    public const PLATFORM_VINTED = 'VINTED';
     public const PLATFORM_VIMEO = 'VIMEO';
     public const PLATFORM_RUMBLE = 'RUMBLE';
     public const PLATFORM_KICK = 'KICK';
@@ -283,6 +290,12 @@ class ProfileUpdateRequestSocialLinksInner implements ModelInterface, ArrayAcces
     public const PLATFORM_IMDB = 'IMDB';
     public const PLATFORM_CAMEO = 'CAMEO';
     public const PLATFORM_CALENDLY = 'CALENDLY';
+    public const PLATFORM_WHOP = 'WHOP';
+    public const PLATFORM_APP_STORE = 'APP_STORE';
+    public const PLATFORM_GOOGLE_PLAY = 'GOOGLE_PLAY';
+    public const PLATFORM_CHROME_EXTENSION = 'CHROME_EXTENSION';
+    public const PLATFORM_EDGE_ADDON = 'EDGE_ADDON';
+    public const PLATFORM_FIREFOX_ADDON = 'FIREFOX_ADDON';
     public const PLATFORM_EMAIL = 'EMAIL';
     public const PLATFORM_PHONE = 'PHONE';
     public const PLATFORM_WEBSITE = 'WEBSITE';
@@ -310,6 +323,7 @@ class ProfileUpdateRequestSocialLinksInner implements ModelInterface, ArrayAcces
             self::PLATFORM_PINTEREST,
             self::PLATFORM_REDDIT,
             self::PLATFORM_TUMBLR,
+            self::PLATFORM_DAILYMOTION,
             self::PLATFORM_BLUESKY,
             self::PLATFORM_MASTODON,
             self::PLATFORM_WHATSAPP,
@@ -332,6 +346,12 @@ class ProfileUpdateRequestSocialLinksInner implements ModelInterface, ArrayAcces
             self::PLATFORM_SHOPIFY,
             self::PLATFORM_AMAZON,
             self::PLATFORM_KICKSTARTER,
+            self::PLATFORM_EBAY,
+            self::PLATFORM_POSHMARK,
+            self::PLATFORM_MERCARI,
+            self::PLATFORM_DEPOP,
+            self::PLATFORM_GRAILED,
+            self::PLATFORM_VINTED,
             self::PLATFORM_VIMEO,
             self::PLATFORM_RUMBLE,
             self::PLATFORM_KICK,
@@ -344,6 +364,12 @@ class ProfileUpdateRequestSocialLinksInner implements ModelInterface, ArrayAcces
             self::PLATFORM_IMDB,
             self::PLATFORM_CAMEO,
             self::PLATFORM_CALENDLY,
+            self::PLATFORM_WHOP,
+            self::PLATFORM_APP_STORE,
+            self::PLATFORM_GOOGLE_PLAY,
+            self::PLATFORM_CHROME_EXTENSION,
+            self::PLATFORM_EDGE_ADDON,
+            self::PLATFORM_FIREFOX_ADDON,
             self::PLATFORM_EMAIL,
             self::PLATFORM_PHONE,
             self::PLATFORM_WEBSITE,

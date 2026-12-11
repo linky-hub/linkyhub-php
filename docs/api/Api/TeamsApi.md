@@ -85,7 +85,7 @@ try {
 ## `teamsBrandingUpdate()`
 
 ```php
-teamsBrandingUpdate($team_id, $teams_branding_update_request): object
+teamsBrandingUpdate($team_id, $teams_branding_update_request, $idempotency_key): object
 ```
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
@@ -112,9 +112,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 );
 $team_id = 'team_id_example'; // string
 $teams_branding_update_request = new \LinkyHub\Api\Model\TeamsBrandingUpdateRequest(); // \LinkyHub\Api\Model\TeamsBrandingUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsBrandingUpdate($team_id, $teams_branding_update_request);
+    $result = $apiInstance->teamsBrandingUpdate($team_id, $teams_branding_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsBrandingUpdate: ', $e->getMessage(), PHP_EOL;
@@ -127,6 +128,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
 | **teams_branding_update_request** | [**\LinkyHub\Api\Model\TeamsBrandingUpdateRequest**](../Model/TeamsBrandingUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -148,7 +150,7 @@ try {
 ## `teamsCreate()`
 
 ```php
-teamsCreate($teams_create_request): object
+teamsCreate($teams_create_request, $idempotency_key): object
 ```
 
 Create a team, owned by the creator (Business).
@@ -174,9 +176,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
     $config
 );
 $teams_create_request = new \LinkyHub\Api\Model\TeamsCreateRequest(); // \LinkyHub\Api\Model\TeamsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsCreate($teams_create_request);
+    $result = $apiInstance->teamsCreate($teams_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsCreate: ', $e->getMessage(), PHP_EOL;
@@ -188,6 +191,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **teams_create_request** | [**\LinkyHub\Api\Model\TeamsCreateRequest**](../Model/TeamsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -209,7 +213,7 @@ try {
 ## `teamsDelete()`
 
 ```php
-teamsDelete($team_id): object
+teamsDelete($team_id, $idempotency_key): object
 ```
 
 Delete a team. Its profiles survive, detached from it.
@@ -235,9 +239,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
     $config
 );
 $team_id = 'team_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsDelete($team_id);
+    $result = $apiInstance->teamsDelete($team_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsDelete: ', $e->getMessage(), PHP_EOL;
@@ -249,6 +254,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -331,7 +337,7 @@ try {
 ## `teamsInvitesCreate()`
 
 ```php
-teamsInvitesCreate($team_id, $teams_invites_create_request): object
+teamsInvitesCreate($team_id, $teams_invites_create_request, $idempotency_key): object
 ```
 
 Invite someone to a team.
@@ -358,9 +364,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 );
 $team_id = 'team_id_example'; // string
 $teams_invites_create_request = new \LinkyHub\Api\Model\TeamsInvitesCreateRequest(); // \LinkyHub\Api\Model\TeamsInvitesCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsInvitesCreate($team_id, $teams_invites_create_request);
+    $result = $apiInstance->teamsInvitesCreate($team_id, $teams_invites_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsInvitesCreate: ', $e->getMessage(), PHP_EOL;
@@ -373,6 +380,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
 | **teams_invites_create_request** | [**\LinkyHub\Api\Model\TeamsInvitesCreateRequest**](../Model/TeamsInvitesCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -394,7 +402,7 @@ try {
 ## `teamsInvitesDelete()`
 
 ```php
-teamsInvitesDelete($team_id, $invite_id): object
+teamsInvitesDelete($team_id, $invite_id, $idempotency_key): object
 ```
 
 Withdraw a pending invite.
@@ -421,9 +429,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 );
 $team_id = 'team_id_example'; // string
 $invite_id = 'invite_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsInvitesDelete($team_id, $invite_id);
+    $result = $apiInstance->teamsInvitesDelete($team_id, $invite_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsInvitesDelete: ', $e->getMessage(), PHP_EOL;
@@ -436,6 +445,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
 | **invite_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -515,7 +525,7 @@ This endpoint does not need any parameter.
 ## `teamsMembersDelete()`
 
 ```php
-teamsMembersDelete($team_id, $member_user_id): object
+teamsMembersDelete($team_id, $member_user_id, $idempotency_key): object
 ```
 
 Remove a member from a team.
@@ -542,9 +552,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 );
 $team_id = 'team_id_example'; // string
 $member_user_id = 'member_user_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsMembersDelete($team_id, $member_user_id);
+    $result = $apiInstance->teamsMembersDelete($team_id, $member_user_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsMembersDelete: ', $e->getMessage(), PHP_EOL;
@@ -557,6 +568,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
 | **member_user_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -578,7 +590,7 @@ try {
 ## `teamsMembersUpdate()`
 
 ```php
-teamsMembersUpdate($team_id, $member_user_id, $teams_members_update_request): object
+teamsMembersUpdate($team_id, $member_user_id, $teams_members_update_request, $idempotency_key): object
 ```
 
 Change a member’s role.
@@ -606,9 +618,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 $team_id = 'team_id_example'; // string
 $member_user_id = 'member_user_id_example'; // string
 $teams_members_update_request = new \LinkyHub\Api\Model\TeamsMembersUpdateRequest(); // \LinkyHub\Api\Model\TeamsMembersUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsMembersUpdate($team_id, $member_user_id, $teams_members_update_request);
+    $result = $apiInstance->teamsMembersUpdate($team_id, $member_user_id, $teams_members_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsMembersUpdate: ', $e->getMessage(), PHP_EOL;
@@ -622,6 +635,7 @@ try {
 | **team_id** | **string**|  | |
 | **member_user_id** | **string**|  | |
 | **teams_members_update_request** | [**\LinkyHub\Api\Model\TeamsMembersUpdateRequest**](../Model/TeamsMembersUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -643,7 +657,7 @@ try {
 ## `teamsProfilesCreate()`
 
 ```php
-teamsProfilesCreate($team_id, $teams_profiles_create_request): object
+teamsProfilesCreate($team_id, $teams_profiles_create_request, $idempotency_key): object
 ```
 
 Add a profile to a team, under a new username, as a draft page.
@@ -670,9 +684,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 );
 $team_id = 'team_id_example'; // string
 $teams_profiles_create_request = new \LinkyHub\Api\Model\TeamsProfilesCreateRequest(); // \LinkyHub\Api\Model\TeamsProfilesCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsProfilesCreate($team_id, $teams_profiles_create_request);
+    $result = $apiInstance->teamsProfilesCreate($team_id, $teams_profiles_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsProfilesCreate: ', $e->getMessage(), PHP_EOL;
@@ -685,6 +700,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
 | **teams_profiles_create_request** | [**\LinkyHub\Api\Model\TeamsProfilesCreateRequest**](../Model/TeamsProfilesCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -767,7 +783,7 @@ try {
 ## `teamsUpdate()`
 
 ```php
-teamsUpdate($team_id, $teams_create_request): object
+teamsUpdate($team_id, $teams_create_request, $idempotency_key): object
 ```
 
 Rename a team.
@@ -794,9 +810,10 @@ $apiInstance = new LinkyHub\Api\Api\TeamsApi(
 );
 $team_id = 'team_id_example'; // string
 $teams_create_request = new \LinkyHub\Api\Model\TeamsCreateRequest(); // \LinkyHub\Api\Model\TeamsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->teamsUpdate($team_id, $teams_create_request);
+    $result = $apiInstance->teamsUpdate($team_id, $teams_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TeamsApi->teamsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -809,6 +826,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **team_id** | **string**|  | |
 | **teams_create_request** | [**\LinkyHub\Api\Model\TeamsCreateRequest**](../Model/TeamsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

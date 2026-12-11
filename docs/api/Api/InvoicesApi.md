@@ -18,7 +18,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `invoicesCreate()`
 
 ```php
-invoicesCreate($invoices_create_request): object
+invoicesCreate($invoices_create_request, $idempotency_key): object
 ```
 
 Create a one-line draft invoice.
@@ -44,9 +44,10 @@ $apiInstance = new LinkyHub\Api\Api\InvoicesApi(
     $config
 );
 $invoices_create_request = new \LinkyHub\Api\Model\InvoicesCreateRequest(); // \LinkyHub\Api\Model\InvoicesCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->invoicesCreate($invoices_create_request);
+    $result = $apiInstance->invoicesCreate($invoices_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InvoicesApi->invoicesCreate: ', $e->getMessage(), PHP_EOL;
@@ -58,6 +59,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **invoices_create_request** | [**\LinkyHub\Api\Model\InvoicesCreateRequest**](../Model/InvoicesCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -79,7 +81,7 @@ try {
 ## `invoicesDelete()`
 
 ```php
-invoicesDelete($invoice_id): object
+invoicesDelete($invoice_id, $idempotency_key): object
 ```
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
@@ -105,9 +107,10 @@ $apiInstance = new LinkyHub\Api\Api\InvoicesApi(
     $config
 );
 $invoice_id = 'invoice_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->invoicesDelete($invoice_id);
+    $result = $apiInstance->invoicesDelete($invoice_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InvoicesApi->invoicesDelete: ', $e->getMessage(), PHP_EOL;
@@ -119,6 +122,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **invoice_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -259,7 +263,7 @@ This endpoint does not need any parameter.
 ## `invoicesReplace()`
 
 ```php
-invoicesReplace($invoice_id, $invoices_replace_request): object
+invoicesReplace($invoice_id, $invoices_replace_request, $idempotency_key): object
 ```
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
@@ -286,9 +290,10 @@ $apiInstance = new LinkyHub\Api\Api\InvoicesApi(
 );
 $invoice_id = 'invoice_id_example'; // string
 $invoices_replace_request = new \LinkyHub\Api\Model\InvoicesReplaceRequest(); // \LinkyHub\Api\Model\InvoicesReplaceRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->invoicesReplace($invoice_id, $invoices_replace_request);
+    $result = $apiInstance->invoicesReplace($invoice_id, $invoices_replace_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InvoicesApi->invoicesReplace: ', $e->getMessage(), PHP_EOL;
@@ -301,6 +306,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **invoice_id** | **string**|  | |
 | **invoices_replace_request** | [**\LinkyHub\Api\Model\InvoicesReplaceRequest**](../Model/InvoicesReplaceRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -322,7 +328,7 @@ try {
 ## `invoicesSend()`
 
 ```php
-invoicesSend($invoice_id): object
+invoicesSend($invoice_id, $idempotency_key): object
 ```
 
 Mark an invoice sent and email the client its link.
@@ -348,9 +354,10 @@ $apiInstance = new LinkyHub\Api\Api\InvoicesApi(
     $config
 );
 $invoice_id = 'invoice_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->invoicesSend($invoice_id);
+    $result = $apiInstance->invoicesSend($invoice_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InvoicesApi->invoicesSend: ', $e->getMessage(), PHP_EOL;
@@ -362,6 +369,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **invoice_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -383,7 +391,7 @@ try {
 ## `invoicesUpdate()`
 
 ```php
-invoicesUpdate($invoice_id, $invoices_update_request): object
+invoicesUpdate($invoice_id, $invoices_update_request, $idempotency_key): object
 ```
 
 Mark an invoice paid or void.
@@ -410,9 +418,10 @@ $apiInstance = new LinkyHub\Api\Api\InvoicesApi(
 );
 $invoice_id = 'invoice_id_example'; // string
 $invoices_update_request = new \LinkyHub\Api\Model\InvoicesUpdateRequest(); // \LinkyHub\Api\Model\InvoicesUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->invoicesUpdate($invoice_id, $invoices_update_request);
+    $result = $apiInstance->invoicesUpdate($invoice_id, $invoices_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InvoicesApi->invoicesUpdate: ', $e->getMessage(), PHP_EOL;
@@ -425,6 +434,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **invoice_id** | **string**|  | |
 | **invoices_update_request** | [**\LinkyHub\Api\Model\InvoicesUpdateRequest**](../Model/InvoicesUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

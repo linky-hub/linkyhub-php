@@ -57,7 +57,8 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var string[]
       */
     protected static $openAPITypes = [
-        'theme' => '\LinkyHub\Api\Model\PagesThemeRequestTheme'
+        'theme' => '\LinkyHub\Api\Model\PagesThemeRequestTheme',
+        'draft' => 'bool'
     ];
 
     /**
@@ -68,7 +69,8 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'theme' => null
+        'theme' => null,
+        'draft' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'theme' => false
+        'theme' => false,
+        'draft' => false
     ];
 
     /**
@@ -166,7 +169,8 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $attributeMap = [
-        'theme' => 'theme'
+        'theme' => 'theme',
+        'draft' => 'draft'
     ];
 
     /**
@@ -175,7 +179,8 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $setters = [
-        'theme' => 'setTheme'
+        'theme' => 'setTheme',
+        'draft' => 'setDraft'
     ];
 
     /**
@@ -184,7 +189,8 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $getters = [
-        'theme' => 'getTheme'
+        'theme' => 'getTheme',
+        'draft' => 'getDraft'
     ];
 
     /**
@@ -245,6 +251,7 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('theme', $data ?? [], null);
+        $this->setIfExists('draft', $data ?? [], null);
     }
 
     /**
@@ -315,6 +322,33 @@ class PagesThemeRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable theme cannot be null');
         }
         $this->container['theme'] = $theme;
+
+        return $this;
+    }
+
+    /**
+     * Gets draft
+     *
+     * @return bool|null
+     */
+    public function getDraft()
+    {
+        return $this->container['draft'];
+    }
+
+    /**
+     * Sets draft
+     *
+     * @param bool|null $draft Write the theme into the page’s draft instead of the live page; see drafts.publish.
+     *
+     * @return self
+     */
+    public function setDraft($draft)
+    {
+        if (is_null($draft)) {
+            throw new \InvalidArgumentException('non-nullable draft cannot be null');
+        }
+        $this->container['draft'] = $draft;
 
         return $this;
     }

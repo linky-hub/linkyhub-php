@@ -457,15 +457,16 @@ class ProductsApi
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      *
      * @param  string $product_id product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function productsDelete($product_id, string $contentType = self::contentTypes['productsDelete'][0])
+    public function productsDelete($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsDelete'][0])
     {
-        list($response) = $this->productsDeleteWithHttpInfo($product_id, $contentType);
+        list($response) = $this->productsDeleteWithHttpInfo($product_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -475,15 +476,16 @@ class ProductsApi
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function productsDeleteWithHttpInfo($product_id, string $contentType = self::contentTypes['productsDelete'][0])
+    public function productsDeleteWithHttpInfo($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsDelete'][0])
     {
-        $request = $this->productsDeleteRequest($product_id, $contentType);
+        $request = $this->productsDeleteRequest($product_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -574,14 +576,15 @@ class ProductsApi
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsDeleteAsync($product_id, string $contentType = self::contentTypes['productsDelete'][0])
+    public function productsDeleteAsync($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsDelete'][0])
     {
-        return $this->productsDeleteAsyncWithHttpInfo($product_id, $contentType)
+        return $this->productsDeleteAsyncWithHttpInfo($product_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -595,15 +598,16 @@ class ProductsApi
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsDeleteAsyncWithHttpInfo($product_id, string $contentType = self::contentTypes['productsDelete'][0])
+    public function productsDeleteAsyncWithHttpInfo($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->productsDeleteRequest($product_id, $contentType);
+        $request = $this->productsDeleteRequest($product_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -645,12 +649,13 @@ class ProductsApi
      * Create request for operation 'productsDelete'
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function productsDeleteRequest($product_id, string $contentType = self::contentTypes['productsDelete'][0])
+    public function productsDeleteRequest($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsDelete'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -666,6 +671,13 @@ class ProductsApi
             throw new \InvalidArgumentException('invalid length for "$product_id" when calling ProductsApi.productsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}';
         $formParams = [];
@@ -675,6 +687,10 @@ class ProductsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {
@@ -754,15 +770,16 @@ class ProductsApi
      *
      * @param  string $product_id product_id (required)
      * @param  string $file file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesAdd'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function productsFilesAdd($product_id, $file, string $contentType = self::contentTypes['productsFilesAdd'][0])
+    public function productsFilesAdd($product_id, $file, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesAdd'][0])
     {
-        list($response) = $this->productsFilesAddWithHttpInfo($product_id, $file, $contentType);
+        list($response) = $this->productsFilesAddWithHttpInfo($product_id, $file, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -773,15 +790,16 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesAdd'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function productsFilesAddWithHttpInfo($product_id, $file, string $contentType = self::contentTypes['productsFilesAdd'][0])
+    public function productsFilesAddWithHttpInfo($product_id, $file, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesAdd'][0])
     {
-        $request = $this->productsFilesAddRequest($product_id, $file, $contentType);
+        $request = $this->productsFilesAddRequest($product_id, $file, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -873,14 +891,15 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesAdd'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsFilesAddAsync($product_id, $file, string $contentType = self::contentTypes['productsFilesAdd'][0])
+    public function productsFilesAddAsync($product_id, $file, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesAdd'][0])
     {
-        return $this->productsFilesAddAsyncWithHttpInfo($product_id, $file, $contentType)
+        return $this->productsFilesAddAsyncWithHttpInfo($product_id, $file, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -895,15 +914,16 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesAdd'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsFilesAddAsyncWithHttpInfo($product_id, $file, string $contentType = self::contentTypes['productsFilesAdd'][0])
+    public function productsFilesAddAsyncWithHttpInfo($product_id, $file, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesAdd'][0])
     {
         $returnType = 'object';
-        $request = $this->productsFilesAddRequest($product_id, $file, $contentType);
+        $request = $this->productsFilesAddRequest($product_id, $file, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -946,12 +966,13 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesAdd'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function productsFilesAddRequest($product_id, $file, string $contentType = self::contentTypes['productsFilesAdd'][0])
+    public function productsFilesAddRequest($product_id, $file, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesAdd'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -974,6 +995,13 @@ class ProductsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsFilesAdd, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsFilesAdd, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}/files';
         $formParams = [];
@@ -983,6 +1011,10 @@ class ProductsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {
@@ -1072,15 +1104,16 @@ class ProductsApi
      *
      * @param  string $product_id product_id (required)
      * @param  string $asset_id asset_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function productsFilesDelete($product_id, $asset_id, string $contentType = self::contentTypes['productsFilesDelete'][0])
+    public function productsFilesDelete($product_id, $asset_id, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesDelete'][0])
     {
-        list($response) = $this->productsFilesDeleteWithHttpInfo($product_id, $asset_id, $contentType);
+        list($response) = $this->productsFilesDeleteWithHttpInfo($product_id, $asset_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1091,15 +1124,16 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $asset_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function productsFilesDeleteWithHttpInfo($product_id, $asset_id, string $contentType = self::contentTypes['productsFilesDelete'][0])
+    public function productsFilesDeleteWithHttpInfo($product_id, $asset_id, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesDelete'][0])
     {
-        $request = $this->productsFilesDeleteRequest($product_id, $asset_id, $contentType);
+        $request = $this->productsFilesDeleteRequest($product_id, $asset_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1191,14 +1225,15 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $asset_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsFilesDeleteAsync($product_id, $asset_id, string $contentType = self::contentTypes['productsFilesDelete'][0])
+    public function productsFilesDeleteAsync($product_id, $asset_id, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesDelete'][0])
     {
-        return $this->productsFilesDeleteAsyncWithHttpInfo($product_id, $asset_id, $contentType)
+        return $this->productsFilesDeleteAsyncWithHttpInfo($product_id, $asset_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1213,15 +1248,16 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $asset_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsFilesDeleteAsyncWithHttpInfo($product_id, $asset_id, string $contentType = self::contentTypes['productsFilesDelete'][0])
+    public function productsFilesDeleteAsyncWithHttpInfo($product_id, $asset_id, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->productsFilesDeleteRequest($product_id, $asset_id, $contentType);
+        $request = $this->productsFilesDeleteRequest($product_id, $asset_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1264,12 +1300,13 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  string $asset_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsFilesDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function productsFilesDeleteRequest($product_id, $asset_id, string $contentType = self::contentTypes['productsFilesDelete'][0])
+    public function productsFilesDeleteRequest($product_id, $asset_id, $idempotency_key = null, string $contentType = self::contentTypes['productsFilesDelete'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -1298,6 +1335,13 @@ class ProductsApi
             throw new \InvalidArgumentException('invalid length for "$asset_id" when calling ProductsApi.productsFilesDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsFilesDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsFilesDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}/files/{assetId}';
         $formParams = [];
@@ -1307,6 +1351,10 @@ class ProductsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {
@@ -2034,15 +2082,16 @@ class ProductsApi
      * Turn a product into a course, so buyers get its lessons.
      *
      * @param  string $product_id product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsMakeCourse'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function productsMakeCourse($product_id, string $contentType = self::contentTypes['productsMakeCourse'][0])
+    public function productsMakeCourse($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsMakeCourse'][0])
     {
-        list($response) = $this->productsMakeCourseWithHttpInfo($product_id, $contentType);
+        list($response) = $this->productsMakeCourseWithHttpInfo($product_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2052,15 +2101,16 @@ class ProductsApi
      * Turn a product into a course, so buyers get its lessons.
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsMakeCourse'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function productsMakeCourseWithHttpInfo($product_id, string $contentType = self::contentTypes['productsMakeCourse'][0])
+    public function productsMakeCourseWithHttpInfo($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsMakeCourse'][0])
     {
-        $request = $this->productsMakeCourseRequest($product_id, $contentType);
+        $request = $this->productsMakeCourseRequest($product_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2151,14 +2201,15 @@ class ProductsApi
      * Turn a product into a course, so buyers get its lessons.
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsMakeCourse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsMakeCourseAsync($product_id, string $contentType = self::contentTypes['productsMakeCourse'][0])
+    public function productsMakeCourseAsync($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsMakeCourse'][0])
     {
-        return $this->productsMakeCourseAsyncWithHttpInfo($product_id, $contentType)
+        return $this->productsMakeCourseAsyncWithHttpInfo($product_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2172,15 +2223,16 @@ class ProductsApi
      * Turn a product into a course, so buyers get its lessons.
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsMakeCourse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsMakeCourseAsyncWithHttpInfo($product_id, string $contentType = self::contentTypes['productsMakeCourse'][0])
+    public function productsMakeCourseAsyncWithHttpInfo($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsMakeCourse'][0])
     {
         $returnType = 'object';
-        $request = $this->productsMakeCourseRequest($product_id, $contentType);
+        $request = $this->productsMakeCourseRequest($product_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2222,12 +2274,13 @@ class ProductsApi
      * Create request for operation 'productsMakeCourse'
      *
      * @param  string $product_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsMakeCourse'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function productsMakeCourseRequest($product_id, string $contentType = self::contentTypes['productsMakeCourse'][0])
+    public function productsMakeCourseRequest($product_id, $idempotency_key = null, string $contentType = self::contentTypes['productsMakeCourse'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -2243,6 +2296,13 @@ class ProductsApi
             throw new \InvalidArgumentException('invalid length for "$product_id" when calling ProductsApi.productsMakeCourse, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsMakeCourse, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsMakeCourse, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}/course';
         $formParams = [];
@@ -2252,6 +2312,10 @@ class ProductsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {
@@ -2331,15 +2395,16 @@ class ProductsApi
      *
      * @param  string $product_id product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsUpdateRequest $products_update_request products_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LinkyHub\Api\Model\ProductsList200ResponseDataInner|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function productsUpdate($product_id, $products_update_request, string $contentType = self::contentTypes['productsUpdate'][0])
+    public function productsUpdate($product_id, $products_update_request, $idempotency_key = null, string $contentType = self::contentTypes['productsUpdate'][0])
     {
-        list($response) = $this->productsUpdateWithHttpInfo($product_id, $products_update_request, $contentType);
+        list($response) = $this->productsUpdateWithHttpInfo($product_id, $products_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2350,15 +2415,16 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsUpdateRequest $products_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LinkyHub\Api\Model\ProductsList200ResponseDataInner|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function productsUpdateWithHttpInfo($product_id, $products_update_request, string $contentType = self::contentTypes['productsUpdate'][0])
+    public function productsUpdateWithHttpInfo($product_id, $products_update_request, $idempotency_key = null, string $contentType = self::contentTypes['productsUpdate'][0])
     {
-        $request = $this->productsUpdateRequest($product_id, $products_update_request, $contentType);
+        $request = $this->productsUpdateRequest($product_id, $products_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2450,14 +2516,15 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsUpdateRequest $products_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsUpdateAsync($product_id, $products_update_request, string $contentType = self::contentTypes['productsUpdate'][0])
+    public function productsUpdateAsync($product_id, $products_update_request, $idempotency_key = null, string $contentType = self::contentTypes['productsUpdate'][0])
     {
-        return $this->productsUpdateAsyncWithHttpInfo($product_id, $products_update_request, $contentType)
+        return $this->productsUpdateAsyncWithHttpInfo($product_id, $products_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2472,15 +2539,16 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsUpdateRequest $products_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function productsUpdateAsyncWithHttpInfo($product_id, $products_update_request, string $contentType = self::contentTypes['productsUpdate'][0])
+    public function productsUpdateAsyncWithHttpInfo($product_id, $products_update_request, $idempotency_key = null, string $contentType = self::contentTypes['productsUpdate'][0])
     {
         $returnType = '\LinkyHub\Api\Model\ProductsList200ResponseDataInner';
-        $request = $this->productsUpdateRequest($product_id, $products_update_request, $contentType);
+        $request = $this->productsUpdateRequest($product_id, $products_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2523,12 +2591,13 @@ class ProductsApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\ProductsUpdateRequest $products_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['productsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function productsUpdateRequest($product_id, $products_update_request, string $contentType = self::contentTypes['productsUpdate'][0])
+    public function productsUpdateRequest($product_id, $products_update_request, $idempotency_key = null, string $contentType = self::contentTypes['productsUpdate'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -2551,6 +2620,13 @@ class ProductsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProductsApi.productsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}';
         $formParams = [];
@@ -2560,6 +2636,10 @@ class ProductsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {

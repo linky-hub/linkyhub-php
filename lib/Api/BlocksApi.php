@@ -95,6 +95,12 @@ class BlocksApi
         'blocksPassword' => [
             'application/json',
         ],
+        'blocksStyle' => [
+            'application/json',
+        ],
+        'blocksTypes' => [
+            'application/json',
+        ],
         'blocksUpdate' => [
             'application/json',
         ],
@@ -153,15 +159,16 @@ class BlocksApi
      *
      * @param  string $block_id block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksAudienceRequest $blocks_audience_request blocks_audience_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksAudience'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksAudience($block_id, $blocks_audience_request, string $contentType = self::contentTypes['blocksAudience'][0])
+    public function blocksAudience($block_id, $blocks_audience_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksAudience'][0])
     {
-        list($response) = $this->blocksAudienceWithHttpInfo($block_id, $blocks_audience_request, $contentType);
+        list($response) = $this->blocksAudienceWithHttpInfo($block_id, $blocks_audience_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -172,15 +179,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksAudienceRequest $blocks_audience_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksAudience'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksAudienceWithHttpInfo($block_id, $blocks_audience_request, string $contentType = self::contentTypes['blocksAudience'][0])
+    public function blocksAudienceWithHttpInfo($block_id, $blocks_audience_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksAudience'][0])
     {
-        $request = $this->blocksAudienceRequest($block_id, $blocks_audience_request, $contentType);
+        $request = $this->blocksAudienceRequest($block_id, $blocks_audience_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -272,14 +280,15 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksAudienceRequest $blocks_audience_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksAudience'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksAudienceAsync($block_id, $blocks_audience_request, string $contentType = self::contentTypes['blocksAudience'][0])
+    public function blocksAudienceAsync($block_id, $blocks_audience_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksAudience'][0])
     {
-        return $this->blocksAudienceAsyncWithHttpInfo($block_id, $blocks_audience_request, $contentType)
+        return $this->blocksAudienceAsyncWithHttpInfo($block_id, $blocks_audience_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -294,15 +303,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksAudienceRequest $blocks_audience_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksAudience'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksAudienceAsyncWithHttpInfo($block_id, $blocks_audience_request, string $contentType = self::contentTypes['blocksAudience'][0])
+    public function blocksAudienceAsyncWithHttpInfo($block_id, $blocks_audience_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksAudience'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksAudienceRequest($block_id, $blocks_audience_request, $contentType);
+        $request = $this->blocksAudienceRequest($block_id, $blocks_audience_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -345,12 +355,13 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksAudienceRequest $blocks_audience_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksAudience'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksAudienceRequest($block_id, $blocks_audience_request, string $contentType = self::contentTypes['blocksAudience'][0])
+    public function blocksAudienceRequest($block_id, $blocks_audience_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksAudience'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -373,6 +384,13 @@ class BlocksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksAudience, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksAudience, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}/audience';
         $formParams = [];
@@ -382,6 +400,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {
@@ -467,15 +489,16 @@ class BlocksApi
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      *
      * @param  string $block_id block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksConnectChat'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksConnectChat($block_id, string $contentType = self::contentTypes['blocksConnectChat'][0])
+    public function blocksConnectChat($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksConnectChat'][0])
     {
-        list($response) = $this->blocksConnectChatWithHttpInfo($block_id, $contentType);
+        list($response) = $this->blocksConnectChatWithHttpInfo($block_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -485,15 +508,16 @@ class BlocksApi
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksConnectChat'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksConnectChatWithHttpInfo($block_id, string $contentType = self::contentTypes['blocksConnectChat'][0])
+    public function blocksConnectChatWithHttpInfo($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksConnectChat'][0])
     {
-        $request = $this->blocksConnectChatRequest($block_id, $contentType);
+        $request = $this->blocksConnectChatRequest($block_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -584,14 +608,15 @@ class BlocksApi
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksConnectChat'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksConnectChatAsync($block_id, string $contentType = self::contentTypes['blocksConnectChat'][0])
+    public function blocksConnectChatAsync($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksConnectChat'][0])
     {
-        return $this->blocksConnectChatAsyncWithHttpInfo($block_id, $contentType)
+        return $this->blocksConnectChatAsyncWithHttpInfo($block_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -605,15 +630,16 @@ class BlocksApi
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksConnectChat'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksConnectChatAsyncWithHttpInfo($block_id, string $contentType = self::contentTypes['blocksConnectChat'][0])
+    public function blocksConnectChatAsyncWithHttpInfo($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksConnectChat'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksConnectChatRequest($block_id, $contentType);
+        $request = $this->blocksConnectChatRequest($block_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -655,12 +681,13 @@ class BlocksApi
      * Create request for operation 'blocksConnectChat'
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksConnectChat'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksConnectChatRequest($block_id, string $contentType = self::contentTypes['blocksConnectChat'][0])
+    public function blocksConnectChatRequest($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksConnectChat'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -676,6 +703,13 @@ class BlocksApi
             throw new \InvalidArgumentException('invalid length for "$block_id" when calling BlocksApi.blocksConnectChat, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksConnectChat, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksConnectChat, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}/chat';
         $formParams = [];
@@ -685,6 +719,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {
@@ -764,15 +802,16 @@ class BlocksApi
      *
      * @param  string $page_id page_id (required)
      * @param  \LinkyHub\Api\Model\BlocksCreateRequest $blocks_create_request blocks_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksCreate($page_id, $blocks_create_request, string $contentType = self::contentTypes['blocksCreate'][0])
+    public function blocksCreate($page_id, $blocks_create_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksCreate'][0])
     {
-        list($response) = $this->blocksCreateWithHttpInfo($page_id, $blocks_create_request, $contentType);
+        list($response) = $this->blocksCreateWithHttpInfo($page_id, $blocks_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -783,15 +822,16 @@ class BlocksApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\BlocksCreateRequest $blocks_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksCreateWithHttpInfo($page_id, $blocks_create_request, string $contentType = self::contentTypes['blocksCreate'][0])
+    public function blocksCreateWithHttpInfo($page_id, $blocks_create_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksCreate'][0])
     {
-        $request = $this->blocksCreateRequest($page_id, $blocks_create_request, $contentType);
+        $request = $this->blocksCreateRequest($page_id, $blocks_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -883,14 +923,15 @@ class BlocksApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\BlocksCreateRequest $blocks_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksCreateAsync($page_id, $blocks_create_request, string $contentType = self::contentTypes['blocksCreate'][0])
+    public function blocksCreateAsync($page_id, $blocks_create_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksCreate'][0])
     {
-        return $this->blocksCreateAsyncWithHttpInfo($page_id, $blocks_create_request, $contentType)
+        return $this->blocksCreateAsyncWithHttpInfo($page_id, $blocks_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -905,15 +946,16 @@ class BlocksApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\BlocksCreateRequest $blocks_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksCreateAsyncWithHttpInfo($page_id, $blocks_create_request, string $contentType = self::contentTypes['blocksCreate'][0])
+    public function blocksCreateAsyncWithHttpInfo($page_id, $blocks_create_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksCreateRequest($page_id, $blocks_create_request, $contentType);
+        $request = $this->blocksCreateRequest($page_id, $blocks_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -956,12 +998,13 @@ class BlocksApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\BlocksCreateRequest $blocks_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksCreateRequest($page_id, $blocks_create_request, string $contentType = self::contentTypes['blocksCreate'][0])
+    public function blocksCreateRequest($page_id, $blocks_create_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksCreate'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -984,6 +1027,13 @@ class BlocksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}/blocks';
         $formParams = [];
@@ -993,6 +1043,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {
@@ -1078,15 +1132,16 @@ class BlocksApi
      * Remove a block. A product block takes its product with it.
      *
      * @param  string $block_id block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksDelete($block_id, string $contentType = self::contentTypes['blocksDelete'][0])
+    public function blocksDelete($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDelete'][0])
     {
-        list($response) = $this->blocksDeleteWithHttpInfo($block_id, $contentType);
+        list($response) = $this->blocksDeleteWithHttpInfo($block_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1096,15 +1151,16 @@ class BlocksApi
      * Remove a block. A product block takes its product with it.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksDeleteWithHttpInfo($block_id, string $contentType = self::contentTypes['blocksDelete'][0])
+    public function blocksDeleteWithHttpInfo($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDelete'][0])
     {
-        $request = $this->blocksDeleteRequest($block_id, $contentType);
+        $request = $this->blocksDeleteRequest($block_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1195,14 +1251,15 @@ class BlocksApi
      * Remove a block. A product block takes its product with it.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksDeleteAsync($block_id, string $contentType = self::contentTypes['blocksDelete'][0])
+    public function blocksDeleteAsync($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDelete'][0])
     {
-        return $this->blocksDeleteAsyncWithHttpInfo($block_id, $contentType)
+        return $this->blocksDeleteAsyncWithHttpInfo($block_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1216,15 +1273,16 @@ class BlocksApi
      * Remove a block. A product block takes its product with it.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksDeleteAsyncWithHttpInfo($block_id, string $contentType = self::contentTypes['blocksDelete'][0])
+    public function blocksDeleteAsyncWithHttpInfo($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksDeleteRequest($block_id, $contentType);
+        $request = $this->blocksDeleteRequest($block_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1266,12 +1324,13 @@ class BlocksApi
      * Create request for operation 'blocksDelete'
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksDeleteRequest($block_id, string $contentType = self::contentTypes['blocksDelete'][0])
+    public function blocksDeleteRequest($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDelete'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -1287,6 +1346,13 @@ class BlocksApi
             throw new \InvalidArgumentException('invalid length for "$block_id" when calling BlocksApi.blocksDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}';
         $formParams = [];
@@ -1296,6 +1362,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {
@@ -1374,15 +1444,16 @@ class BlocksApi
      * Copy a block, placing the copy straight after it.
      *
      * @param  string $block_id block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDuplicate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksDuplicate($block_id, string $contentType = self::contentTypes['blocksDuplicate'][0])
+    public function blocksDuplicate($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDuplicate'][0])
     {
-        list($response) = $this->blocksDuplicateWithHttpInfo($block_id, $contentType);
+        list($response) = $this->blocksDuplicateWithHttpInfo($block_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1392,15 +1463,16 @@ class BlocksApi
      * Copy a block, placing the copy straight after it.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDuplicate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksDuplicateWithHttpInfo($block_id, string $contentType = self::contentTypes['blocksDuplicate'][0])
+    public function blocksDuplicateWithHttpInfo($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDuplicate'][0])
     {
-        $request = $this->blocksDuplicateRequest($block_id, $contentType);
+        $request = $this->blocksDuplicateRequest($block_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1491,14 +1563,15 @@ class BlocksApi
      * Copy a block, placing the copy straight after it.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDuplicate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksDuplicateAsync($block_id, string $contentType = self::contentTypes['blocksDuplicate'][0])
+    public function blocksDuplicateAsync($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDuplicate'][0])
     {
-        return $this->blocksDuplicateAsyncWithHttpInfo($block_id, $contentType)
+        return $this->blocksDuplicateAsyncWithHttpInfo($block_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1512,15 +1585,16 @@ class BlocksApi
      * Copy a block, placing the copy straight after it.
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDuplicate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksDuplicateAsyncWithHttpInfo($block_id, string $contentType = self::contentTypes['blocksDuplicate'][0])
+    public function blocksDuplicateAsyncWithHttpInfo($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDuplicate'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksDuplicateRequest($block_id, $contentType);
+        $request = $this->blocksDuplicateRequest($block_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1562,12 +1636,13 @@ class BlocksApi
      * Create request for operation 'blocksDuplicate'
      *
      * @param  string $block_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksDuplicate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksDuplicateRequest($block_id, string $contentType = self::contentTypes['blocksDuplicate'][0])
+    public function blocksDuplicateRequest($block_id, $idempotency_key = null, string $contentType = self::contentTypes['blocksDuplicate'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -1583,6 +1658,13 @@ class BlocksApi
             throw new \InvalidArgumentException('invalid length for "$block_id" when calling BlocksApi.blocksDuplicate, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksDuplicate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksDuplicate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}/duplicate';
         $formParams = [];
@@ -1592,6 +1674,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {
@@ -1671,15 +1757,16 @@ class BlocksApi
      *
      * @param  string $block_id block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksMoveRequest $blocks_move_request blocks_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksMove'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksMove($block_id, $blocks_move_request, string $contentType = self::contentTypes['blocksMove'][0])
+    public function blocksMove($block_id, $blocks_move_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksMove'][0])
     {
-        list($response) = $this->blocksMoveWithHttpInfo($block_id, $blocks_move_request, $contentType);
+        list($response) = $this->blocksMoveWithHttpInfo($block_id, $blocks_move_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1690,15 +1777,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksMoveRequest $blocks_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksMove'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksMoveWithHttpInfo($block_id, $blocks_move_request, string $contentType = self::contentTypes['blocksMove'][0])
+    public function blocksMoveWithHttpInfo($block_id, $blocks_move_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksMove'][0])
     {
-        $request = $this->blocksMoveRequest($block_id, $blocks_move_request, $contentType);
+        $request = $this->blocksMoveRequest($block_id, $blocks_move_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1790,14 +1878,15 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksMoveRequest $blocks_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksMove'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksMoveAsync($block_id, $blocks_move_request, string $contentType = self::contentTypes['blocksMove'][0])
+    public function blocksMoveAsync($block_id, $blocks_move_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksMove'][0])
     {
-        return $this->blocksMoveAsyncWithHttpInfo($block_id, $blocks_move_request, $contentType)
+        return $this->blocksMoveAsyncWithHttpInfo($block_id, $blocks_move_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1812,15 +1901,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksMoveRequest $blocks_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksMove'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksMoveAsyncWithHttpInfo($block_id, $blocks_move_request, string $contentType = self::contentTypes['blocksMove'][0])
+    public function blocksMoveAsyncWithHttpInfo($block_id, $blocks_move_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksMove'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksMoveRequest($block_id, $blocks_move_request, $contentType);
+        $request = $this->blocksMoveRequest($block_id, $blocks_move_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1863,12 +1953,13 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksMoveRequest $blocks_move_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksMove'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksMoveRequest($block_id, $blocks_move_request, string $contentType = self::contentTypes['blocksMove'][0])
+    public function blocksMoveRequest($block_id, $blocks_move_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksMove'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -1891,6 +1982,13 @@ class BlocksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksMove, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksMove, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}/move';
         $formParams = [];
@@ -1900,6 +1998,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {
@@ -1986,15 +2088,16 @@ class BlocksApi
      *
      * @param  string $block_id block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksPasswordRequest $blocks_password_request blocks_password_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksPassword'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksPassword($block_id, $blocks_password_request, string $contentType = self::contentTypes['blocksPassword'][0])
+    public function blocksPassword($block_id, $blocks_password_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksPassword'][0])
     {
-        list($response) = $this->blocksPasswordWithHttpInfo($block_id, $blocks_password_request, $contentType);
+        list($response) = $this->blocksPasswordWithHttpInfo($block_id, $blocks_password_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2005,15 +2108,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksPasswordRequest $blocks_password_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksPassword'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksPasswordWithHttpInfo($block_id, $blocks_password_request, string $contentType = self::contentTypes['blocksPassword'][0])
+    public function blocksPasswordWithHttpInfo($block_id, $blocks_password_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksPassword'][0])
     {
-        $request = $this->blocksPasswordRequest($block_id, $blocks_password_request, $contentType);
+        $request = $this->blocksPasswordRequest($block_id, $blocks_password_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2105,14 +2209,15 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksPasswordRequest $blocks_password_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksPassword'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksPasswordAsync($block_id, $blocks_password_request, string $contentType = self::contentTypes['blocksPassword'][0])
+    public function blocksPasswordAsync($block_id, $blocks_password_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksPassword'][0])
     {
-        return $this->blocksPasswordAsyncWithHttpInfo($block_id, $blocks_password_request, $contentType)
+        return $this->blocksPasswordAsyncWithHttpInfo($block_id, $blocks_password_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2127,15 +2232,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksPasswordRequest $blocks_password_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksPassword'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksPasswordAsyncWithHttpInfo($block_id, $blocks_password_request, string $contentType = self::contentTypes['blocksPassword'][0])
+    public function blocksPasswordAsyncWithHttpInfo($block_id, $blocks_password_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksPassword'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksPasswordRequest($block_id, $blocks_password_request, $contentType);
+        $request = $this->blocksPasswordRequest($block_id, $blocks_password_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2178,12 +2284,13 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksPasswordRequest $blocks_password_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksPassword'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksPasswordRequest($block_id, $blocks_password_request, string $contentType = self::contentTypes['blocksPassword'][0])
+    public function blocksPasswordRequest($block_id, $blocks_password_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksPassword'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -2206,6 +2313,13 @@ class BlocksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksPassword, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksPassword, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}/password';
         $formParams = [];
@@ -2215,6 +2329,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {
@@ -2295,21 +2413,623 @@ class BlocksApi
     }
 
     /**
+     * Operation blocksStyle
+     *
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     *
+     * @param  string $block_id block_id (required)
+     * @param  \LinkyHub\Api\Model\BlocksStyleRequest $blocks_style_request blocks_style_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksStyle'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function blocksStyle($block_id, $blocks_style_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksStyle'][0])
+    {
+        list($response) = $this->blocksStyleWithHttpInfo($block_id, $blocks_style_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation blocksStyleWithHttpInfo
+     *
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     *
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\BlocksStyleRequest $blocks_style_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksStyle'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function blocksStyleWithHttpInfo($block_id, $blocks_style_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksStyle'][0])
+    {
+        $request = $this->blocksStyleRequest($block_id, $blocks_style_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation blocksStyleAsync
+     *
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     *
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\BlocksStyleRequest $blocks_style_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksStyle'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function blocksStyleAsync($block_id, $blocks_style_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksStyle'][0])
+    {
+        return $this->blocksStyleAsyncWithHttpInfo($block_id, $blocks_style_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation blocksStyleAsyncWithHttpInfo
+     *
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     *
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\BlocksStyleRequest $blocks_style_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksStyle'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function blocksStyleAsyncWithHttpInfo($block_id, $blocks_style_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksStyle'][0])
+    {
+        $returnType = 'object';
+        $request = $this->blocksStyleRequest($block_id, $blocks_style_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'blocksStyle'
+     *
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\BlocksStyleRequest $blocks_style_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksStyle'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function blocksStyleRequest($block_id, $blocks_style_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksStyle'][0])
+    {
+
+        // verify the required parameter 'block_id' is set
+        if ($block_id === null || (is_array($block_id) && count($block_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $block_id when calling blocksStyle'
+            );
+        }
+        if (strlen($block_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$block_id" when calling BlocksApi.blocksStyle, must be smaller than or equal to 64.');
+        }
+        if (strlen($block_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$block_id" when calling BlocksApi.blocksStyle, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'blocks_style_request' is set
+        if ($blocks_style_request === null || (is_array($blocks_style_request) && count($blocks_style_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $blocks_style_request when calling blocksStyle'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksStyle, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksStyle, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/blocks/{blockId}/style';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($block_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'blockId' . '}',
+                ObjectSerializer::toPathValue($block_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($blocks_style_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($blocks_style_request));
+            } else {
+                $httpBody = $blocks_style_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation blocksTypes
+     *
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksTypes'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function blocksTypes(string $contentType = self::contentTypes['blocksTypes'][0])
+    {
+        list($response) = $this->blocksTypesWithHttpInfo($contentType);
+        return $response;
+    }
+
+    /**
+     * Operation blocksTypesWithHttpInfo
+     *
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksTypes'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function blocksTypesWithHttpInfo(string $contentType = self::contentTypes['blocksTypes'][0])
+    {
+        $request = $this->blocksTypesRequest($contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation blocksTypesAsync
+     *
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksTypes'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function blocksTypesAsync(string $contentType = self::contentTypes['blocksTypes'][0])
+    {
+        return $this->blocksTypesAsyncWithHttpInfo($contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation blocksTypesAsyncWithHttpInfo
+     *
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksTypes'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function blocksTypesAsyncWithHttpInfo(string $contentType = self::contentTypes['blocksTypes'][0])
+    {
+        $returnType = 'object';
+        $request = $this->blocksTypesRequest($contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'blocksTypes'
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksTypes'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function blocksTypesRequest(string $contentType = self::contentTypes['blocksTypes'][0])
+    {
+
+
+        $resourcePath = '/block-types';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation blocksUpdate
      *
      * Change a block’s settings, hide or show it, or schedule when it is visible.
      *
      * @param  string $block_id block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksUpdateRequest $blocks_update_request blocks_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function blocksUpdate($block_id, $blocks_update_request, string $contentType = self::contentTypes['blocksUpdate'][0])
+    public function blocksUpdate($block_id, $blocks_update_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksUpdate'][0])
     {
-        list($response) = $this->blocksUpdateWithHttpInfo($block_id, $blocks_update_request, $contentType);
+        list($response) = $this->blocksUpdateWithHttpInfo($block_id, $blocks_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2320,15 +3040,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksUpdateRequest $blocks_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function blocksUpdateWithHttpInfo($block_id, $blocks_update_request, string $contentType = self::contentTypes['blocksUpdate'][0])
+    public function blocksUpdateWithHttpInfo($block_id, $blocks_update_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksUpdate'][0])
     {
-        $request = $this->blocksUpdateRequest($block_id, $blocks_update_request, $contentType);
+        $request = $this->blocksUpdateRequest($block_id, $blocks_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2420,14 +3141,15 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksUpdateRequest $blocks_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksUpdateAsync($block_id, $blocks_update_request, string $contentType = self::contentTypes['blocksUpdate'][0])
+    public function blocksUpdateAsync($block_id, $blocks_update_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksUpdate'][0])
     {
-        return $this->blocksUpdateAsyncWithHttpInfo($block_id, $blocks_update_request, $contentType)
+        return $this->blocksUpdateAsyncWithHttpInfo($block_id, $blocks_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2442,15 +3164,16 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksUpdateRequest $blocks_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function blocksUpdateAsyncWithHttpInfo($block_id, $blocks_update_request, string $contentType = self::contentTypes['blocksUpdate'][0])
+    public function blocksUpdateAsyncWithHttpInfo($block_id, $blocks_update_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->blocksUpdateRequest($block_id, $blocks_update_request, $contentType);
+        $request = $this->blocksUpdateRequest($block_id, $blocks_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2493,12 +3216,13 @@ class BlocksApi
      *
      * @param  string $block_id (required)
      * @param  \LinkyHub\Api\Model\BlocksUpdateRequest $blocks_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['blocksUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function blocksUpdateRequest($block_id, $blocks_update_request, string $contentType = self::contentTypes['blocksUpdate'][0])
+    public function blocksUpdateRequest($block_id, $blocks_update_request, $idempotency_key = null, string $contentType = self::contentTypes['blocksUpdate'][0])
     {
 
         // verify the required parameter 'block_id' is set
@@ -2521,6 +3245,13 @@ class BlocksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BlocksApi.blocksUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/blocks/{blockId}';
         $formParams = [];
@@ -2530,6 +3261,10 @@ class BlocksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($block_id !== null) {

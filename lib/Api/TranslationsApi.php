@@ -77,10 +77,16 @@ class TranslationsApi
         'translationsDelete' => [
             'application/json',
         ],
+        'translationsGetBlock' => [
+            'application/json',
+        ],
         'translationsList' => [
             'application/json',
         ],
         'translationsSave' => [
+            'application/json',
+        ],
+        'translationsSetBlock' => [
             'application/json',
         ],
         'translationsSetDefault' => [
@@ -140,15 +146,16 @@ class TranslationsApi
      * Delete a translation.
      *
      * @param  string $locale locale (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function translationsDelete($locale, string $contentType = self::contentTypes['translationsDelete'][0])
+    public function translationsDelete($locale, $idempotency_key = null, string $contentType = self::contentTypes['translationsDelete'][0])
     {
-        list($response) = $this->translationsDeleteWithHttpInfo($locale, $contentType);
+        list($response) = $this->translationsDeleteWithHttpInfo($locale, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -158,15 +165,16 @@ class TranslationsApi
      * Delete a translation.
      *
      * @param  string $locale (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function translationsDeleteWithHttpInfo($locale, string $contentType = self::contentTypes['translationsDelete'][0])
+    public function translationsDeleteWithHttpInfo($locale, $idempotency_key = null, string $contentType = self::contentTypes['translationsDelete'][0])
     {
-        $request = $this->translationsDeleteRequest($locale, $contentType);
+        $request = $this->translationsDeleteRequest($locale, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -257,14 +265,15 @@ class TranslationsApi
      * Delete a translation.
      *
      * @param  string $locale (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function translationsDeleteAsync($locale, string $contentType = self::contentTypes['translationsDelete'][0])
+    public function translationsDeleteAsync($locale, $idempotency_key = null, string $contentType = self::contentTypes['translationsDelete'][0])
     {
-        return $this->translationsDeleteAsyncWithHttpInfo($locale, $contentType)
+        return $this->translationsDeleteAsyncWithHttpInfo($locale, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -278,15 +287,16 @@ class TranslationsApi
      * Delete a translation.
      *
      * @param  string $locale (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function translationsDeleteAsyncWithHttpInfo($locale, string $contentType = self::contentTypes['translationsDelete'][0])
+    public function translationsDeleteAsyncWithHttpInfo($locale, $idempotency_key = null, string $contentType = self::contentTypes['translationsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->translationsDeleteRequest($locale, $contentType);
+        $request = $this->translationsDeleteRequest($locale, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,12 +338,13 @@ class TranslationsApi
      * Create request for operation 'translationsDelete'
      *
      * @param  string $locale (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function translationsDeleteRequest($locale, string $contentType = self::contentTypes['translationsDelete'][0])
+    public function translationsDeleteRequest($locale, $idempotency_key = null, string $contentType = self::contentTypes['translationsDelete'][0])
     {
 
         // verify the required parameter 'locale' is set
@@ -349,6 +360,13 @@ class TranslationsApi
             throw new \InvalidArgumentException('invalid length for "$locale" when calling TranslationsApi.translationsDelete, must be bigger than or equal to 2.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/page/translations/{locale}';
         $formParams = [];
@@ -358,6 +376,10 @@ class TranslationsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($locale !== null) {
@@ -424,6 +446,328 @@ class TranslationsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation translationsGetBlock
+     *
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     *
+     * @param  string $locale locale (required)
+     * @param  string $block_id block_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsGetBlock'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function translationsGetBlock($locale, $block_id, string $contentType = self::contentTypes['translationsGetBlock'][0])
+    {
+        list($response) = $this->translationsGetBlockWithHttpInfo($locale, $block_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation translationsGetBlockWithHttpInfo
+     *
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsGetBlock'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function translationsGetBlockWithHttpInfo($locale, $block_id, string $contentType = self::contentTypes['translationsGetBlock'][0])
+    {
+        $request = $this->translationsGetBlockRequest($locale, $block_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation translationsGetBlockAsync
+     *
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsGetBlock'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function translationsGetBlockAsync($locale, $block_id, string $contentType = self::contentTypes['translationsGetBlock'][0])
+    {
+        return $this->translationsGetBlockAsyncWithHttpInfo($locale, $block_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation translationsGetBlockAsyncWithHttpInfo
+     *
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsGetBlock'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function translationsGetBlockAsyncWithHttpInfo($locale, $block_id, string $contentType = self::contentTypes['translationsGetBlock'][0])
+    {
+        $returnType = 'object';
+        $request = $this->translationsGetBlockRequest($locale, $block_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'translationsGetBlock'
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsGetBlock'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function translationsGetBlockRequest($locale, $block_id, string $contentType = self::contentTypes['translationsGetBlock'][0])
+    {
+
+        // verify the required parameter 'locale' is set
+        if ($locale === null || (is_array($locale) && count($locale) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $locale when calling translationsGetBlock'
+            );
+        }
+        if (strlen($locale) > 16) {
+            throw new \InvalidArgumentException('invalid length for "$locale" when calling TranslationsApi.translationsGetBlock, must be smaller than or equal to 16.');
+        }
+        if (strlen($locale) < 2) {
+            throw new \InvalidArgumentException('invalid length for "$locale" when calling TranslationsApi.translationsGetBlock, must be bigger than or equal to 2.');
+        }
+        
+        // verify the required parameter 'block_id' is set
+        if ($block_id === null || (is_array($block_id) && count($block_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $block_id when calling translationsGetBlock'
+            );
+        }
+        if (strlen($block_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$block_id" when calling TranslationsApi.translationsGetBlock, must be smaller than or equal to 64.');
+        }
+        if (strlen($block_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$block_id" when calling TranslationsApi.translationsGetBlock, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/page/translations/{locale}/blocks/{blockId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($locale !== null) {
+            $resourcePath = str_replace(
+                '{' . 'locale' . '}',
+                ObjectSerializer::toPathValue($locale),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($block_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'blockId' . '}',
+                ObjectSerializer::toPathValue($block_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -707,15 +1051,16 @@ class TranslationsApi
      *
      * @param  string $locale locale (required)
      * @param  \LinkyHub\Api\Model\TranslationsSaveRequest $translations_save_request translations_save_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSave'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function translationsSave($locale, $translations_save_request, string $contentType = self::contentTypes['translationsSave'][0])
+    public function translationsSave($locale, $translations_save_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSave'][0])
     {
-        list($response) = $this->translationsSaveWithHttpInfo($locale, $translations_save_request, $contentType);
+        list($response) = $this->translationsSaveWithHttpInfo($locale, $translations_save_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -726,15 +1071,16 @@ class TranslationsApi
      *
      * @param  string $locale (required)
      * @param  \LinkyHub\Api\Model\TranslationsSaveRequest $translations_save_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSave'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function translationsSaveWithHttpInfo($locale, $translations_save_request, string $contentType = self::contentTypes['translationsSave'][0])
+    public function translationsSaveWithHttpInfo($locale, $translations_save_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSave'][0])
     {
-        $request = $this->translationsSaveRequest($locale, $translations_save_request, $contentType);
+        $request = $this->translationsSaveRequest($locale, $translations_save_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -826,14 +1172,15 @@ class TranslationsApi
      *
      * @param  string $locale (required)
      * @param  \LinkyHub\Api\Model\TranslationsSaveRequest $translations_save_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSave'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function translationsSaveAsync($locale, $translations_save_request, string $contentType = self::contentTypes['translationsSave'][0])
+    public function translationsSaveAsync($locale, $translations_save_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSave'][0])
     {
-        return $this->translationsSaveAsyncWithHttpInfo($locale, $translations_save_request, $contentType)
+        return $this->translationsSaveAsyncWithHttpInfo($locale, $translations_save_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -848,15 +1195,16 @@ class TranslationsApi
      *
      * @param  string $locale (required)
      * @param  \LinkyHub\Api\Model\TranslationsSaveRequest $translations_save_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSave'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function translationsSaveAsyncWithHttpInfo($locale, $translations_save_request, string $contentType = self::contentTypes['translationsSave'][0])
+    public function translationsSaveAsyncWithHttpInfo($locale, $translations_save_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSave'][0])
     {
         $returnType = 'object';
-        $request = $this->translationsSaveRequest($locale, $translations_save_request, $contentType);
+        $request = $this->translationsSaveRequest($locale, $translations_save_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -899,12 +1247,13 @@ class TranslationsApi
      *
      * @param  string $locale (required)
      * @param  \LinkyHub\Api\Model\TranslationsSaveRequest $translations_save_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSave'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function translationsSaveRequest($locale, $translations_save_request, string $contentType = self::contentTypes['translationsSave'][0])
+    public function translationsSaveRequest($locale, $translations_save_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSave'][0])
     {
 
         // verify the required parameter 'locale' is set
@@ -927,6 +1276,13 @@ class TranslationsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsSave, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsSave, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/page/translations/{locale}';
         $formParams = [];
@@ -936,6 +1292,10 @@ class TranslationsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($locale !== null) {
@@ -1016,20 +1376,378 @@ class TranslationsApi
     }
 
     /**
+     * Operation translationsSetBlock
+     *
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     *
+     * @param  string $locale locale (required)
+     * @param  string $block_id block_id (required)
+     * @param  \LinkyHub\Api\Model\TranslationsSetBlockRequest $translations_set_block_request translations_set_block_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetBlock'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function translationsSetBlock($locale, $block_id, $translations_set_block_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetBlock'][0])
+    {
+        list($response) = $this->translationsSetBlockWithHttpInfo($locale, $block_id, $translations_set_block_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation translationsSetBlockWithHttpInfo
+     *
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\TranslationsSetBlockRequest $translations_set_block_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetBlock'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function translationsSetBlockWithHttpInfo($locale, $block_id, $translations_set_block_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetBlock'][0])
+    {
+        $request = $this->translationsSetBlockRequest($locale, $block_id, $translations_set_block_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation translationsSetBlockAsync
+     *
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\TranslationsSetBlockRequest $translations_set_block_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetBlock'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function translationsSetBlockAsync($locale, $block_id, $translations_set_block_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetBlock'][0])
+    {
+        return $this->translationsSetBlockAsyncWithHttpInfo($locale, $block_id, $translations_set_block_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation translationsSetBlockAsyncWithHttpInfo
+     *
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\TranslationsSetBlockRequest $translations_set_block_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetBlock'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function translationsSetBlockAsyncWithHttpInfo($locale, $block_id, $translations_set_block_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetBlock'][0])
+    {
+        $returnType = 'object';
+        $request = $this->translationsSetBlockRequest($locale, $block_id, $translations_set_block_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'translationsSetBlock'
+     *
+     * @param  string $locale (required)
+     * @param  string $block_id (required)
+     * @param  \LinkyHub\Api\Model\TranslationsSetBlockRequest $translations_set_block_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetBlock'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function translationsSetBlockRequest($locale, $block_id, $translations_set_block_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetBlock'][0])
+    {
+
+        // verify the required parameter 'locale' is set
+        if ($locale === null || (is_array($locale) && count($locale) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $locale when calling translationsSetBlock'
+            );
+        }
+        if (strlen($locale) > 16) {
+            throw new \InvalidArgumentException('invalid length for "$locale" when calling TranslationsApi.translationsSetBlock, must be smaller than or equal to 16.');
+        }
+        if (strlen($locale) < 2) {
+            throw new \InvalidArgumentException('invalid length for "$locale" when calling TranslationsApi.translationsSetBlock, must be bigger than or equal to 2.');
+        }
+        
+        // verify the required parameter 'block_id' is set
+        if ($block_id === null || (is_array($block_id) && count($block_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $block_id when calling translationsSetBlock'
+            );
+        }
+        if (strlen($block_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$block_id" when calling TranslationsApi.translationsSetBlock, must be smaller than or equal to 64.');
+        }
+        if (strlen($block_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$block_id" when calling TranslationsApi.translationsSetBlock, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'translations_set_block_request' is set
+        if ($translations_set_block_request === null || (is_array($translations_set_block_request) && count($translations_set_block_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $translations_set_block_request when calling translationsSetBlock'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsSetBlock, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsSetBlock, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/page/translations/{locale}/blocks/{blockId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($locale !== null) {
+            $resourcePath = str_replace(
+                '{' . 'locale' . '}',
+                ObjectSerializer::toPathValue($locale),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($block_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'blockId' . '}',
+                ObjectSerializer::toPathValue($block_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($translations_set_block_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($translations_set_block_request));
+            } else {
+                $httpBody = $translations_set_block_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation translationsSetDefault
      *
      * Set the language the main page is written in.
      *
      * @param  \LinkyHub\Api\Model\TranslationsSetDefaultRequest $translations_set_default_request translations_set_default_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetDefault'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function translationsSetDefault($translations_set_default_request, string $contentType = self::contentTypes['translationsSetDefault'][0])
+    public function translationsSetDefault($translations_set_default_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetDefault'][0])
     {
-        list($response) = $this->translationsSetDefaultWithHttpInfo($translations_set_default_request, $contentType);
+        list($response) = $this->translationsSetDefaultWithHttpInfo($translations_set_default_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1039,15 +1757,16 @@ class TranslationsApi
      * Set the language the main page is written in.
      *
      * @param  \LinkyHub\Api\Model\TranslationsSetDefaultRequest $translations_set_default_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetDefault'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function translationsSetDefaultWithHttpInfo($translations_set_default_request, string $contentType = self::contentTypes['translationsSetDefault'][0])
+    public function translationsSetDefaultWithHttpInfo($translations_set_default_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetDefault'][0])
     {
-        $request = $this->translationsSetDefaultRequest($translations_set_default_request, $contentType);
+        $request = $this->translationsSetDefaultRequest($translations_set_default_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1138,14 +1857,15 @@ class TranslationsApi
      * Set the language the main page is written in.
      *
      * @param  \LinkyHub\Api\Model\TranslationsSetDefaultRequest $translations_set_default_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetDefault'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function translationsSetDefaultAsync($translations_set_default_request, string $contentType = self::contentTypes['translationsSetDefault'][0])
+    public function translationsSetDefaultAsync($translations_set_default_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetDefault'][0])
     {
-        return $this->translationsSetDefaultAsyncWithHttpInfo($translations_set_default_request, $contentType)
+        return $this->translationsSetDefaultAsyncWithHttpInfo($translations_set_default_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1159,15 +1879,16 @@ class TranslationsApi
      * Set the language the main page is written in.
      *
      * @param  \LinkyHub\Api\Model\TranslationsSetDefaultRequest $translations_set_default_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetDefault'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function translationsSetDefaultAsyncWithHttpInfo($translations_set_default_request, string $contentType = self::contentTypes['translationsSetDefault'][0])
+    public function translationsSetDefaultAsyncWithHttpInfo($translations_set_default_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetDefault'][0])
     {
         $returnType = 'object';
-        $request = $this->translationsSetDefaultRequest($translations_set_default_request, $contentType);
+        $request = $this->translationsSetDefaultRequest($translations_set_default_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1209,12 +1930,13 @@ class TranslationsApi
      * Create request for operation 'translationsSetDefault'
      *
      * @param  \LinkyHub\Api\Model\TranslationsSetDefaultRequest $translations_set_default_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['translationsSetDefault'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function translationsSetDefaultRequest($translations_set_default_request, string $contentType = self::contentTypes['translationsSetDefault'][0])
+    public function translationsSetDefaultRequest($translations_set_default_request, $idempotency_key = null, string $contentType = self::contentTypes['translationsSetDefault'][0])
     {
 
         // verify the required parameter 'translations_set_default_request' is set
@@ -1224,6 +1946,13 @@ class TranslationsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsSetDefault, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TranslationsApi.translationsSetDefault, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/page/locale';
         $formParams = [];
@@ -1233,6 +1962,10 @@ class TranslationsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

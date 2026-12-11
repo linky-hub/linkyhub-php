@@ -19,7 +19,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `dealsCreate()`
 
 ```php
-dealsCreate($deals_create_request): object
+dealsCreate($deals_create_request, $idempotency_key): object
 ```
 
 Start tracking a brand deal.
@@ -45,9 +45,10 @@ $apiInstance = new LinkyHub\Api\Api\DealsApi(
     $config
 );
 $deals_create_request = new \LinkyHub\Api\Model\DealsCreateRequest(); // \LinkyHub\Api\Model\DealsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->dealsCreate($deals_create_request);
+    $result = $apiInstance->dealsCreate($deals_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealsApi->dealsCreate: ', $e->getMessage(), PHP_EOL;
@@ -59,6 +60,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **deals_create_request** | [**\LinkyHub\Api\Model\DealsCreateRequest**](../Model/DealsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -80,7 +82,7 @@ try {
 ## `dealsDelete()`
 
 ```php
-dealsDelete($deal_id): object
+dealsDelete($deal_id, $idempotency_key): object
 ```
 
 Delete a deal. An invoice raised from it stays.
@@ -106,9 +108,10 @@ $apiInstance = new LinkyHub\Api\Api\DealsApi(
     $config
 );
 $deal_id = 'deal_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->dealsDelete($deal_id);
+    $result = $apiInstance->dealsDelete($deal_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealsApi->dealsDelete: ', $e->getMessage(), PHP_EOL;
@@ -120,6 +123,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **deal_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -202,7 +206,7 @@ try {
 ## `dealsInvoice()`
 
 ```php
-dealsInvoice($deal_id): object
+dealsInvoice($deal_id, $idempotency_key): object
 ```
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
@@ -228,9 +232,10 @@ $apiInstance = new LinkyHub\Api\Api\DealsApi(
     $config
 );
 $deal_id = 'deal_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->dealsInvoice($deal_id);
+    $result = $apiInstance->dealsInvoice($deal_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealsApi->dealsInvoice: ', $e->getMessage(), PHP_EOL;
@@ -242,6 +247,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **deal_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -321,7 +327,7 @@ This endpoint does not need any parameter.
 ## `dealsNotesCreate()`
 
 ```php
-dealsNotesCreate($deal_id, $deals_notes_create_request): object
+dealsNotesCreate($deal_id, $deals_notes_create_request, $idempotency_key): object
 ```
 
 Add a note to a deal.
@@ -348,9 +354,10 @@ $apiInstance = new LinkyHub\Api\Api\DealsApi(
 );
 $deal_id = 'deal_id_example'; // string
 $deals_notes_create_request = new \LinkyHub\Api\Model\DealsNotesCreateRequest(); // \LinkyHub\Api\Model\DealsNotesCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->dealsNotesCreate($deal_id, $deals_notes_create_request);
+    $result = $apiInstance->dealsNotesCreate($deal_id, $deals_notes_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealsApi->dealsNotesCreate: ', $e->getMessage(), PHP_EOL;
@@ -363,6 +370,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **deal_id** | **string**|  | |
 | **deals_notes_create_request** | [**\LinkyHub\Api\Model\DealsNotesCreateRequest**](../Model/DealsNotesCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -384,7 +392,7 @@ try {
 ## `dealsReplace()`
 
 ```php
-dealsReplace($deal_id, $deals_replace_request): object
+dealsReplace($deal_id, $deals_replace_request, $idempotency_key): object
 ```
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
@@ -411,9 +419,10 @@ $apiInstance = new LinkyHub\Api\Api\DealsApi(
 );
 $deal_id = 'deal_id_example'; // string
 $deals_replace_request = new \LinkyHub\Api\Model\DealsReplaceRequest(); // \LinkyHub\Api\Model\DealsReplaceRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->dealsReplace($deal_id, $deals_replace_request);
+    $result = $apiInstance->dealsReplace($deal_id, $deals_replace_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealsApi->dealsReplace: ', $e->getMessage(), PHP_EOL;
@@ -426,6 +435,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **deal_id** | **string**|  | |
 | **deals_replace_request** | [**\LinkyHub\Api\Model\DealsReplaceRequest**](../Model/DealsReplaceRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -447,7 +457,7 @@ try {
 ## `dealsUpdate()`
 
 ```php
-dealsUpdate($deal_id, $deals_update_request): object
+dealsUpdate($deal_id, $deals_update_request, $idempotency_key): object
 ```
 
 Move a deal to another stage.
@@ -474,9 +484,10 @@ $apiInstance = new LinkyHub\Api\Api\DealsApi(
 );
 $deal_id = 'deal_id_example'; // string
 $deals_update_request = new \LinkyHub\Api\Model\DealsUpdateRequest(); // \LinkyHub\Api\Model\DealsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->dealsUpdate($deal_id, $deals_update_request);
+    $result = $apiInstance->dealsUpdate($deal_id, $deals_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DealsApi->dealsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -489,6 +500,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **deal_id** | **string**|  | |
 | **deals_update_request** | [**\LinkyHub\Api\Model\DealsUpdateRequest**](../Model/DealsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

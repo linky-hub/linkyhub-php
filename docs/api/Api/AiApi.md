@@ -13,7 +13,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `aiBio()`
 
 ```php
-aiBio($ai_bio_request): object
+aiBio($ai_bio_request, $idempotency_key): object
 ```
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
@@ -39,9 +39,10 @@ $apiInstance = new LinkyHub\Api\Api\AiApi(
     $config
 );
 $ai_bio_request = new \LinkyHub\Api\Model\AiBioRequest(); // \LinkyHub\Api\Model\AiBioRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->aiBio($ai_bio_request);
+    $result = $apiInstance->aiBio($ai_bio_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AiApi->aiBio: ', $e->getMessage(), PHP_EOL;
@@ -53,6 +54,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **ai_bio_request** | [**\LinkyHub\Api\Model\AiBioRequest**](../Model/AiBioRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -74,7 +76,7 @@ try {
 ## `aiOptimize()`
 
 ```php
-aiOptimize(): object
+aiOptimize($idempotency_key): object
 ```
 
 Review the creator’s page and suggest improvements. Nothing is changed.
@@ -99,9 +101,10 @@ $apiInstance = new LinkyHub\Api\Api\AiApi(
     new GuzzleHttp\Client(),
     $config
 );
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->aiOptimize();
+    $result = $apiInstance->aiOptimize($idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AiApi->aiOptimize: ', $e->getMessage(), PHP_EOL;
@@ -110,7 +113,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

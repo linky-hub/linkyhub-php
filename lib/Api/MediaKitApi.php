@@ -406,15 +406,16 @@ class MediaKitApi
      *
      * Give the media kit a new private link. Links already sent stop working.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitRotateLink'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function mediaKitRotateLink(string $contentType = self::contentTypes['mediaKitRotateLink'][0])
+    public function mediaKitRotateLink($idempotency_key = null, string $contentType = self::contentTypes['mediaKitRotateLink'][0])
     {
-        list($response) = $this->mediaKitRotateLinkWithHttpInfo($contentType);
+        list($response) = $this->mediaKitRotateLinkWithHttpInfo($idempotency_key, $contentType);
         return $response;
     }
 
@@ -423,15 +424,16 @@ class MediaKitApi
      *
      * Give the media kit a new private link. Links already sent stop working.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitRotateLink'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function mediaKitRotateLinkWithHttpInfo(string $contentType = self::contentTypes['mediaKitRotateLink'][0])
+    public function mediaKitRotateLinkWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['mediaKitRotateLink'][0])
     {
-        $request = $this->mediaKitRotateLinkRequest($contentType);
+        $request = $this->mediaKitRotateLinkRequest($idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -521,14 +523,15 @@ class MediaKitApi
      *
      * Give the media kit a new private link. Links already sent stop working.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitRotateLink'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function mediaKitRotateLinkAsync(string $contentType = self::contentTypes['mediaKitRotateLink'][0])
+    public function mediaKitRotateLinkAsync($idempotency_key = null, string $contentType = self::contentTypes['mediaKitRotateLink'][0])
     {
-        return $this->mediaKitRotateLinkAsyncWithHttpInfo($contentType)
+        return $this->mediaKitRotateLinkAsyncWithHttpInfo($idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -541,15 +544,16 @@ class MediaKitApi
      *
      * Give the media kit a new private link. Links already sent stop working.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitRotateLink'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function mediaKitRotateLinkAsyncWithHttpInfo(string $contentType = self::contentTypes['mediaKitRotateLink'][0])
+    public function mediaKitRotateLinkAsyncWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['mediaKitRotateLink'][0])
     {
         $returnType = 'object';
-        $request = $this->mediaKitRotateLinkRequest($contentType);
+        $request = $this->mediaKitRotateLinkRequest($idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -590,14 +594,22 @@ class MediaKitApi
     /**
      * Create request for operation 'mediaKitRotateLink'
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitRotateLink'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function mediaKitRotateLinkRequest(string $contentType = self::contentTypes['mediaKitRotateLink'][0])
+    public function mediaKitRotateLinkRequest($idempotency_key = null, string $contentType = self::contentTypes['mediaKitRotateLink'][0])
     {
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaKitApi.mediaKitRotateLink, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaKitApi.mediaKitRotateLink, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/media-kit/rotate-link';
         $formParams = [];
@@ -607,6 +619,10 @@ class MediaKitApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -677,15 +693,16 @@ class MediaKitApi
      * Replace the media kit’s copy and switches. Publishing it needs a paid plan.
      *
      * @param  \LinkyHub\Api\Model\MediaKitUpdateRequest $media_kit_update_request media_kit_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function mediaKitUpdate($media_kit_update_request, string $contentType = self::contentTypes['mediaKitUpdate'][0])
+    public function mediaKitUpdate($media_kit_update_request, $idempotency_key = null, string $contentType = self::contentTypes['mediaKitUpdate'][0])
     {
-        list($response) = $this->mediaKitUpdateWithHttpInfo($media_kit_update_request, $contentType);
+        list($response) = $this->mediaKitUpdateWithHttpInfo($media_kit_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -695,15 +712,16 @@ class MediaKitApi
      * Replace the media kit’s copy and switches. Publishing it needs a paid plan.
      *
      * @param  \LinkyHub\Api\Model\MediaKitUpdateRequest $media_kit_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function mediaKitUpdateWithHttpInfo($media_kit_update_request, string $contentType = self::contentTypes['mediaKitUpdate'][0])
+    public function mediaKitUpdateWithHttpInfo($media_kit_update_request, $idempotency_key = null, string $contentType = self::contentTypes['mediaKitUpdate'][0])
     {
-        $request = $this->mediaKitUpdateRequest($media_kit_update_request, $contentType);
+        $request = $this->mediaKitUpdateRequest($media_kit_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -794,14 +812,15 @@ class MediaKitApi
      * Replace the media kit’s copy and switches. Publishing it needs a paid plan.
      *
      * @param  \LinkyHub\Api\Model\MediaKitUpdateRequest $media_kit_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function mediaKitUpdateAsync($media_kit_update_request, string $contentType = self::contentTypes['mediaKitUpdate'][0])
+    public function mediaKitUpdateAsync($media_kit_update_request, $idempotency_key = null, string $contentType = self::contentTypes['mediaKitUpdate'][0])
     {
-        return $this->mediaKitUpdateAsyncWithHttpInfo($media_kit_update_request, $contentType)
+        return $this->mediaKitUpdateAsyncWithHttpInfo($media_kit_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -815,15 +834,16 @@ class MediaKitApi
      * Replace the media kit’s copy and switches. Publishing it needs a paid plan.
      *
      * @param  \LinkyHub\Api\Model\MediaKitUpdateRequest $media_kit_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function mediaKitUpdateAsyncWithHttpInfo($media_kit_update_request, string $contentType = self::contentTypes['mediaKitUpdate'][0])
+    public function mediaKitUpdateAsyncWithHttpInfo($media_kit_update_request, $idempotency_key = null, string $contentType = self::contentTypes['mediaKitUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->mediaKitUpdateRequest($media_kit_update_request, $contentType);
+        $request = $this->mediaKitUpdateRequest($media_kit_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -865,12 +885,13 @@ class MediaKitApi
      * Create request for operation 'mediaKitUpdate'
      *
      * @param  \LinkyHub\Api\Model\MediaKitUpdateRequest $media_kit_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaKitUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function mediaKitUpdateRequest($media_kit_update_request, string $contentType = self::contentTypes['mediaKitUpdate'][0])
+    public function mediaKitUpdateRequest($media_kit_update_request, $idempotency_key = null, string $contentType = self::contentTypes['mediaKitUpdate'][0])
     {
 
         // verify the required parameter 'media_kit_update_request' is set
@@ -880,6 +901,13 @@ class MediaKitApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaKitApi.mediaKitUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaKitApi.mediaKitUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/media-kit';
         $formParams = [];
@@ -889,6 +917,10 @@ class MediaKitApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

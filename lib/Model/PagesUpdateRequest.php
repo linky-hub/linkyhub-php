@@ -59,8 +59,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPITypes = [
         'seo_title' => 'string',
         'seo_description' => 'string',
+        'og_image_url' => 'string',
         'custom_css' => 'string',
-        'hide_branding' => 'bool'
+        'hide_branding' => 'bool',
+        'link_settings' => '\LinkyHub\Api\Model\PagesUpdateRequestLinkSettings'
     ];
 
     /**
@@ -73,8 +75,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPIFormats = [
         'seo_title' => null,
         'seo_description' => null,
+        'og_image_url' => 'uri',
         'custom_css' => null,
-        'hide_branding' => null
+        'hide_branding' => null,
+        'link_settings' => null
     ];
 
     /**
@@ -85,8 +89,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static array $openAPINullables = [
         'seo_title' => true,
         'seo_description' => true,
+        'og_image_url' => true,
         'custom_css' => true,
-        'hide_branding' => false
+        'hide_branding' => false,
+        'link_settings' => false
     ];
 
     /**
@@ -177,8 +183,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $attributeMap = [
         'seo_title' => 'seoTitle',
         'seo_description' => 'seoDescription',
+        'og_image_url' => 'ogImageUrl',
         'custom_css' => 'customCss',
-        'hide_branding' => 'hideBranding'
+        'hide_branding' => 'hideBranding',
+        'link_settings' => 'linkSettings'
     ];
 
     /**
@@ -189,8 +197,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $setters = [
         'seo_title' => 'setSeoTitle',
         'seo_description' => 'setSeoDescription',
+        'og_image_url' => 'setOgImageUrl',
         'custom_css' => 'setCustomCss',
-        'hide_branding' => 'setHideBranding'
+        'hide_branding' => 'setHideBranding',
+        'link_settings' => 'setLinkSettings'
     ];
 
     /**
@@ -201,8 +211,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $getters = [
         'seo_title' => 'getSeoTitle',
         'seo_description' => 'getSeoDescription',
+        'og_image_url' => 'getOgImageUrl',
         'custom_css' => 'getCustomCss',
-        'hide_branding' => 'getHideBranding'
+        'hide_branding' => 'getHideBranding',
+        'link_settings' => 'getLinkSettings'
     ];
 
     /**
@@ -264,8 +276,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $this->setIfExists('seo_title', $data ?? [], null);
         $this->setIfExists('seo_description', $data ?? [], null);
+        $this->setIfExists('og_image_url', $data ?? [], null);
         $this->setIfExists('custom_css', $data ?? [], null);
         $this->setIfExists('hide_branding', $data ?? [], null);
+        $this->setIfExists('link_settings', $data ?? [], null);
     }
 
     /**
@@ -301,6 +315,10 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
 
         if (!is_null($this->container['seo_description']) && (mb_strlen($this->container['seo_description']) > 300)) {
             $invalidProperties[] = "invalid value for 'seo_description', the character length must be smaller than or equal to 300.";
+        }
+
+        if (!is_null($this->container['og_image_url']) && (mb_strlen($this->container['og_image_url']) > 2048)) {
+            $invalidProperties[] = "invalid value for 'og_image_url', the character length must be smaller than or equal to 2048.";
         }
 
         if (!is_null($this->container['custom_css']) && (mb_strlen($this->container['custom_css']) > 20000)) {
@@ -399,6 +417,44 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets og_image_url
+     *
+     * @return string|null
+     */
+    public function getOgImageUrl()
+    {
+        return $this->container['og_image_url'];
+    }
+
+    /**
+     * Sets og_image_url
+     *
+     * @param string|null $og_image_url Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+     *
+     * @return self
+     */
+    public function setOgImageUrl($og_image_url)
+    {
+        if (is_null($og_image_url)) {
+            array_push($this->openAPINullablesSetToNull, 'og_image_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('og_image_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($og_image_url) && (mb_strlen($og_image_url) > 2048)) {
+            throw new \InvalidArgumentException('invalid length for $og_image_url when calling PagesUpdateRequest., must be smaller than or equal to 2048.');
+        }
+
+        $this->container['og_image_url'] = $og_image_url;
+
+        return $this;
+    }
+
+    /**
      * Gets custom_css
      *
      * @return string|null
@@ -459,6 +515,33 @@ class PagesUpdateRequest implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable hide_branding cannot be null');
         }
         $this->container['hide_branding'] = $hide_branding;
+
+        return $this;
+    }
+
+    /**
+     * Gets link_settings
+     *
+     * @return \LinkyHub\Api\Model\PagesUpdateRequestLinkSettings|null
+     */
+    public function getLinkSettings()
+    {
+        return $this->container['link_settings'];
+    }
+
+    /**
+     * Sets link_settings
+     *
+     * @param \LinkyHub\Api\Model\PagesUpdateRequestLinkSettings|null $link_settings link_settings
+     *
+     * @return self
+     */
+    public function setLinkSettings($link_settings)
+    {
+        if (is_null($link_settings)) {
+            throw new \InvalidArgumentException('non-nullable link_settings cannot be null');
+        }
+        $this->container['link_settings'] = $link_settings;
 
         return $this;
     }

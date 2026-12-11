@@ -140,15 +140,16 @@ class LinksApi
      * Create a short link to a public URL. The slug is generated unless given.
      *
      * @param  \LinkyHub\Api\Model\LinksCreateRequest $links_create_request links_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function linksCreate($links_create_request, string $contentType = self::contentTypes['linksCreate'][0])
+    public function linksCreate($links_create_request, $idempotency_key = null, string $contentType = self::contentTypes['linksCreate'][0])
     {
-        list($response) = $this->linksCreateWithHttpInfo($links_create_request, $contentType);
+        list($response) = $this->linksCreateWithHttpInfo($links_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -158,15 +159,16 @@ class LinksApi
      * Create a short link to a public URL. The slug is generated unless given.
      *
      * @param  \LinkyHub\Api\Model\LinksCreateRequest $links_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function linksCreateWithHttpInfo($links_create_request, string $contentType = self::contentTypes['linksCreate'][0])
+    public function linksCreateWithHttpInfo($links_create_request, $idempotency_key = null, string $contentType = self::contentTypes['linksCreate'][0])
     {
-        $request = $this->linksCreateRequest($links_create_request, $contentType);
+        $request = $this->linksCreateRequest($links_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -257,14 +259,15 @@ class LinksApi
      * Create a short link to a public URL. The slug is generated unless given.
      *
      * @param  \LinkyHub\Api\Model\LinksCreateRequest $links_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linksCreateAsync($links_create_request, string $contentType = self::contentTypes['linksCreate'][0])
+    public function linksCreateAsync($links_create_request, $idempotency_key = null, string $contentType = self::contentTypes['linksCreate'][0])
     {
-        return $this->linksCreateAsyncWithHttpInfo($links_create_request, $contentType)
+        return $this->linksCreateAsyncWithHttpInfo($links_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -278,15 +281,16 @@ class LinksApi
      * Create a short link to a public URL. The slug is generated unless given.
      *
      * @param  \LinkyHub\Api\Model\LinksCreateRequest $links_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linksCreateAsyncWithHttpInfo($links_create_request, string $contentType = self::contentTypes['linksCreate'][0])
+    public function linksCreateAsyncWithHttpInfo($links_create_request, $idempotency_key = null, string $contentType = self::contentTypes['linksCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->linksCreateRequest($links_create_request, $contentType);
+        $request = $this->linksCreateRequest($links_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,12 +332,13 @@ class LinksApi
      * Create request for operation 'linksCreate'
      *
      * @param  \LinkyHub\Api\Model\LinksCreateRequest $links_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function linksCreateRequest($links_create_request, string $contentType = self::contentTypes['linksCreate'][0])
+    public function linksCreateRequest($links_create_request, $idempotency_key = null, string $contentType = self::contentTypes['linksCreate'][0])
     {
 
         // verify the required parameter 'links_create_request' is set
@@ -343,6 +348,13 @@ class LinksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/links';
         $formParams = [];
@@ -352,6 +364,10 @@ class LinksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -429,15 +445,16 @@ class LinksApi
      * Delete a short link. Anyone following it afterwards gets a 404.
      *
      * @param  string $link_id link_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function linksDelete($link_id, string $contentType = self::contentTypes['linksDelete'][0])
+    public function linksDelete($link_id, $idempotency_key = null, string $contentType = self::contentTypes['linksDelete'][0])
     {
-        list($response) = $this->linksDeleteWithHttpInfo($link_id, $contentType);
+        list($response) = $this->linksDeleteWithHttpInfo($link_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -447,15 +464,16 @@ class LinksApi
      * Delete a short link. Anyone following it afterwards gets a 404.
      *
      * @param  string $link_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function linksDeleteWithHttpInfo($link_id, string $contentType = self::contentTypes['linksDelete'][0])
+    public function linksDeleteWithHttpInfo($link_id, $idempotency_key = null, string $contentType = self::contentTypes['linksDelete'][0])
     {
-        $request = $this->linksDeleteRequest($link_id, $contentType);
+        $request = $this->linksDeleteRequest($link_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -546,14 +564,15 @@ class LinksApi
      * Delete a short link. Anyone following it afterwards gets a 404.
      *
      * @param  string $link_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linksDeleteAsync($link_id, string $contentType = self::contentTypes['linksDelete'][0])
+    public function linksDeleteAsync($link_id, $idempotency_key = null, string $contentType = self::contentTypes['linksDelete'][0])
     {
-        return $this->linksDeleteAsyncWithHttpInfo($link_id, $contentType)
+        return $this->linksDeleteAsyncWithHttpInfo($link_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -567,15 +586,16 @@ class LinksApi
      * Delete a short link. Anyone following it afterwards gets a 404.
      *
      * @param  string $link_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linksDeleteAsyncWithHttpInfo($link_id, string $contentType = self::contentTypes['linksDelete'][0])
+    public function linksDeleteAsyncWithHttpInfo($link_id, $idempotency_key = null, string $contentType = self::contentTypes['linksDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->linksDeleteRequest($link_id, $contentType);
+        $request = $this->linksDeleteRequest($link_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -617,12 +637,13 @@ class LinksApi
      * Create request for operation 'linksDelete'
      *
      * @param  string $link_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function linksDeleteRequest($link_id, string $contentType = self::contentTypes['linksDelete'][0])
+    public function linksDeleteRequest($link_id, $idempotency_key = null, string $contentType = self::contentTypes['linksDelete'][0])
     {
 
         // verify the required parameter 'link_id' is set
@@ -638,6 +659,13 @@ class LinksApi
             throw new \InvalidArgumentException('invalid length for "$link_id" when calling LinksApi.linksDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/links/{linkId}';
         $formParams = [];
@@ -647,6 +675,10 @@ class LinksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($link_id !== null) {
@@ -996,15 +1028,16 @@ class LinksApi
      *
      * @param  string $link_id link_id (required)
      * @param  \LinkyHub\Api\Model\LinksUpdateRequest $links_update_request links_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function linksUpdate($link_id, $links_update_request, string $contentType = self::contentTypes['linksUpdate'][0])
+    public function linksUpdate($link_id, $links_update_request, $idempotency_key = null, string $contentType = self::contentTypes['linksUpdate'][0])
     {
-        list($response) = $this->linksUpdateWithHttpInfo($link_id, $links_update_request, $contentType);
+        list($response) = $this->linksUpdateWithHttpInfo($link_id, $links_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1015,15 +1048,16 @@ class LinksApi
      *
      * @param  string $link_id (required)
      * @param  \LinkyHub\Api\Model\LinksUpdateRequest $links_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function linksUpdateWithHttpInfo($link_id, $links_update_request, string $contentType = self::contentTypes['linksUpdate'][0])
+    public function linksUpdateWithHttpInfo($link_id, $links_update_request, $idempotency_key = null, string $contentType = self::contentTypes['linksUpdate'][0])
     {
-        $request = $this->linksUpdateRequest($link_id, $links_update_request, $contentType);
+        $request = $this->linksUpdateRequest($link_id, $links_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1115,14 +1149,15 @@ class LinksApi
      *
      * @param  string $link_id (required)
      * @param  \LinkyHub\Api\Model\LinksUpdateRequest $links_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linksUpdateAsync($link_id, $links_update_request, string $contentType = self::contentTypes['linksUpdate'][0])
+    public function linksUpdateAsync($link_id, $links_update_request, $idempotency_key = null, string $contentType = self::contentTypes['linksUpdate'][0])
     {
-        return $this->linksUpdateAsyncWithHttpInfo($link_id, $links_update_request, $contentType)
+        return $this->linksUpdateAsyncWithHttpInfo($link_id, $links_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1137,15 +1172,16 @@ class LinksApi
      *
      * @param  string $link_id (required)
      * @param  \LinkyHub\Api\Model\LinksUpdateRequest $links_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function linksUpdateAsyncWithHttpInfo($link_id, $links_update_request, string $contentType = self::contentTypes['linksUpdate'][0])
+    public function linksUpdateAsyncWithHttpInfo($link_id, $links_update_request, $idempotency_key = null, string $contentType = self::contentTypes['linksUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->linksUpdateRequest($link_id, $links_update_request, $contentType);
+        $request = $this->linksUpdateRequest($link_id, $links_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,12 +1224,13 @@ class LinksApi
      *
      * @param  string $link_id (required)
      * @param  \LinkyHub\Api\Model\LinksUpdateRequest $links_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function linksUpdateRequest($link_id, $links_update_request, string $contentType = self::contentTypes['linksUpdate'][0])
+    public function linksUpdateRequest($link_id, $links_update_request, $idempotency_key = null, string $contentType = self::contentTypes['linksUpdate'][0])
     {
 
         // verify the required parameter 'link_id' is set
@@ -1216,6 +1253,13 @@ class LinksApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/links/{linkId}';
         $formParams = [];
@@ -1225,6 +1269,10 @@ class LinksApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($link_id !== null) {

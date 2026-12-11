@@ -150,15 +150,16 @@ class OrdersApi
      *
      * @param  string $order_id order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersFulfilRequest $orders_fulfil_request orders_fulfil_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersFulfil'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function ordersFulfil($order_id, $orders_fulfil_request, string $contentType = self::contentTypes['ordersFulfil'][0])
+    public function ordersFulfil($order_id, $orders_fulfil_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersFulfil'][0])
     {
-        list($response) = $this->ordersFulfilWithHttpInfo($order_id, $orders_fulfil_request, $contentType);
+        list($response) = $this->ordersFulfilWithHttpInfo($order_id, $orders_fulfil_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -169,15 +170,16 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersFulfilRequest $orders_fulfil_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersFulfil'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function ordersFulfilWithHttpInfo($order_id, $orders_fulfil_request, string $contentType = self::contentTypes['ordersFulfil'][0])
+    public function ordersFulfilWithHttpInfo($order_id, $orders_fulfil_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersFulfil'][0])
     {
-        $request = $this->ordersFulfilRequest($order_id, $orders_fulfil_request, $contentType);
+        $request = $this->ordersFulfilRequest($order_id, $orders_fulfil_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -269,14 +271,15 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersFulfilRequest $orders_fulfil_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersFulfil'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function ordersFulfilAsync($order_id, $orders_fulfil_request, string $contentType = self::contentTypes['ordersFulfil'][0])
+    public function ordersFulfilAsync($order_id, $orders_fulfil_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersFulfil'][0])
     {
-        return $this->ordersFulfilAsyncWithHttpInfo($order_id, $orders_fulfil_request, $contentType)
+        return $this->ordersFulfilAsyncWithHttpInfo($order_id, $orders_fulfil_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -291,15 +294,16 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersFulfilRequest $orders_fulfil_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersFulfil'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function ordersFulfilAsyncWithHttpInfo($order_id, $orders_fulfil_request, string $contentType = self::contentTypes['ordersFulfil'][0])
+    public function ordersFulfilAsyncWithHttpInfo($order_id, $orders_fulfil_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersFulfil'][0])
     {
         $returnType = 'object';
-        $request = $this->ordersFulfilRequest($order_id, $orders_fulfil_request, $contentType);
+        $request = $this->ordersFulfilRequest($order_id, $orders_fulfil_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -342,12 +346,13 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersFulfilRequest $orders_fulfil_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersFulfil'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function ordersFulfilRequest($order_id, $orders_fulfil_request, string $contentType = self::contentTypes['ordersFulfil'][0])
+    public function ordersFulfilRequest($order_id, $orders_fulfil_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersFulfil'][0])
     {
 
         // verify the required parameter 'order_id' is set
@@ -370,6 +375,13 @@ class OrdersApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.ordersFulfil, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.ordersFulfil, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/orders/{orderId}/fulfil';
         $formParams = [];
@@ -379,6 +391,10 @@ class OrdersApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($order_id !== null) {
@@ -761,15 +777,16 @@ class OrdersApi
      *
      * @param  string $order_id order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersGrantDownloadsRequest $orders_grant_downloads_request orders_grant_downloads_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersGrantDownloads'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function ordersGrantDownloads($order_id, $orders_grant_downloads_request, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
+    public function ordersGrantDownloads($order_id, $orders_grant_downloads_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
     {
-        list($response) = $this->ordersGrantDownloadsWithHttpInfo($order_id, $orders_grant_downloads_request, $contentType);
+        list($response) = $this->ordersGrantDownloadsWithHttpInfo($order_id, $orders_grant_downloads_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -780,15 +797,16 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersGrantDownloadsRequest $orders_grant_downloads_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersGrantDownloads'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function ordersGrantDownloadsWithHttpInfo($order_id, $orders_grant_downloads_request, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
+    public function ordersGrantDownloadsWithHttpInfo($order_id, $orders_grant_downloads_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
     {
-        $request = $this->ordersGrantDownloadsRequest($order_id, $orders_grant_downloads_request, $contentType);
+        $request = $this->ordersGrantDownloadsRequest($order_id, $orders_grant_downloads_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -880,14 +898,15 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersGrantDownloadsRequest $orders_grant_downloads_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersGrantDownloads'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function ordersGrantDownloadsAsync($order_id, $orders_grant_downloads_request, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
+    public function ordersGrantDownloadsAsync($order_id, $orders_grant_downloads_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
     {
-        return $this->ordersGrantDownloadsAsyncWithHttpInfo($order_id, $orders_grant_downloads_request, $contentType)
+        return $this->ordersGrantDownloadsAsyncWithHttpInfo($order_id, $orders_grant_downloads_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -902,15 +921,16 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersGrantDownloadsRequest $orders_grant_downloads_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersGrantDownloads'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function ordersGrantDownloadsAsyncWithHttpInfo($order_id, $orders_grant_downloads_request, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
+    public function ordersGrantDownloadsAsyncWithHttpInfo($order_id, $orders_grant_downloads_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
     {
         $returnType = 'object';
-        $request = $this->ordersGrantDownloadsRequest($order_id, $orders_grant_downloads_request, $contentType);
+        $request = $this->ordersGrantDownloadsRequest($order_id, $orders_grant_downloads_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -953,12 +973,13 @@ class OrdersApi
      *
      * @param  string $order_id (required)
      * @param  \LinkyHub\Api\Model\OrdersGrantDownloadsRequest $orders_grant_downloads_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersGrantDownloads'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function ordersGrantDownloadsRequest($order_id, $orders_grant_downloads_request, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
+    public function ordersGrantDownloadsRequest($order_id, $orders_grant_downloads_request, $idempotency_key = null, string $contentType = self::contentTypes['ordersGrantDownloads'][0])
     {
 
         // verify the required parameter 'order_id' is set
@@ -981,6 +1002,13 @@ class OrdersApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.ordersGrantDownloads, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.ordersGrantDownloads, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/orders/{orderId}/grant-downloads';
         $formParams = [];
@@ -990,6 +1018,10 @@ class OrdersApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($order_id !== null) {
@@ -2077,15 +2109,16 @@ class OrdersApi
      * Email the buyer their receipt again.
      *
      * @param  string $order_id order_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersResendReceipt'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function ordersResendReceipt($order_id, string $contentType = self::contentTypes['ordersResendReceipt'][0])
+    public function ordersResendReceipt($order_id, $idempotency_key = null, string $contentType = self::contentTypes['ordersResendReceipt'][0])
     {
-        list($response) = $this->ordersResendReceiptWithHttpInfo($order_id, $contentType);
+        list($response) = $this->ordersResendReceiptWithHttpInfo($order_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2095,15 +2128,16 @@ class OrdersApi
      * Email the buyer their receipt again.
      *
      * @param  string $order_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersResendReceipt'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function ordersResendReceiptWithHttpInfo($order_id, string $contentType = self::contentTypes['ordersResendReceipt'][0])
+    public function ordersResendReceiptWithHttpInfo($order_id, $idempotency_key = null, string $contentType = self::contentTypes['ordersResendReceipt'][0])
     {
-        $request = $this->ordersResendReceiptRequest($order_id, $contentType);
+        $request = $this->ordersResendReceiptRequest($order_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2194,14 +2228,15 @@ class OrdersApi
      * Email the buyer their receipt again.
      *
      * @param  string $order_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersResendReceipt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function ordersResendReceiptAsync($order_id, string $contentType = self::contentTypes['ordersResendReceipt'][0])
+    public function ordersResendReceiptAsync($order_id, $idempotency_key = null, string $contentType = self::contentTypes['ordersResendReceipt'][0])
     {
-        return $this->ordersResendReceiptAsyncWithHttpInfo($order_id, $contentType)
+        return $this->ordersResendReceiptAsyncWithHttpInfo($order_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2215,15 +2250,16 @@ class OrdersApi
      * Email the buyer their receipt again.
      *
      * @param  string $order_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersResendReceipt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function ordersResendReceiptAsyncWithHttpInfo($order_id, string $contentType = self::contentTypes['ordersResendReceipt'][0])
+    public function ordersResendReceiptAsyncWithHttpInfo($order_id, $idempotency_key = null, string $contentType = self::contentTypes['ordersResendReceipt'][0])
     {
         $returnType = 'object';
-        $request = $this->ordersResendReceiptRequest($order_id, $contentType);
+        $request = $this->ordersResendReceiptRequest($order_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2265,12 +2301,13 @@ class OrdersApi
      * Create request for operation 'ordersResendReceipt'
      *
      * @param  string $order_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['ordersResendReceipt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function ordersResendReceiptRequest($order_id, string $contentType = self::contentTypes['ordersResendReceipt'][0])
+    public function ordersResendReceiptRequest($order_id, $idempotency_key = null, string $contentType = self::contentTypes['ordersResendReceipt'][0])
     {
 
         // verify the required parameter 'order_id' is set
@@ -2286,6 +2323,13 @@ class OrdersApi
             throw new \InvalidArgumentException('invalid length for "$order_id" when calling OrdersApi.ordersResendReceipt, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.ordersResendReceipt, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.ordersResendReceipt, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/orders/{orderId}/resend-receipt';
         $formParams = [];
@@ -2295,6 +2339,10 @@ class OrdersApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($order_id !== null) {

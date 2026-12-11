@@ -18,7 +18,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `broadcastsCancel()`
 
 ```php
-broadcastsCancel($broadcast_id): object
+broadcastsCancel($broadcast_id, $idempotency_key): object
 ```
 
 Stop a broadcast that has not started going out.
@@ -44,9 +44,10 @@ $apiInstance = new LinkyHub\Api\Api\BroadcastsApi(
     $config
 );
 $broadcast_id = 'broadcast_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->broadcastsCancel($broadcast_id);
+    $result = $apiInstance->broadcastsCancel($broadcast_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BroadcastsApi->broadcastsCancel: ', $e->getMessage(), PHP_EOL;
@@ -58,6 +59,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **broadcast_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -79,7 +81,7 @@ try {
 ## `broadcastsCreate()`
 
 ```php
-broadcastsCreate($broadcasts_create_request): object
+broadcastsCreate($broadcasts_create_request, $idempotency_key): object
 ```
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
@@ -105,9 +107,10 @@ $apiInstance = new LinkyHub\Api\Api\BroadcastsApi(
     $config
 );
 $broadcasts_create_request = new \LinkyHub\Api\Model\BroadcastsCreateRequest(); // \LinkyHub\Api\Model\BroadcastsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->broadcastsCreate($broadcasts_create_request);
+    $result = $apiInstance->broadcastsCreate($broadcasts_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BroadcastsApi->broadcastsCreate: ', $e->getMessage(), PHP_EOL;
@@ -119,6 +122,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **broadcasts_create_request** | [**\LinkyHub\Api\Model\BroadcastsCreateRequest**](../Model/BroadcastsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -259,7 +263,7 @@ This endpoint does not need any parameter.
 ## `broadcastsSchedule()`
 
 ```php
-broadcastsSchedule($broadcast_id, $broadcasts_schedule_request): object
+broadcastsSchedule($broadcast_id, $broadcasts_schedule_request, $idempotency_key): object
 ```
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
@@ -286,9 +290,10 @@ $apiInstance = new LinkyHub\Api\Api\BroadcastsApi(
 );
 $broadcast_id = 'broadcast_id_example'; // string
 $broadcasts_schedule_request = new \LinkyHub\Api\Model\BroadcastsScheduleRequest(); // \LinkyHub\Api\Model\BroadcastsScheduleRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->broadcastsSchedule($broadcast_id, $broadcasts_schedule_request);
+    $result = $apiInstance->broadcastsSchedule($broadcast_id, $broadcasts_schedule_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BroadcastsApi->broadcastsSchedule: ', $e->getMessage(), PHP_EOL;
@@ -301,6 +306,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **broadcast_id** | **string**|  | |
 | **broadcasts_schedule_request** | [**\LinkyHub\Api\Model\BroadcastsScheduleRequest**](../Model/BroadcastsScheduleRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -322,7 +328,7 @@ try {
 ## `broadcastsTest()`
 
 ```php
-broadcastsTest($broadcast_id): object
+broadcastsTest($broadcast_id, $idempotency_key): object
 ```
 
 Email a broadcast to the creator’s own address only, marked as a test.
@@ -348,9 +354,10 @@ $apiInstance = new LinkyHub\Api\Api\BroadcastsApi(
     $config
 );
 $broadcast_id = 'broadcast_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->broadcastsTest($broadcast_id);
+    $result = $apiInstance->broadcastsTest($broadcast_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BroadcastsApi->broadcastsTest: ', $e->getMessage(), PHP_EOL;
@@ -362,6 +369,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **broadcast_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -383,7 +391,7 @@ try {
 ## `broadcastsUpdate()`
 
 ```php
-broadcastsUpdate($broadcast_id, $broadcasts_update_request): object
+broadcastsUpdate($broadcast_id, $broadcasts_update_request, $idempotency_key): object
 ```
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
@@ -410,9 +418,10 @@ $apiInstance = new LinkyHub\Api\Api\BroadcastsApi(
 );
 $broadcast_id = 'broadcast_id_example'; // string
 $broadcasts_update_request = new \LinkyHub\Api\Model\BroadcastsUpdateRequest(); // \LinkyHub\Api\Model\BroadcastsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->broadcastsUpdate($broadcast_id, $broadcasts_update_request);
+    $result = $apiInstance->broadcastsUpdate($broadcast_id, $broadcasts_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BroadcastsApi->broadcastsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -425,6 +434,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **broadcast_id** | **string**|  | |
 | **broadcasts_update_request** | [**\LinkyHub\Api\Model\BroadcastsUpdateRequest**](../Model/BroadcastsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

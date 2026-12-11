@@ -680,15 +680,16 @@ class TemplatesApi
      * Submit the page’s layout and look to the template gallery. Links and text are stripped first.
      *
      * @param  \LinkyHub\Api\Model\TemplatesSubmitRequest $templates_submit_request templates_submit_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesSubmit'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function templatesSubmit($templates_submit_request, string $contentType = self::contentTypes['templatesSubmit'][0])
+    public function templatesSubmit($templates_submit_request, $idempotency_key = null, string $contentType = self::contentTypes['templatesSubmit'][0])
     {
-        list($response) = $this->templatesSubmitWithHttpInfo($templates_submit_request, $contentType);
+        list($response) = $this->templatesSubmitWithHttpInfo($templates_submit_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -698,15 +699,16 @@ class TemplatesApi
      * Submit the page’s layout and look to the template gallery. Links and text are stripped first.
      *
      * @param  \LinkyHub\Api\Model\TemplatesSubmitRequest $templates_submit_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesSubmit'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function templatesSubmitWithHttpInfo($templates_submit_request, string $contentType = self::contentTypes['templatesSubmit'][0])
+    public function templatesSubmitWithHttpInfo($templates_submit_request, $idempotency_key = null, string $contentType = self::contentTypes['templatesSubmit'][0])
     {
-        $request = $this->templatesSubmitRequest($templates_submit_request, $contentType);
+        $request = $this->templatesSubmitRequest($templates_submit_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -797,14 +799,15 @@ class TemplatesApi
      * Submit the page’s layout and look to the template gallery. Links and text are stripped first.
      *
      * @param  \LinkyHub\Api\Model\TemplatesSubmitRequest $templates_submit_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesSubmit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function templatesSubmitAsync($templates_submit_request, string $contentType = self::contentTypes['templatesSubmit'][0])
+    public function templatesSubmitAsync($templates_submit_request, $idempotency_key = null, string $contentType = self::contentTypes['templatesSubmit'][0])
     {
-        return $this->templatesSubmitAsyncWithHttpInfo($templates_submit_request, $contentType)
+        return $this->templatesSubmitAsyncWithHttpInfo($templates_submit_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -818,15 +821,16 @@ class TemplatesApi
      * Submit the page’s layout and look to the template gallery. Links and text are stripped first.
      *
      * @param  \LinkyHub\Api\Model\TemplatesSubmitRequest $templates_submit_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesSubmit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function templatesSubmitAsyncWithHttpInfo($templates_submit_request, string $contentType = self::contentTypes['templatesSubmit'][0])
+    public function templatesSubmitAsyncWithHttpInfo($templates_submit_request, $idempotency_key = null, string $contentType = self::contentTypes['templatesSubmit'][0])
     {
         $returnType = 'object';
-        $request = $this->templatesSubmitRequest($templates_submit_request, $contentType);
+        $request = $this->templatesSubmitRequest($templates_submit_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -868,12 +872,13 @@ class TemplatesApi
      * Create request for operation 'templatesSubmit'
      *
      * @param  \LinkyHub\Api\Model\TemplatesSubmitRequest $templates_submit_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesSubmit'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function templatesSubmitRequest($templates_submit_request, string $contentType = self::contentTypes['templatesSubmit'][0])
+    public function templatesSubmitRequest($templates_submit_request, $idempotency_key = null, string $contentType = self::contentTypes['templatesSubmit'][0])
     {
 
         // verify the required parameter 'templates_submit_request' is set
@@ -883,6 +888,13 @@ class TemplatesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TemplatesApi.templatesSubmit, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TemplatesApi.templatesSubmit, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/templates/submissions';
         $formParams = [];
@@ -892,6 +904,10 @@ class TemplatesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -969,15 +985,16 @@ class TemplatesApi
      * Withdraw a submission that is still waiting for review.
      *
      * @param  string $template_id template_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesWithdraw'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function templatesWithdraw($template_id, string $contentType = self::contentTypes['templatesWithdraw'][0])
+    public function templatesWithdraw($template_id, $idempotency_key = null, string $contentType = self::contentTypes['templatesWithdraw'][0])
     {
-        list($response) = $this->templatesWithdrawWithHttpInfo($template_id, $contentType);
+        list($response) = $this->templatesWithdrawWithHttpInfo($template_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -987,15 +1004,16 @@ class TemplatesApi
      * Withdraw a submission that is still waiting for review.
      *
      * @param  string $template_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesWithdraw'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function templatesWithdrawWithHttpInfo($template_id, string $contentType = self::contentTypes['templatesWithdraw'][0])
+    public function templatesWithdrawWithHttpInfo($template_id, $idempotency_key = null, string $contentType = self::contentTypes['templatesWithdraw'][0])
     {
-        $request = $this->templatesWithdrawRequest($template_id, $contentType);
+        $request = $this->templatesWithdrawRequest($template_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1086,14 +1104,15 @@ class TemplatesApi
      * Withdraw a submission that is still waiting for review.
      *
      * @param  string $template_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesWithdraw'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function templatesWithdrawAsync($template_id, string $contentType = self::contentTypes['templatesWithdraw'][0])
+    public function templatesWithdrawAsync($template_id, $idempotency_key = null, string $contentType = self::contentTypes['templatesWithdraw'][0])
     {
-        return $this->templatesWithdrawAsyncWithHttpInfo($template_id, $contentType)
+        return $this->templatesWithdrawAsyncWithHttpInfo($template_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1107,15 +1126,16 @@ class TemplatesApi
      * Withdraw a submission that is still waiting for review.
      *
      * @param  string $template_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesWithdraw'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function templatesWithdrawAsyncWithHttpInfo($template_id, string $contentType = self::contentTypes['templatesWithdraw'][0])
+    public function templatesWithdrawAsyncWithHttpInfo($template_id, $idempotency_key = null, string $contentType = self::contentTypes['templatesWithdraw'][0])
     {
         $returnType = 'object';
-        $request = $this->templatesWithdrawRequest($template_id, $contentType);
+        $request = $this->templatesWithdrawRequest($template_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1157,12 +1177,13 @@ class TemplatesApi
      * Create request for operation 'templatesWithdraw'
      *
      * @param  string $template_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['templatesWithdraw'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function templatesWithdrawRequest($template_id, string $contentType = self::contentTypes['templatesWithdraw'][0])
+    public function templatesWithdrawRequest($template_id, $idempotency_key = null, string $contentType = self::contentTypes['templatesWithdraw'][0])
     {
 
         // verify the required parameter 'template_id' is set
@@ -1178,6 +1199,13 @@ class TemplatesApi
             throw new \InvalidArgumentException('invalid length for "$template_id" when calling TemplatesApi.templatesWithdraw, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TemplatesApi.templatesWithdraw, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling TemplatesApi.templatesWithdraw, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/templates/submissions/{templateId}';
         $formParams = [];
@@ -1187,6 +1215,10 @@ class TemplatesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($template_id !== null) {

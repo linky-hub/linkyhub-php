@@ -140,15 +140,16 @@ class DiscountsApi
      * Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
      *
      * @param  \LinkyHub\Api\Model\DiscountsCreateRequest $discounts_create_request discounts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function discountsCreate($discounts_create_request, string $contentType = self::contentTypes['discountsCreate'][0])
+    public function discountsCreate($discounts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsCreate'][0])
     {
-        list($response) = $this->discountsCreateWithHttpInfo($discounts_create_request, $contentType);
+        list($response) = $this->discountsCreateWithHttpInfo($discounts_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -158,15 +159,16 @@ class DiscountsApi
      * Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
      *
      * @param  \LinkyHub\Api\Model\DiscountsCreateRequest $discounts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function discountsCreateWithHttpInfo($discounts_create_request, string $contentType = self::contentTypes['discountsCreate'][0])
+    public function discountsCreateWithHttpInfo($discounts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsCreate'][0])
     {
-        $request = $this->discountsCreateRequest($discounts_create_request, $contentType);
+        $request = $this->discountsCreateRequest($discounts_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -257,14 +259,15 @@ class DiscountsApi
      * Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
      *
      * @param  \LinkyHub\Api\Model\DiscountsCreateRequest $discounts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discountsCreateAsync($discounts_create_request, string $contentType = self::contentTypes['discountsCreate'][0])
+    public function discountsCreateAsync($discounts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsCreate'][0])
     {
-        return $this->discountsCreateAsyncWithHttpInfo($discounts_create_request, $contentType)
+        return $this->discountsCreateAsyncWithHttpInfo($discounts_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -278,15 +281,16 @@ class DiscountsApi
      * Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
      *
      * @param  \LinkyHub\Api\Model\DiscountsCreateRequest $discounts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discountsCreateAsyncWithHttpInfo($discounts_create_request, string $contentType = self::contentTypes['discountsCreate'][0])
+    public function discountsCreateAsyncWithHttpInfo($discounts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->discountsCreateRequest($discounts_create_request, $contentType);
+        $request = $this->discountsCreateRequest($discounts_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,12 +332,13 @@ class DiscountsApi
      * Create request for operation 'discountsCreate'
      *
      * @param  \LinkyHub\Api\Model\DiscountsCreateRequest $discounts_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function discountsCreateRequest($discounts_create_request, string $contentType = self::contentTypes['discountsCreate'][0])
+    public function discountsCreateRequest($discounts_create_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsCreate'][0])
     {
 
         // verify the required parameter 'discounts_create_request' is set
@@ -343,6 +348,13 @@ class DiscountsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DiscountsApi.discountsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DiscountsApi.discountsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/discounts';
         $formParams = [];
@@ -352,6 +364,10 @@ class DiscountsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -429,15 +445,16 @@ class DiscountsApi
      * Delete a code. Orders that used it keep their price.
      *
      * @param  string $discount_id discount_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function discountsDelete($discount_id, string $contentType = self::contentTypes['discountsDelete'][0])
+    public function discountsDelete($discount_id, $idempotency_key = null, string $contentType = self::contentTypes['discountsDelete'][0])
     {
-        list($response) = $this->discountsDeleteWithHttpInfo($discount_id, $contentType);
+        list($response) = $this->discountsDeleteWithHttpInfo($discount_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -447,15 +464,16 @@ class DiscountsApi
      * Delete a code. Orders that used it keep their price.
      *
      * @param  string $discount_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function discountsDeleteWithHttpInfo($discount_id, string $contentType = self::contentTypes['discountsDelete'][0])
+    public function discountsDeleteWithHttpInfo($discount_id, $idempotency_key = null, string $contentType = self::contentTypes['discountsDelete'][0])
     {
-        $request = $this->discountsDeleteRequest($discount_id, $contentType);
+        $request = $this->discountsDeleteRequest($discount_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -546,14 +564,15 @@ class DiscountsApi
      * Delete a code. Orders that used it keep their price.
      *
      * @param  string $discount_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discountsDeleteAsync($discount_id, string $contentType = self::contentTypes['discountsDelete'][0])
+    public function discountsDeleteAsync($discount_id, $idempotency_key = null, string $contentType = self::contentTypes['discountsDelete'][0])
     {
-        return $this->discountsDeleteAsyncWithHttpInfo($discount_id, $contentType)
+        return $this->discountsDeleteAsyncWithHttpInfo($discount_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -567,15 +586,16 @@ class DiscountsApi
      * Delete a code. Orders that used it keep their price.
      *
      * @param  string $discount_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discountsDeleteAsyncWithHttpInfo($discount_id, string $contentType = self::contentTypes['discountsDelete'][0])
+    public function discountsDeleteAsyncWithHttpInfo($discount_id, $idempotency_key = null, string $contentType = self::contentTypes['discountsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->discountsDeleteRequest($discount_id, $contentType);
+        $request = $this->discountsDeleteRequest($discount_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -617,12 +637,13 @@ class DiscountsApi
      * Create request for operation 'discountsDelete'
      *
      * @param  string $discount_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function discountsDeleteRequest($discount_id, string $contentType = self::contentTypes['discountsDelete'][0])
+    public function discountsDeleteRequest($discount_id, $idempotency_key = null, string $contentType = self::contentTypes['discountsDelete'][0])
     {
 
         // verify the required parameter 'discount_id' is set
@@ -638,6 +659,13 @@ class DiscountsApi
             throw new \InvalidArgumentException('invalid length for "$discount_id" when calling DiscountsApi.discountsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DiscountsApi.discountsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DiscountsApi.discountsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/discounts/{discountId}';
         $formParams = [];
@@ -647,6 +675,10 @@ class DiscountsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($discount_id !== null) {
@@ -996,15 +1028,16 @@ class DiscountsApi
      *
      * @param  string $discount_id discount_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function discountsUpdate($discount_id, $discounts_update_request, string $contentType = self::contentTypes['discountsUpdate'][0])
+    public function discountsUpdate($discount_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsUpdate'][0])
     {
-        list($response) = $this->discountsUpdateWithHttpInfo($discount_id, $discounts_update_request, $contentType);
+        list($response) = $this->discountsUpdateWithHttpInfo($discount_id, $discounts_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1015,15 +1048,16 @@ class DiscountsApi
      *
      * @param  string $discount_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function discountsUpdateWithHttpInfo($discount_id, $discounts_update_request, string $contentType = self::contentTypes['discountsUpdate'][0])
+    public function discountsUpdateWithHttpInfo($discount_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsUpdate'][0])
     {
-        $request = $this->discountsUpdateRequest($discount_id, $discounts_update_request, $contentType);
+        $request = $this->discountsUpdateRequest($discount_id, $discounts_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1115,14 +1149,15 @@ class DiscountsApi
      *
      * @param  string $discount_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discountsUpdateAsync($discount_id, $discounts_update_request, string $contentType = self::contentTypes['discountsUpdate'][0])
+    public function discountsUpdateAsync($discount_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsUpdate'][0])
     {
-        return $this->discountsUpdateAsyncWithHttpInfo($discount_id, $discounts_update_request, $contentType)
+        return $this->discountsUpdateAsyncWithHttpInfo($discount_id, $discounts_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1137,15 +1172,16 @@ class DiscountsApi
      *
      * @param  string $discount_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function discountsUpdateAsyncWithHttpInfo($discount_id, $discounts_update_request, string $contentType = self::contentTypes['discountsUpdate'][0])
+    public function discountsUpdateAsyncWithHttpInfo($discount_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->discountsUpdateRequest($discount_id, $discounts_update_request, $contentType);
+        $request = $this->discountsUpdateRequest($discount_id, $discounts_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,12 +1224,13 @@ class DiscountsApi
      *
      * @param  string $discount_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['discountsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function discountsUpdateRequest($discount_id, $discounts_update_request, string $contentType = self::contentTypes['discountsUpdate'][0])
+    public function discountsUpdateRequest($discount_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['discountsUpdate'][0])
     {
 
         // verify the required parameter 'discount_id' is set
@@ -1216,6 +1253,13 @@ class DiscountsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DiscountsApi.discountsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DiscountsApi.discountsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/discounts/{discountId}';
         $formParams = [];
@@ -1225,6 +1269,10 @@ class DiscountsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($discount_id !== null) {

@@ -137,15 +137,16 @@ class SubscribersApi
      * Remove someone from the email list.
      *
      * @param  string $subscriber_id subscriber_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscribersDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function subscribersDelete($subscriber_id, string $contentType = self::contentTypes['subscribersDelete'][0])
+    public function subscribersDelete($subscriber_id, $idempotency_key = null, string $contentType = self::contentTypes['subscribersDelete'][0])
     {
-        list($response) = $this->subscribersDeleteWithHttpInfo($subscriber_id, $contentType);
+        list($response) = $this->subscribersDeleteWithHttpInfo($subscriber_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -155,15 +156,16 @@ class SubscribersApi
      * Remove someone from the email list.
      *
      * @param  string $subscriber_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscribersDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function subscribersDeleteWithHttpInfo($subscriber_id, string $contentType = self::contentTypes['subscribersDelete'][0])
+    public function subscribersDeleteWithHttpInfo($subscriber_id, $idempotency_key = null, string $contentType = self::contentTypes['subscribersDelete'][0])
     {
-        $request = $this->subscribersDeleteRequest($subscriber_id, $contentType);
+        $request = $this->subscribersDeleteRequest($subscriber_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -254,14 +256,15 @@ class SubscribersApi
      * Remove someone from the email list.
      *
      * @param  string $subscriber_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscribersDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function subscribersDeleteAsync($subscriber_id, string $contentType = self::contentTypes['subscribersDelete'][0])
+    public function subscribersDeleteAsync($subscriber_id, $idempotency_key = null, string $contentType = self::contentTypes['subscribersDelete'][0])
     {
-        return $this->subscribersDeleteAsyncWithHttpInfo($subscriber_id, $contentType)
+        return $this->subscribersDeleteAsyncWithHttpInfo($subscriber_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -275,15 +278,16 @@ class SubscribersApi
      * Remove someone from the email list.
      *
      * @param  string $subscriber_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscribersDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function subscribersDeleteAsyncWithHttpInfo($subscriber_id, string $contentType = self::contentTypes['subscribersDelete'][0])
+    public function subscribersDeleteAsyncWithHttpInfo($subscriber_id, $idempotency_key = null, string $contentType = self::contentTypes['subscribersDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->subscribersDeleteRequest($subscriber_id, $contentType);
+        $request = $this->subscribersDeleteRequest($subscriber_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -325,12 +329,13 @@ class SubscribersApi
      * Create request for operation 'subscribersDelete'
      *
      * @param  string $subscriber_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscribersDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function subscribersDeleteRequest($subscriber_id, string $contentType = self::contentTypes['subscribersDelete'][0])
+    public function subscribersDeleteRequest($subscriber_id, $idempotency_key = null, string $contentType = self::contentTypes['subscribersDelete'][0])
     {
 
         // verify the required parameter 'subscriber_id' is set
@@ -346,6 +351,13 @@ class SubscribersApi
             throw new \InvalidArgumentException('invalid length for "$subscriber_id" when calling SubscribersApi.subscribersDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SubscribersApi.subscribersDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SubscribersApi.subscribersDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/subscribers/{subscriberId}';
         $formParams = [];
@@ -355,6 +367,10 @@ class SubscribersApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($subscriber_id !== null) {

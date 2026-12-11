@@ -140,15 +140,16 @@ class BumpsApi
      * Offer one of the creator’s products as a checkout add-on.
      *
      * @param  \LinkyHub\Api\Model\BumpsCreateRequest $bumps_create_request bumps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function bumpsCreate($bumps_create_request, string $contentType = self::contentTypes['bumpsCreate'][0])
+    public function bumpsCreate($bumps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsCreate'][0])
     {
-        list($response) = $this->bumpsCreateWithHttpInfo($bumps_create_request, $contentType);
+        list($response) = $this->bumpsCreateWithHttpInfo($bumps_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -158,15 +159,16 @@ class BumpsApi
      * Offer one of the creator’s products as a checkout add-on.
      *
      * @param  \LinkyHub\Api\Model\BumpsCreateRequest $bumps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function bumpsCreateWithHttpInfo($bumps_create_request, string $contentType = self::contentTypes['bumpsCreate'][0])
+    public function bumpsCreateWithHttpInfo($bumps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsCreate'][0])
     {
-        $request = $this->bumpsCreateRequest($bumps_create_request, $contentType);
+        $request = $this->bumpsCreateRequest($bumps_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -257,14 +259,15 @@ class BumpsApi
      * Offer one of the creator’s products as a checkout add-on.
      *
      * @param  \LinkyHub\Api\Model\BumpsCreateRequest $bumps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bumpsCreateAsync($bumps_create_request, string $contentType = self::contentTypes['bumpsCreate'][0])
+    public function bumpsCreateAsync($bumps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsCreate'][0])
     {
-        return $this->bumpsCreateAsyncWithHttpInfo($bumps_create_request, $contentType)
+        return $this->bumpsCreateAsyncWithHttpInfo($bumps_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -278,15 +281,16 @@ class BumpsApi
      * Offer one of the creator’s products as a checkout add-on.
      *
      * @param  \LinkyHub\Api\Model\BumpsCreateRequest $bumps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bumpsCreateAsyncWithHttpInfo($bumps_create_request, string $contentType = self::contentTypes['bumpsCreate'][0])
+    public function bumpsCreateAsyncWithHttpInfo($bumps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->bumpsCreateRequest($bumps_create_request, $contentType);
+        $request = $this->bumpsCreateRequest($bumps_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,12 +332,13 @@ class BumpsApi
      * Create request for operation 'bumpsCreate'
      *
      * @param  \LinkyHub\Api\Model\BumpsCreateRequest $bumps_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function bumpsCreateRequest($bumps_create_request, string $contentType = self::contentTypes['bumpsCreate'][0])
+    public function bumpsCreateRequest($bumps_create_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsCreate'][0])
     {
 
         // verify the required parameter 'bumps_create_request' is set
@@ -343,6 +348,13 @@ class BumpsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BumpsApi.bumpsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BumpsApi.bumpsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/bumps';
         $formParams = [];
@@ -352,6 +364,10 @@ class BumpsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -429,15 +445,16 @@ class BumpsApi
      * Delete an order bump.
      *
      * @param  string $bump_id bump_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function bumpsDelete($bump_id, string $contentType = self::contentTypes['bumpsDelete'][0])
+    public function bumpsDelete($bump_id, $idempotency_key = null, string $contentType = self::contentTypes['bumpsDelete'][0])
     {
-        list($response) = $this->bumpsDeleteWithHttpInfo($bump_id, $contentType);
+        list($response) = $this->bumpsDeleteWithHttpInfo($bump_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -447,15 +464,16 @@ class BumpsApi
      * Delete an order bump.
      *
      * @param  string $bump_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function bumpsDeleteWithHttpInfo($bump_id, string $contentType = self::contentTypes['bumpsDelete'][0])
+    public function bumpsDeleteWithHttpInfo($bump_id, $idempotency_key = null, string $contentType = self::contentTypes['bumpsDelete'][0])
     {
-        $request = $this->bumpsDeleteRequest($bump_id, $contentType);
+        $request = $this->bumpsDeleteRequest($bump_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -546,14 +564,15 @@ class BumpsApi
      * Delete an order bump.
      *
      * @param  string $bump_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bumpsDeleteAsync($bump_id, string $contentType = self::contentTypes['bumpsDelete'][0])
+    public function bumpsDeleteAsync($bump_id, $idempotency_key = null, string $contentType = self::contentTypes['bumpsDelete'][0])
     {
-        return $this->bumpsDeleteAsyncWithHttpInfo($bump_id, $contentType)
+        return $this->bumpsDeleteAsyncWithHttpInfo($bump_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -567,15 +586,16 @@ class BumpsApi
      * Delete an order bump.
      *
      * @param  string $bump_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bumpsDeleteAsyncWithHttpInfo($bump_id, string $contentType = self::contentTypes['bumpsDelete'][0])
+    public function bumpsDeleteAsyncWithHttpInfo($bump_id, $idempotency_key = null, string $contentType = self::contentTypes['bumpsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->bumpsDeleteRequest($bump_id, $contentType);
+        $request = $this->bumpsDeleteRequest($bump_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -617,12 +637,13 @@ class BumpsApi
      * Create request for operation 'bumpsDelete'
      *
      * @param  string $bump_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function bumpsDeleteRequest($bump_id, string $contentType = self::contentTypes['bumpsDelete'][0])
+    public function bumpsDeleteRequest($bump_id, $idempotency_key = null, string $contentType = self::contentTypes['bumpsDelete'][0])
     {
 
         // verify the required parameter 'bump_id' is set
@@ -638,6 +659,13 @@ class BumpsApi
             throw new \InvalidArgumentException('invalid length for "$bump_id" when calling BumpsApi.bumpsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BumpsApi.bumpsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BumpsApi.bumpsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/bumps/{bumpId}';
         $formParams = [];
@@ -647,6 +675,10 @@ class BumpsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($bump_id !== null) {
@@ -996,15 +1028,16 @@ class BumpsApi
      *
      * @param  string $bump_id bump_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function bumpsUpdate($bump_id, $discounts_update_request, string $contentType = self::contentTypes['bumpsUpdate'][0])
+    public function bumpsUpdate($bump_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsUpdate'][0])
     {
-        list($response) = $this->bumpsUpdateWithHttpInfo($bump_id, $discounts_update_request, $contentType);
+        list($response) = $this->bumpsUpdateWithHttpInfo($bump_id, $discounts_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1015,15 +1048,16 @@ class BumpsApi
      *
      * @param  string $bump_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function bumpsUpdateWithHttpInfo($bump_id, $discounts_update_request, string $contentType = self::contentTypes['bumpsUpdate'][0])
+    public function bumpsUpdateWithHttpInfo($bump_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsUpdate'][0])
     {
-        $request = $this->bumpsUpdateRequest($bump_id, $discounts_update_request, $contentType);
+        $request = $this->bumpsUpdateRequest($bump_id, $discounts_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1115,14 +1149,15 @@ class BumpsApi
      *
      * @param  string $bump_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bumpsUpdateAsync($bump_id, $discounts_update_request, string $contentType = self::contentTypes['bumpsUpdate'][0])
+    public function bumpsUpdateAsync($bump_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsUpdate'][0])
     {
-        return $this->bumpsUpdateAsyncWithHttpInfo($bump_id, $discounts_update_request, $contentType)
+        return $this->bumpsUpdateAsyncWithHttpInfo($bump_id, $discounts_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1137,15 +1172,16 @@ class BumpsApi
      *
      * @param  string $bump_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bumpsUpdateAsyncWithHttpInfo($bump_id, $discounts_update_request, string $contentType = self::contentTypes['bumpsUpdate'][0])
+    public function bumpsUpdateAsyncWithHttpInfo($bump_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->bumpsUpdateRequest($bump_id, $discounts_update_request, $contentType);
+        $request = $this->bumpsUpdateRequest($bump_id, $discounts_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,12 +1224,13 @@ class BumpsApi
      *
      * @param  string $bump_id (required)
      * @param  \LinkyHub\Api\Model\DiscountsUpdateRequest $discounts_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['bumpsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function bumpsUpdateRequest($bump_id, $discounts_update_request, string $contentType = self::contentTypes['bumpsUpdate'][0])
+    public function bumpsUpdateRequest($bump_id, $discounts_update_request, $idempotency_key = null, string $contentType = self::contentTypes['bumpsUpdate'][0])
     {
 
         // verify the required parameter 'bump_id' is set
@@ -1216,6 +1253,13 @@ class BumpsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BumpsApi.bumpsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling BumpsApi.bumpsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/bumps/{bumpId}';
         $formParams = [];
@@ -1225,6 +1269,10 @@ class BumpsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($bump_id !== null) {

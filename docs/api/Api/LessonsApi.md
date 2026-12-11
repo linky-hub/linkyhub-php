@@ -16,7 +16,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `lessonsCreate()`
 
 ```php
-lessonsCreate($product_id, $lessons_create_request): object
+lessonsCreate($product_id, $lessons_create_request, $idempotency_key): object
 ```
 
 Add a lesson at the end. A digital download becomes a course.
@@ -43,9 +43,10 @@ $apiInstance = new LinkyHub\Api\Api\LessonsApi(
 );
 $product_id = 'product_id_example'; // string
 $lessons_create_request = new \LinkyHub\Api\Model\LessonsCreateRequest(); // \LinkyHub\Api\Model\LessonsCreateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->lessonsCreate($product_id, $lessons_create_request);
+    $result = $apiInstance->lessonsCreate($product_id, $lessons_create_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LessonsApi->lessonsCreate: ', $e->getMessage(), PHP_EOL;
@@ -58,6 +59,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **product_id** | **string**|  | |
 | **lessons_create_request** | [**\LinkyHub\Api\Model\LessonsCreateRequest**](../Model/LessonsCreateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -79,7 +81,7 @@ try {
 ## `lessonsDelete()`
 
 ```php
-lessonsDelete($lesson_id): object
+lessonsDelete($lesson_id, $idempotency_key): object
 ```
 
 Delete a lesson.
@@ -105,9 +107,10 @@ $apiInstance = new LinkyHub\Api\Api\LessonsApi(
     $config
 );
 $lesson_id = 'lesson_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->lessonsDelete($lesson_id);
+    $result = $apiInstance->lessonsDelete($lesson_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LessonsApi->lessonsDelete: ', $e->getMessage(), PHP_EOL;
@@ -119,6 +122,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **lesson_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -201,7 +205,7 @@ try {
 ## `lessonsMove()`
 
 ```php
-lessonsMove($lesson_id, $lessons_move_request): object
+lessonsMove($lesson_id, $lessons_move_request, $idempotency_key): object
 ```
 
 Move a lesson between two others of the same course (null for either end).
@@ -228,9 +232,10 @@ $apiInstance = new LinkyHub\Api\Api\LessonsApi(
 );
 $lesson_id = 'lesson_id_example'; // string
 $lessons_move_request = new \LinkyHub\Api\Model\LessonsMoveRequest(); // \LinkyHub\Api\Model\LessonsMoveRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->lessonsMove($lesson_id, $lessons_move_request);
+    $result = $apiInstance->lessonsMove($lesson_id, $lessons_move_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LessonsApi->lessonsMove: ', $e->getMessage(), PHP_EOL;
@@ -243,6 +248,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **lesson_id** | **string**|  | |
 | **lessons_move_request** | [**\LinkyHub\Api\Model\LessonsMoveRequest**](../Model/LessonsMoveRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -264,7 +270,7 @@ try {
 ## `lessonsUpdate()`
 
 ```php
-lessonsUpdate($lesson_id, $lessons_update_request): object
+lessonsUpdate($lesson_id, $lessons_update_request, $idempotency_key): object
 ```
 
 Change a lesson. Only the fields sent change; null clears body or video.
@@ -291,9 +297,10 @@ $apiInstance = new LinkyHub\Api\Api\LessonsApi(
 );
 $lesson_id = 'lesson_id_example'; // string
 $lessons_update_request = new \LinkyHub\Api\Model\LessonsUpdateRequest(); // \LinkyHub\Api\Model\LessonsUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->lessonsUpdate($lesson_id, $lessons_update_request);
+    $result = $apiInstance->lessonsUpdate($lesson_id, $lessons_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LessonsApi->lessonsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -306,6 +313,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **lesson_id** | **string**|  | |
 | **lessons_update_request** | [**\LinkyHub\Api\Model\LessonsUpdateRequest**](../Model/LessonsUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -74,7 +74,13 @@ class MediaApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'mediaFonts' => [
+            'multipart/form-data',
+        ],
         'mediaUpload' => [
+            'multipart/form-data',
+        ],
+        'mediaVideos' => [
             'multipart/form-data',
         ],
     ];
@@ -126,20 +132,339 @@ class MediaApi
     }
 
     /**
+     * Operation mediaFonts
+     *
+     * Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+     *
+     * @param  string $file file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string|null $family Echoed back, for customFonts. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaFonts'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function mediaFonts($file, $idempotency_key = null, $family = null, string $contentType = self::contentTypes['mediaFonts'][0])
+    {
+        list($response) = $this->mediaFontsWithHttpInfo($file, $idempotency_key, $family, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation mediaFontsWithHttpInfo
+     *
+     * Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string|null $family Echoed back, for customFonts. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaFonts'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function mediaFontsWithHttpInfo($file, $idempotency_key = null, $family = null, string $contentType = self::contentTypes['mediaFonts'][0])
+    {
+        $request = $this->mediaFontsRequest($file, $idempotency_key, $family, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation mediaFontsAsync
+     *
+     * Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string|null $family Echoed back, for customFonts. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaFonts'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function mediaFontsAsync($file, $idempotency_key = null, $family = null, string $contentType = self::contentTypes['mediaFonts'][0])
+    {
+        return $this->mediaFontsAsyncWithHttpInfo($file, $idempotency_key, $family, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation mediaFontsAsyncWithHttpInfo
+     *
+     * Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string|null $family Echoed back, for customFonts. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaFonts'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function mediaFontsAsyncWithHttpInfo($file, $idempotency_key = null, $family = null, string $contentType = self::contentTypes['mediaFonts'][0])
+    {
+        $returnType = 'object';
+        $request = $this->mediaFontsRequest($file, $idempotency_key, $family, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'mediaFonts'
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string|null $family Echoed back, for customFonts. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaFonts'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function mediaFontsRequest($file, $idempotency_key = null, $family = null, string $contentType = self::contentTypes['mediaFonts'][0])
+    {
+
+        // verify the required parameter 'file' is set
+        if ($file === null || (is_array($file) && count($file) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $file when calling mediaFonts'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaApi.mediaFonts, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaApi.mediaFonts, must be bigger than or equal to 1.');
+        }
+        
+        if ($family !== null && strlen($family) > 40) {
+            throw new \InvalidArgumentException('invalid length for "$family" when calling MediaApi.mediaFonts, must be smaller than or equal to 40.');
+        }
+        
+
+        $resourcePath = '/media/fonts';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+        // form params
+        $formDataProcessor = new FormDataProcessor();
+
+        $formData = $formDataProcessor->prepare([
+            'file' => $file,
+            'family' => $family,
+        ]);
+
+        $formParams = $formDataProcessor->flatten($formData);
+        $multipart = $formDataProcessor->has_file;
+
+        $multipart = true;
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation mediaUpload
      *
      * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
      *
      * @param  string $file file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaUpload'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function mediaUpload($file, string $contentType = self::contentTypes['mediaUpload'][0])
+    public function mediaUpload($file, $idempotency_key = null, string $contentType = self::contentTypes['mediaUpload'][0])
     {
-        list($response) = $this->mediaUploadWithHttpInfo($file, $contentType);
+        list($response) = $this->mediaUploadWithHttpInfo($file, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -149,15 +474,16 @@ class MediaApi
      * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaUpload'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function mediaUploadWithHttpInfo($file, string $contentType = self::contentTypes['mediaUpload'][0])
+    public function mediaUploadWithHttpInfo($file, $idempotency_key = null, string $contentType = self::contentTypes['mediaUpload'][0])
     {
-        $request = $this->mediaUploadRequest($file, $contentType);
+        $request = $this->mediaUploadRequest($file, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -248,14 +574,15 @@ class MediaApi
      * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function mediaUploadAsync($file, string $contentType = self::contentTypes['mediaUpload'][0])
+    public function mediaUploadAsync($file, $idempotency_key = null, string $contentType = self::contentTypes['mediaUpload'][0])
     {
-        return $this->mediaUploadAsyncWithHttpInfo($file, $contentType)
+        return $this->mediaUploadAsyncWithHttpInfo($file, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -269,15 +596,16 @@ class MediaApi
      * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function mediaUploadAsyncWithHttpInfo($file, string $contentType = self::contentTypes['mediaUpload'][0])
+    public function mediaUploadAsyncWithHttpInfo($file, $idempotency_key = null, string $contentType = self::contentTypes['mediaUpload'][0])
     {
         $returnType = 'object';
-        $request = $this->mediaUploadRequest($file, $contentType);
+        $request = $this->mediaUploadRequest($file, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -319,12 +647,13 @@ class MediaApi
      * Create request for operation 'mediaUpload'
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function mediaUploadRequest($file, string $contentType = self::contentTypes['mediaUpload'][0])
+    public function mediaUploadRequest($file, $idempotency_key = null, string $contentType = self::contentTypes['mediaUpload'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -334,6 +663,13 @@ class MediaApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaApi.mediaUpload, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaApi.mediaUpload, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/media';
         $formParams = [];
@@ -343,6 +679,10 @@ class MediaApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
         // form params
@@ -350,6 +690,360 @@ class MediaApi
 
         $formData = $formDataProcessor->prepare([
             'file' => $file,
+        ]);
+
+        $formParams = $formDataProcessor->flatten($formData);
+        $multipart = $formDataProcessor->has_file;
+
+        $multipart = true;
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation mediaVideos
+     *
+     * Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     *
+     * @param  string $file file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  int|null $width Longest side of the output in px (default 720). (optional)
+     * @param  float|null $start Seconds to skip from the start. (optional)
+     * @param  float|null $duration Seconds to keep (max 120). (optional)
+     * @param  bool|null $mute Drop the audio track. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaVideos'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function mediaVideos($file, $idempotency_key = null, $width = null, $start = null, $duration = null, $mute = null, string $contentType = self::contentTypes['mediaVideos'][0])
+    {
+        list($response) = $this->mediaVideosWithHttpInfo($file, $idempotency_key, $width, $start, $duration, $mute, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation mediaVideosWithHttpInfo
+     *
+     * Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  int|null $width Longest side of the output in px (default 720). (optional)
+     * @param  float|null $start Seconds to skip from the start. (optional)
+     * @param  float|null $duration Seconds to keep (max 120). (optional)
+     * @param  bool|null $mute Drop the audio track. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaVideos'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function mediaVideosWithHttpInfo($file, $idempotency_key = null, $width = null, $start = null, $duration = null, $mute = null, string $contentType = self::contentTypes['mediaVideos'][0])
+    {
+        $request = $this->mediaVideosRequest($file, $idempotency_key, $width, $start, $duration, $mute, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation mediaVideosAsync
+     *
+     * Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  int|null $width Longest side of the output in px (default 720). (optional)
+     * @param  float|null $start Seconds to skip from the start. (optional)
+     * @param  float|null $duration Seconds to keep (max 120). (optional)
+     * @param  bool|null $mute Drop the audio track. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaVideos'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function mediaVideosAsync($file, $idempotency_key = null, $width = null, $start = null, $duration = null, $mute = null, string $contentType = self::contentTypes['mediaVideos'][0])
+    {
+        return $this->mediaVideosAsyncWithHttpInfo($file, $idempotency_key, $width, $start, $duration, $mute, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation mediaVideosAsyncWithHttpInfo
+     *
+     * Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  int|null $width Longest side of the output in px (default 720). (optional)
+     * @param  float|null $start Seconds to skip from the start. (optional)
+     * @param  float|null $duration Seconds to keep (max 120). (optional)
+     * @param  bool|null $mute Drop the audio track. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaVideos'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function mediaVideosAsyncWithHttpInfo($file, $idempotency_key = null, $width = null, $start = null, $duration = null, $mute = null, string $contentType = self::contentTypes['mediaVideos'][0])
+    {
+        $returnType = 'object';
+        $request = $this->mediaVideosRequest($file, $idempotency_key, $width, $start, $duration, $mute, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'mediaVideos'
+     *
+     * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  int|null $width Longest side of the output in px (default 720). (optional)
+     * @param  float|null $start Seconds to skip from the start. (optional)
+     * @param  float|null $duration Seconds to keep (max 120). (optional)
+     * @param  bool|null $mute Drop the audio track. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mediaVideos'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function mediaVideosRequest($file, $idempotency_key = null, $width = null, $start = null, $duration = null, $mute = null, string $contentType = self::contentTypes['mediaVideos'][0])
+    {
+
+        // verify the required parameter 'file' is set
+        if ($file === null || (is_array($file) && count($file) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $file when calling mediaVideos'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaApi.mediaVideos, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling MediaApi.mediaVideos, must be bigger than or equal to 1.');
+        }
+        
+        if ($width !== null && $width > 1920) {
+            throw new \InvalidArgumentException('invalid value for "$width" when calling MediaApi.mediaVideos, must be smaller than or equal to 1920.');
+        }
+        if ($width !== null && $width < 160) {
+            throw new \InvalidArgumentException('invalid value for "$width" when calling MediaApi.mediaVideos, must be bigger than or equal to 160.');
+        }
+        
+        if ($start !== null && $start > 3600) {
+            throw new \InvalidArgumentException('invalid value for "$start" when calling MediaApi.mediaVideos, must be smaller than or equal to 3600.');
+        }
+        if ($start !== null && $start < 0) {
+            throw new \InvalidArgumentException('invalid value for "$start" when calling MediaApi.mediaVideos, must be bigger than or equal to 0.');
+        }
+        
+        if ($duration !== null && $duration > 120) {
+            throw new \InvalidArgumentException('invalid value for "$duration" when calling MediaApi.mediaVideos, must be smaller than or equal to 120.');
+        }
+        if ($duration !== null && $duration < 0.5) {
+            throw new \InvalidArgumentException('invalid value for "$duration" when calling MediaApi.mediaVideos, must be bigger than or equal to 0.5.');
+        }
+        
+
+
+        $resourcePath = '/media/videos';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+        // form params
+        $formDataProcessor = new FormDataProcessor();
+
+        $formData = $formDataProcessor->prepare([
+            'file' => $file,
+            'width' => $width,
+            'start' => $start,
+            'duration' => $duration,
+            'mute' => $mute,
         ]);
 
         $formParams = $formDataProcessor->flatten($formData);

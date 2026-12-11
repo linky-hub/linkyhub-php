@@ -64,13 +64,17 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         'secondary_color' => 'string',
         'font_family' => 'string',
         'font_source' => 'string',
+        'typography' => '\LinkyHub\Api\Model\PagesThemeRequestThemeTypography',
         'layout' => 'string',
         'button_style' => 'string',
         'button_radius' => 'int',
         'background_type' => 'string',
         'background_image_url' => 'string',
         'background_video_url' => 'string',
-        'background_config' => 'object'
+        'background_config' => 'object',
+        'motion' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotion',
+        'responsive' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsive',
+        'components' => '\LinkyHub\Api\Model\PagesThemeRequestThemeComponents'
     ];
 
     /**
@@ -88,13 +92,17 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         'secondary_color' => null,
         'font_family' => null,
         'font_source' => null,
+        'typography' => null,
         'layout' => null,
         'button_style' => null,
         'button_radius' => null,
         'background_type' => null,
         'background_image_url' => 'uri',
         'background_video_url' => 'uri',
-        'background_config' => null
+        'background_config' => null,
+        'motion' => null,
+        'responsive' => null,
+        'components' => null
     ];
 
     /**
@@ -110,13 +118,17 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         'secondary_color' => false,
         'font_family' => false,
         'font_source' => false,
+        'typography' => false,
         'layout' => false,
         'button_style' => false,
         'button_radius' => false,
         'background_type' => false,
         'background_image_url' => true,
         'background_video_url' => true,
-        'background_config' => false
+        'background_config' => false,
+        'motion' => false,
+        'responsive' => false,
+        'components' => false
     ];
 
     /**
@@ -212,13 +224,17 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         'secondary_color' => 'secondaryColor',
         'font_family' => 'fontFamily',
         'font_source' => 'fontSource',
+        'typography' => 'typography',
         'layout' => 'layout',
         'button_style' => 'buttonStyle',
         'button_radius' => 'buttonRadius',
         'background_type' => 'backgroundType',
         'background_image_url' => 'backgroundImageUrl',
         'background_video_url' => 'backgroundVideoUrl',
-        'background_config' => 'backgroundConfig'
+        'background_config' => 'backgroundConfig',
+        'motion' => 'motion',
+        'responsive' => 'responsive',
+        'components' => 'components'
     ];
 
     /**
@@ -234,13 +250,17 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         'secondary_color' => 'setSecondaryColor',
         'font_family' => 'setFontFamily',
         'font_source' => 'setFontSource',
+        'typography' => 'setTypography',
         'layout' => 'setLayout',
         'button_style' => 'setButtonStyle',
         'button_radius' => 'setButtonRadius',
         'background_type' => 'setBackgroundType',
         'background_image_url' => 'setBackgroundImageUrl',
         'background_video_url' => 'setBackgroundVideoUrl',
-        'background_config' => 'setBackgroundConfig'
+        'background_config' => 'setBackgroundConfig',
+        'motion' => 'setMotion',
+        'responsive' => 'setResponsive',
+        'components' => 'setComponents'
     ];
 
     /**
@@ -256,13 +276,17 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         'secondary_color' => 'getSecondaryColor',
         'font_family' => 'getFontFamily',
         'font_source' => 'getFontSource',
+        'typography' => 'getTypography',
         'layout' => 'getLayout',
         'button_style' => 'getButtonStyle',
         'button_radius' => 'getButtonRadius',
         'background_type' => 'getBackgroundType',
         'background_image_url' => 'getBackgroundImageUrl',
         'background_video_url' => 'getBackgroundVideoUrl',
-        'background_config' => 'getBackgroundConfig'
+        'background_config' => 'getBackgroundConfig',
+        'motion' => 'getMotion',
+        'responsive' => 'getResponsive',
+        'components' => 'getComponents'
     ];
 
     /**
@@ -308,6 +332,7 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
 
     public const FONT_SOURCE_SYSTEM = 'system';
     public const FONT_SOURCE_GOOGLE = 'google';
+    public const FONT_SOURCE_CUSTOM = 'custom';
     public const LAYOUT_CENTERED = 'CENTERED';
     public const LAYOUT_LEFT_ALIGNED = 'LEFT_ALIGNED';
     public const LAYOUT_CARD = 'CARD';
@@ -334,6 +359,7 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         return [
             self::FONT_SOURCE_SYSTEM,
             self::FONT_SOURCE_GOOGLE,
+            self::FONT_SOURCE_CUSTOM,
         ];
     }
 
@@ -407,6 +433,7 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('secondary_color', $data ?? [], null);
         $this->setIfExists('font_family', $data ?? [], null);
         $this->setIfExists('font_source', $data ?? [], null);
+        $this->setIfExists('typography', $data ?? [], null);
         $this->setIfExists('layout', $data ?? [], null);
         $this->setIfExists('button_style', $data ?? [], null);
         $this->setIfExists('button_radius', $data ?? [], null);
@@ -414,6 +441,9 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('background_image_url', $data ?? [], null);
         $this->setIfExists('background_video_url', $data ?? [], null);
         $this->setIfExists('background_config', $data ?? [], null);
+        $this->setIfExists('motion', $data ?? [], null);
+        $this->setIfExists('responsive', $data ?? [], null);
+        $this->setIfExists('components', $data ?? [], null);
     }
 
     /**
@@ -751,6 +781,33 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     /**
+     * Gets typography
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeTypography|null
+     */
+    public function getTypography()
+    {
+        return $this->container['typography'];
+    }
+
+    /**
+     * Sets typography
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeTypography|null $typography typography
+     *
+     * @return self
+     */
+    public function setTypography($typography)
+    {
+        if (is_null($typography)) {
+            throw new \InvalidArgumentException('non-nullable typography cannot be null');
+        }
+        $this->container['typography'] = $typography;
+
+        return $this;
+    }
+
+    /**
      * Gets layout
      *
      * @return string
@@ -995,6 +1052,87 @@ class PagesThemeRequestTheme implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable background_config cannot be null');
         }
         $this->container['background_config'] = $background_config;
+
+        return $this;
+    }
+
+    /**
+     * Gets motion
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotion|null
+     */
+    public function getMotion()
+    {
+        return $this->container['motion'];
+    }
+
+    /**
+     * Sets motion
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotion|null $motion motion
+     *
+     * @return self
+     */
+    public function setMotion($motion)
+    {
+        if (is_null($motion)) {
+            throw new \InvalidArgumentException('non-nullable motion cannot be null');
+        }
+        $this->container['motion'] = $motion;
+
+        return $this;
+    }
+
+    /**
+     * Gets responsive
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsive|null
+     */
+    public function getResponsive()
+    {
+        return $this->container['responsive'];
+    }
+
+    /**
+     * Sets responsive
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsive|null $responsive responsive
+     *
+     * @return self
+     */
+    public function setResponsive($responsive)
+    {
+        if (is_null($responsive)) {
+            throw new \InvalidArgumentException('non-nullable responsive cannot be null');
+        }
+        $this->container['responsive'] = $responsive;
+
+        return $this;
+    }
+
+    /**
+     * Gets components
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeComponents|null
+     */
+    public function getComponents()
+    {
+        return $this->container['components'];
+    }
+
+    /**
+     * Sets components
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeComponents|null $components components
+     *
+     * @return self
+     */
+    public function setComponents($components)
+    {
+        if (is_null($components)) {
+            throw new \InvalidArgumentException('non-nullable components cannot be null');
+        }
+        $this->container['components'] = $components;
 
         return $this;
     }

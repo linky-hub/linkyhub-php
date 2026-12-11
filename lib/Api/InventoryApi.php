@@ -132,15 +132,16 @@ class InventoryApi
      *
      * @param  string $product_id product_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['inventorySet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function inventorySet($product_id, $inventory_set_request, string $contentType = self::contentTypes['inventorySet'][0])
+    public function inventorySet($product_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['inventorySet'][0])
     {
-        list($response) = $this->inventorySetWithHttpInfo($product_id, $inventory_set_request, $contentType);
+        list($response) = $this->inventorySetWithHttpInfo($product_id, $inventory_set_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -151,15 +152,16 @@ class InventoryApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['inventorySet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function inventorySetWithHttpInfo($product_id, $inventory_set_request, string $contentType = self::contentTypes['inventorySet'][0])
+    public function inventorySetWithHttpInfo($product_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['inventorySet'][0])
     {
-        $request = $this->inventorySetRequest($product_id, $inventory_set_request, $contentType);
+        $request = $this->inventorySetRequest($product_id, $inventory_set_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -251,14 +253,15 @@ class InventoryApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['inventorySet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function inventorySetAsync($product_id, $inventory_set_request, string $contentType = self::contentTypes['inventorySet'][0])
+    public function inventorySetAsync($product_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['inventorySet'][0])
     {
-        return $this->inventorySetAsyncWithHttpInfo($product_id, $inventory_set_request, $contentType)
+        return $this->inventorySetAsyncWithHttpInfo($product_id, $inventory_set_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -273,15 +276,16 @@ class InventoryApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['inventorySet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function inventorySetAsyncWithHttpInfo($product_id, $inventory_set_request, string $contentType = self::contentTypes['inventorySet'][0])
+    public function inventorySetAsyncWithHttpInfo($product_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['inventorySet'][0])
     {
         $returnType = 'object';
-        $request = $this->inventorySetRequest($product_id, $inventory_set_request, $contentType);
+        $request = $this->inventorySetRequest($product_id, $inventory_set_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -324,12 +328,13 @@ class InventoryApi
      *
      * @param  string $product_id (required)
      * @param  \LinkyHub\Api\Model\InventorySetRequest $inventory_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['inventorySet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function inventorySetRequest($product_id, $inventory_set_request, string $contentType = self::contentTypes['inventorySet'][0])
+    public function inventorySetRequest($product_id, $inventory_set_request, $idempotency_key = null, string $contentType = self::contentTypes['inventorySet'][0])
     {
 
         // verify the required parameter 'product_id' is set
@@ -352,6 +357,13 @@ class InventoryApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InventoryApi.inventorySet, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling InventoryApi.inventorySet, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/products/{productId}/inventory';
         $formParams = [];
@@ -361,6 +373,10 @@ class InventoryApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($product_id !== null) {

@@ -74,7 +74,25 @@ class PagesApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'pagesApply' => [
+            'application/json',
+        ],
         'pagesApplyTemplate' => [
+            'application/json',
+        ],
+        'pagesClickWebhookGet' => [
+            'application/json',
+        ],
+        'pagesClickWebhookRotate' => [
+            'application/json',
+        ],
+        'pagesClickWebhookSet' => [
+            'application/json',
+        ],
+        'pagesClickWebhookTest' => [
+            'application/json',
+        ],
+        'pagesExport' => [
             'application/json',
         ],
         'pagesList' => [
@@ -86,7 +104,19 @@ class PagesApi
         'pagesMain' => [
             'application/json',
         ],
+        'pagesMotion' => [
+            'application/json',
+        ],
+        'pagesPlan' => [
+            'application/json',
+        ],
         'pagesPublish' => [
+            'application/json',
+        ],
+        'pagesRender' => [
+            'application/json',
+        ],
+        'pagesResponsive' => [
             'application/json',
         ],
         'pagesSettings' => [
@@ -150,21 +180,353 @@ class PagesApi
     }
 
     /**
+     * Operation pagesApply
+     *
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesApplyRequest $pages_apply_request pages_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApply'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesApply($page_id, $pages_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApply'][0])
+    {
+        list($response) = $this->pagesApplyWithHttpInfo($page_id, $pages_apply_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesApplyWithHttpInfo
+     *
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesApplyRequest $pages_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApply'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesApplyWithHttpInfo($page_id, $pages_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApply'][0])
+    {
+        $request = $this->pagesApplyRequest($page_id, $pages_apply_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesApplyAsync
+     *
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesApplyRequest $pages_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApply'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesApplyAsync($page_id, $pages_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApply'][0])
+    {
+        return $this->pagesApplyAsyncWithHttpInfo($page_id, $pages_apply_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesApplyAsyncWithHttpInfo
+     *
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesApplyRequest $pages_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApply'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesApplyAsyncWithHttpInfo($page_id, $pages_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApply'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesApplyRequest($page_id, $pages_apply_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesApply'
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesApplyRequest $pages_apply_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApply'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesApplyRequest($page_id, $pages_apply_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApply'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesApply'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesApply, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesApply, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'pages_apply_request' is set
+        if ($pages_apply_request === null || (is_array($pages_apply_request) && count($pages_apply_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $pages_apply_request when calling pagesApply'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesApply, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesApply, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/apply';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($pages_apply_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($pages_apply_request));
+            } else {
+                $httpBody = $pages_apply_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation pagesApplyTemplate
      *
      * Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
      *
      * @param  string $page_id page_id (required)
      * @param  \LinkyHub\Api\Model\PagesApplyTemplateRequest $pages_apply_template_request pages_apply_template_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApplyTemplate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pagesApplyTemplate($page_id, $pages_apply_template_request, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
+    public function pagesApplyTemplate($page_id, $pages_apply_template_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
     {
-        list($response) = $this->pagesApplyTemplateWithHttpInfo($page_id, $pages_apply_template_request, $contentType);
+        list($response) = $this->pagesApplyTemplateWithHttpInfo($page_id, $pages_apply_template_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -175,15 +537,16 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesApplyTemplateRequest $pages_apply_template_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApplyTemplate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pagesApplyTemplateWithHttpInfo($page_id, $pages_apply_template_request, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
+    public function pagesApplyTemplateWithHttpInfo($page_id, $pages_apply_template_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
     {
-        $request = $this->pagesApplyTemplateRequest($page_id, $pages_apply_template_request, $contentType);
+        $request = $this->pagesApplyTemplateRequest($page_id, $pages_apply_template_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -275,14 +638,15 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesApplyTemplateRequest $pages_apply_template_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApplyTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesApplyTemplateAsync($page_id, $pages_apply_template_request, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
+    public function pagesApplyTemplateAsync($page_id, $pages_apply_template_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
     {
-        return $this->pagesApplyTemplateAsyncWithHttpInfo($page_id, $pages_apply_template_request, $contentType)
+        return $this->pagesApplyTemplateAsyncWithHttpInfo($page_id, $pages_apply_template_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -297,15 +661,16 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesApplyTemplateRequest $pages_apply_template_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApplyTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesApplyTemplateAsyncWithHttpInfo($page_id, $pages_apply_template_request, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
+    public function pagesApplyTemplateAsyncWithHttpInfo($page_id, $pages_apply_template_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
     {
         $returnType = 'object';
-        $request = $this->pagesApplyTemplateRequest($page_id, $pages_apply_template_request, $contentType);
+        $request = $this->pagesApplyTemplateRequest($page_id, $pages_apply_template_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -348,12 +713,13 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesApplyTemplateRequest $pages_apply_template_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesApplyTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pagesApplyTemplateRequest($page_id, $pages_apply_template_request, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
+    public function pagesApplyTemplateRequest($page_id, $pages_apply_template_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesApplyTemplate'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -376,6 +742,13 @@ class PagesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesApplyTemplate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesApplyTemplate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}/template';
         $formParams = [];
@@ -385,6 +758,10 @@ class PagesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {
@@ -458,6 +835,1553 @@ class PagesApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesClickWebhookGet
+     *
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     *
+     * @param  string $page_id page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookGet'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesClickWebhookGet($page_id, string $contentType = self::contentTypes['pagesClickWebhookGet'][0])
+    {
+        list($response) = $this->pagesClickWebhookGetWithHttpInfo($page_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesClickWebhookGetWithHttpInfo
+     *
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookGet'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesClickWebhookGetWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesClickWebhookGet'][0])
+    {
+        $request = $this->pagesClickWebhookGetRequest($page_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesClickWebhookGetAsync
+     *
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookGet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookGetAsync($page_id, string $contentType = self::contentTypes['pagesClickWebhookGet'][0])
+    {
+        return $this->pagesClickWebhookGetAsyncWithHttpInfo($page_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesClickWebhookGetAsyncWithHttpInfo
+     *
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookGet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookGetAsyncWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesClickWebhookGet'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesClickWebhookGetRequest($page_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesClickWebhookGet'
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookGet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesClickWebhookGetRequest($page_id, string $contentType = self::contentTypes['pagesClickWebhookGet'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesClickWebhookGet'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookGet, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookGet, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/click-webhook';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesClickWebhookRotate
+     *
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookRotate'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesClickWebhookRotate($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookRotate'][0])
+    {
+        list($response) = $this->pagesClickWebhookRotateWithHttpInfo($page_id, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesClickWebhookRotateWithHttpInfo
+     *
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookRotate'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesClickWebhookRotateWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookRotate'][0])
+    {
+        $request = $this->pagesClickWebhookRotateRequest($page_id, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesClickWebhookRotateAsync
+     *
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookRotate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookRotateAsync($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookRotate'][0])
+    {
+        return $this->pagesClickWebhookRotateAsyncWithHttpInfo($page_id, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesClickWebhookRotateAsyncWithHttpInfo
+     *
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookRotate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookRotateAsyncWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookRotate'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesClickWebhookRotateRequest($page_id, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesClickWebhookRotate'
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookRotate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesClickWebhookRotateRequest($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookRotate'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesClickWebhookRotate'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookRotate, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookRotate, must be bigger than or equal to 1.');
+        }
+        
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesClickWebhookRotate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesClickWebhookRotate, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/click-webhook/rotate';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesClickWebhookSet
+     *
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesClickWebhookSetRequest $pages_click_webhook_set_request pages_click_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookSet'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesClickWebhookSet($page_id, $pages_click_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookSet'][0])
+    {
+        list($response) = $this->pagesClickWebhookSetWithHttpInfo($page_id, $pages_click_webhook_set_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesClickWebhookSetWithHttpInfo
+     *
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesClickWebhookSetRequest $pages_click_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookSet'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesClickWebhookSetWithHttpInfo($page_id, $pages_click_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookSet'][0])
+    {
+        $request = $this->pagesClickWebhookSetRequest($page_id, $pages_click_webhook_set_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesClickWebhookSetAsync
+     *
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesClickWebhookSetRequest $pages_click_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookSet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookSetAsync($page_id, $pages_click_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookSet'][0])
+    {
+        return $this->pagesClickWebhookSetAsyncWithHttpInfo($page_id, $pages_click_webhook_set_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesClickWebhookSetAsyncWithHttpInfo
+     *
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesClickWebhookSetRequest $pages_click_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookSet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookSetAsyncWithHttpInfo($page_id, $pages_click_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookSet'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesClickWebhookSetRequest($page_id, $pages_click_webhook_set_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesClickWebhookSet'
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesClickWebhookSetRequest $pages_click_webhook_set_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookSet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesClickWebhookSetRequest($page_id, $pages_click_webhook_set_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookSet'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesClickWebhookSet'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookSet, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookSet, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'pages_click_webhook_set_request' is set
+        if ($pages_click_webhook_set_request === null || (is_array($pages_click_webhook_set_request) && count($pages_click_webhook_set_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $pages_click_webhook_set_request when calling pagesClickWebhookSet'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesClickWebhookSet, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesClickWebhookSet, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/click-webhook';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($pages_click_webhook_set_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($pages_click_webhook_set_request));
+            } else {
+                $httpBody = $pages_click_webhook_set_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesClickWebhookTest
+     *
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookTest'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesClickWebhookTest($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookTest'][0])
+    {
+        list($response) = $this->pagesClickWebhookTestWithHttpInfo($page_id, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesClickWebhookTestWithHttpInfo
+     *
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookTest'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesClickWebhookTestWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookTest'][0])
+    {
+        $request = $this->pagesClickWebhookTestRequest($page_id, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesClickWebhookTestAsync
+     *
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookTest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookTestAsync($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookTest'][0])
+    {
+        return $this->pagesClickWebhookTestAsyncWithHttpInfo($page_id, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesClickWebhookTestAsyncWithHttpInfo
+     *
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookTest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesClickWebhookTestAsyncWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookTest'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesClickWebhookTestRequest($page_id, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesClickWebhookTest'
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesClickWebhookTest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesClickWebhookTestRequest($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesClickWebhookTest'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesClickWebhookTest'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookTest, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesClickWebhookTest, must be bigger than or equal to 1.');
+        }
+        
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesClickWebhookTest, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesClickWebhookTest, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/click-webhook/test';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesExport
+     *
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesExport'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesExport($page_id, string $contentType = self::contentTypes['pagesExport'][0])
+    {
+        list($response) = $this->pagesExportWithHttpInfo($page_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesExportWithHttpInfo
+     *
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesExport'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesExportWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesExport'][0])
+    {
+        $request = $this->pagesExportRequest($page_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesExportAsync
+     *
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesExportAsync($page_id, string $contentType = self::contentTypes['pagesExport'][0])
+    {
+        return $this->pagesExportAsyncWithHttpInfo($page_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesExportAsyncWithHttpInfo
+     *
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesExportAsyncWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesExport'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesExportRequest($page_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesExport'
+     *
+     * @param  string $page_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesExport'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesExportRequest($page_id, string $contentType = self::contentTypes['pagesExport'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesExport'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesExport, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesExport, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/export';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -741,15 +2665,16 @@ class PagesApi
      *
      * @param  string $page_id page_id (required)
      * @param  \LinkyHub\Api\Model\PagesLockRequest $pages_lock_request pages_lock_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesLock'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pagesLock($page_id, $pages_lock_request, string $contentType = self::contentTypes['pagesLock'][0])
+    public function pagesLock($page_id, $pages_lock_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesLock'][0])
     {
-        list($response) = $this->pagesLockWithHttpInfo($page_id, $pages_lock_request, $contentType);
+        list($response) = $this->pagesLockWithHttpInfo($page_id, $pages_lock_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -760,15 +2685,16 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesLockRequest $pages_lock_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesLock'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pagesLockWithHttpInfo($page_id, $pages_lock_request, string $contentType = self::contentTypes['pagesLock'][0])
+    public function pagesLockWithHttpInfo($page_id, $pages_lock_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesLock'][0])
     {
-        $request = $this->pagesLockRequest($page_id, $pages_lock_request, $contentType);
+        $request = $this->pagesLockRequest($page_id, $pages_lock_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -860,14 +2786,15 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesLockRequest $pages_lock_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesLock'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesLockAsync($page_id, $pages_lock_request, string $contentType = self::contentTypes['pagesLock'][0])
+    public function pagesLockAsync($page_id, $pages_lock_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesLock'][0])
     {
-        return $this->pagesLockAsyncWithHttpInfo($page_id, $pages_lock_request, $contentType)
+        return $this->pagesLockAsyncWithHttpInfo($page_id, $pages_lock_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -882,15 +2809,16 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesLockRequest $pages_lock_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesLock'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesLockAsyncWithHttpInfo($page_id, $pages_lock_request, string $contentType = self::contentTypes['pagesLock'][0])
+    public function pagesLockAsyncWithHttpInfo($page_id, $pages_lock_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesLock'][0])
     {
         $returnType = 'object';
-        $request = $this->pagesLockRequest($page_id, $pages_lock_request, $contentType);
+        $request = $this->pagesLockRequest($page_id, $pages_lock_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -933,12 +2861,13 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesLockRequest $pages_lock_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesLock'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pagesLockRequest($page_id, $pages_lock_request, string $contentType = self::contentTypes['pagesLock'][0])
+    public function pagesLockRequest($page_id, $pages_lock_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesLock'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -961,6 +2890,13 @@ class PagesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesLock, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesLock, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}/lock';
         $formParams = [];
@@ -970,6 +2906,10 @@ class PagesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {
@@ -1320,20 +3260,683 @@ class PagesApi
     }
 
     /**
+     * Operation pagesMotion
+     *
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesMotionRequest $pages_motion_request pages_motion_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesMotion'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesMotion($page_id, $pages_motion_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesMotion'][0])
+    {
+        list($response) = $this->pagesMotionWithHttpInfo($page_id, $pages_motion_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesMotionWithHttpInfo
+     *
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesMotionRequest $pages_motion_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesMotion'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesMotionWithHttpInfo($page_id, $pages_motion_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesMotion'][0])
+    {
+        $request = $this->pagesMotionRequest($page_id, $pages_motion_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesMotionAsync
+     *
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesMotionRequest $pages_motion_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesMotion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesMotionAsync($page_id, $pages_motion_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesMotion'][0])
+    {
+        return $this->pagesMotionAsyncWithHttpInfo($page_id, $pages_motion_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesMotionAsyncWithHttpInfo
+     *
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesMotionRequest $pages_motion_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesMotion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesMotionAsyncWithHttpInfo($page_id, $pages_motion_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesMotion'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesMotionRequest($page_id, $pages_motion_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesMotion'
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesMotionRequest $pages_motion_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesMotion'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesMotionRequest($page_id, $pages_motion_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesMotion'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesMotion'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesMotion, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesMotion, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'pages_motion_request' is set
+        if ($pages_motion_request === null || (is_array($pages_motion_request) && count($pages_motion_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $pages_motion_request when calling pagesMotion'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesMotion, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesMotion, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/motion';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($pages_motion_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($pages_motion_request));
+            } else {
+                $httpBody = $pages_motion_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesPlan
+     *
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesPlanRequest $pages_plan_request pages_plan_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPlan'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesPlan($page_id, $pages_plan_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesPlan'][0])
+    {
+        list($response) = $this->pagesPlanWithHttpInfo($page_id, $pages_plan_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesPlanWithHttpInfo
+     *
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesPlanRequest $pages_plan_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPlan'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesPlanWithHttpInfo($page_id, $pages_plan_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesPlan'][0])
+    {
+        $request = $this->pagesPlanRequest($page_id, $pages_plan_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesPlanAsync
+     *
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesPlanRequest $pages_plan_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPlan'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesPlanAsync($page_id, $pages_plan_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesPlan'][0])
+    {
+        return $this->pagesPlanAsyncWithHttpInfo($page_id, $pages_plan_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesPlanAsyncWithHttpInfo
+     *
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesPlanRequest $pages_plan_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPlan'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesPlanAsyncWithHttpInfo($page_id, $pages_plan_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesPlan'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesPlanRequest($page_id, $pages_plan_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesPlan'
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesPlanRequest $pages_plan_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPlan'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesPlanRequest($page_id, $pages_plan_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesPlan'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesPlan'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesPlan, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesPlan, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'pages_plan_request' is set
+        if ($pages_plan_request === null || (is_array($pages_plan_request) && count($pages_plan_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $pages_plan_request when calling pagesPlan'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesPlan, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesPlan, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/plan';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($pages_plan_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($pages_plan_request));
+            } else {
+                $httpBody = $pages_plan_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation pagesPublish
      *
      * Put a page on the public internet.
      *
      * @param  string $page_id page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPublish'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pagesPublish($page_id, string $contentType = self::contentTypes['pagesPublish'][0])
+    public function pagesPublish($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesPublish'][0])
     {
-        list($response) = $this->pagesPublishWithHttpInfo($page_id, $contentType);
+        list($response) = $this->pagesPublishWithHttpInfo($page_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1343,15 +3946,16 @@ class PagesApi
      * Put a page on the public internet.
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPublish'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pagesPublishWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesPublish'][0])
+    public function pagesPublishWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesPublish'][0])
     {
-        $request = $this->pagesPublishRequest($page_id, $contentType);
+        $request = $this->pagesPublishRequest($page_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1442,14 +4046,15 @@ class PagesApi
      * Put a page on the public internet.
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPublish'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesPublishAsync($page_id, string $contentType = self::contentTypes['pagesPublish'][0])
+    public function pagesPublishAsync($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesPublish'][0])
     {
-        return $this->pagesPublishAsyncWithHttpInfo($page_id, $contentType)
+        return $this->pagesPublishAsyncWithHttpInfo($page_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1463,15 +4068,16 @@ class PagesApi
      * Put a page on the public internet.
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPublish'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesPublishAsyncWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesPublish'][0])
+    public function pagesPublishAsyncWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesPublish'][0])
     {
         $returnType = 'object';
-        $request = $this->pagesPublishRequest($page_id, $contentType);
+        $request = $this->pagesPublishRequest($page_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1513,12 +4119,13 @@ class PagesApi
      * Create request for operation 'pagesPublish'
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesPublish'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pagesPublishRequest($page_id, string $contentType = self::contentTypes['pagesPublish'][0])
+    public function pagesPublishRequest($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesPublish'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -1534,6 +4141,13 @@ class PagesApi
             throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesPublish, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesPublish, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesPublish, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}/publish';
         $formParams = [];
@@ -1543,6 +4157,10 @@ class PagesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {
@@ -1609,6 +4227,735 @@ class PagesApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesRender
+     *
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  bool|null $draft draft (optional)
+     * @param  int|null $width width (optional)
+     * @param  int|null $height height (optional)
+     * @param  string|null $scheme scheme (optional)
+     * @param  string|null $format format (optional)
+     * @param  bool|null $freeze freeze (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesRender'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesRender($page_id, $draft = null, $width = null, $height = null, $scheme = null, $format = null, $freeze = null, string $contentType = self::contentTypes['pagesRender'][0])
+    {
+        list($response) = $this->pagesRenderWithHttpInfo($page_id, $draft, $width, $height, $scheme, $format, $freeze, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesRenderWithHttpInfo
+     *
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     *
+     * @param  string $page_id (required)
+     * @param  bool|null $draft (optional)
+     * @param  int|null $width (optional)
+     * @param  int|null $height (optional)
+     * @param  string|null $scheme (optional)
+     * @param  string|null $format (optional)
+     * @param  bool|null $freeze (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesRender'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesRenderWithHttpInfo($page_id, $draft = null, $width = null, $height = null, $scheme = null, $format = null, $freeze = null, string $contentType = self::contentTypes['pagesRender'][0])
+    {
+        $request = $this->pagesRenderRequest($page_id, $draft, $width, $height, $scheme, $format, $freeze, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesRenderAsync
+     *
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     *
+     * @param  string $page_id (required)
+     * @param  bool|null $draft (optional)
+     * @param  int|null $width (optional)
+     * @param  int|null $height (optional)
+     * @param  string|null $scheme (optional)
+     * @param  string|null $format (optional)
+     * @param  bool|null $freeze (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesRender'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesRenderAsync($page_id, $draft = null, $width = null, $height = null, $scheme = null, $format = null, $freeze = null, string $contentType = self::contentTypes['pagesRender'][0])
+    {
+        return $this->pagesRenderAsyncWithHttpInfo($page_id, $draft, $width, $height, $scheme, $format, $freeze, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesRenderAsyncWithHttpInfo
+     *
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     *
+     * @param  string $page_id (required)
+     * @param  bool|null $draft (optional)
+     * @param  int|null $width (optional)
+     * @param  int|null $height (optional)
+     * @param  string|null $scheme (optional)
+     * @param  string|null $format (optional)
+     * @param  bool|null $freeze (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesRender'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesRenderAsyncWithHttpInfo($page_id, $draft = null, $width = null, $height = null, $scheme = null, $format = null, $freeze = null, string $contentType = self::contentTypes['pagesRender'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesRenderRequest($page_id, $draft, $width, $height, $scheme, $format, $freeze, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesRender'
+     *
+     * @param  string $page_id (required)
+     * @param  bool|null $draft (optional)
+     * @param  int|null $width (optional)
+     * @param  int|null $height (optional)
+     * @param  string|null $scheme (optional)
+     * @param  string|null $format (optional)
+     * @param  bool|null $freeze (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesRender'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesRenderRequest($page_id, $draft = null, $width = null, $height = null, $scheme = null, $format = null, $freeze = null, string $contentType = self::contentTypes['pagesRender'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesRender'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesRender, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesRender, must be bigger than or equal to 1.');
+        }
+        
+
+        if ($width !== null && $width > 1600) {
+            throw new \InvalidArgumentException('invalid value for "$width" when calling PagesApi.pagesRender, must be smaller than or equal to 1600.');
+        }
+        if ($width !== null && $width < 320) {
+            throw new \InvalidArgumentException('invalid value for "$width" when calling PagesApi.pagesRender, must be bigger than or equal to 320.');
+        }
+        
+        if ($height !== null && $height > 8000) {
+            throw new \InvalidArgumentException('invalid value for "$height" when calling PagesApi.pagesRender, must be smaller than or equal to 8000.');
+        }
+        if ($height !== null && $height < 200) {
+            throw new \InvalidArgumentException('invalid value for "$height" when calling PagesApi.pagesRender, must be bigger than or equal to 200.');
+        }
+        
+
+
+
+
+        $resourcePath = '/pages/{pageId}/render';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $draft,
+            'draft', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $width,
+            'width', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $height,
+            'height', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $scheme,
+            'scheme', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $format,
+            'format', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $freeze,
+            'freeze', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation pagesResponsive
+     *
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesResponsiveRequest $pages_responsive_request pages_responsive_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesResponsive'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function pagesResponsive($page_id, $pages_responsive_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesResponsive'][0])
+    {
+        list($response) = $this->pagesResponsiveWithHttpInfo($page_id, $pages_responsive_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation pagesResponsiveWithHttpInfo
+     *
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesResponsiveRequest $pages_responsive_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesResponsive'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function pagesResponsiveWithHttpInfo($page_id, $pages_responsive_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesResponsive'][0])
+    {
+        $request = $this->pagesResponsiveRequest($page_id, $pages_responsive_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation pagesResponsiveAsync
+     *
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesResponsiveRequest $pages_responsive_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesResponsive'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesResponsiveAsync($page_id, $pages_responsive_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesResponsive'][0])
+    {
+        return $this->pagesResponsiveAsyncWithHttpInfo($page_id, $pages_responsive_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation pagesResponsiveAsyncWithHttpInfo
+     *
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesResponsiveRequest $pages_responsive_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesResponsive'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function pagesResponsiveAsyncWithHttpInfo($page_id, $pages_responsive_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesResponsive'][0])
+    {
+        $returnType = 'object';
+        $request = $this->pagesResponsiveRequest($page_id, $pages_responsive_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'pagesResponsive'
+     *
+     * @param  string $page_id (required)
+     * @param  \LinkyHub\Api\Model\PagesResponsiveRequest $pages_responsive_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesResponsive'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function pagesResponsiveRequest($page_id, $pages_responsive_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesResponsive'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling pagesResponsive'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesResponsive, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesResponsive, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'pages_responsive_request' is set
+        if ($pages_responsive_request === null || (is_array($pages_responsive_request) && count($pages_responsive_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $pages_responsive_request when calling pagesResponsive'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesResponsive, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesResponsive, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/responsive';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($pages_responsive_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($pages_responsive_request));
+            } else {
+                $httpBody = $pages_responsive_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -1918,15 +5265,16 @@ class PagesApi
      *
      * @param  string $page_id page_id (required)
      * @param  \LinkyHub\Api\Model\PagesThemeRequest $pages_theme_request pages_theme_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesTheme'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pagesTheme($page_id, $pages_theme_request, string $contentType = self::contentTypes['pagesTheme'][0])
+    public function pagesTheme($page_id, $pages_theme_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesTheme'][0])
     {
-        list($response) = $this->pagesThemeWithHttpInfo($page_id, $pages_theme_request, $contentType);
+        list($response) = $this->pagesThemeWithHttpInfo($page_id, $pages_theme_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1937,15 +5285,16 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesThemeRequest $pages_theme_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesTheme'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pagesThemeWithHttpInfo($page_id, $pages_theme_request, string $contentType = self::contentTypes['pagesTheme'][0])
+    public function pagesThemeWithHttpInfo($page_id, $pages_theme_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesTheme'][0])
     {
-        $request = $this->pagesThemeRequest($page_id, $pages_theme_request, $contentType);
+        $request = $this->pagesThemeRequest($page_id, $pages_theme_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2037,14 +5386,15 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesThemeRequest $pages_theme_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesTheme'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesThemeAsync($page_id, $pages_theme_request, string $contentType = self::contentTypes['pagesTheme'][0])
+    public function pagesThemeAsync($page_id, $pages_theme_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesTheme'][0])
     {
-        return $this->pagesThemeAsyncWithHttpInfo($page_id, $pages_theme_request, $contentType)
+        return $this->pagesThemeAsyncWithHttpInfo($page_id, $pages_theme_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2059,15 +5409,16 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesThemeRequest $pages_theme_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesTheme'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesThemeAsyncWithHttpInfo($page_id, $pages_theme_request, string $contentType = self::contentTypes['pagesTheme'][0])
+    public function pagesThemeAsyncWithHttpInfo($page_id, $pages_theme_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesTheme'][0])
     {
         $returnType = 'object';
-        $request = $this->pagesThemeRequest($page_id, $pages_theme_request, $contentType);
+        $request = $this->pagesThemeRequest($page_id, $pages_theme_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2110,12 +5461,13 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesThemeRequest $pages_theme_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesTheme'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pagesThemeRequest($page_id, $pages_theme_request, string $contentType = self::contentTypes['pagesTheme'][0])
+    public function pagesThemeRequest($page_id, $pages_theme_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesTheme'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -2138,6 +5490,13 @@ class PagesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesTheme, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesTheme, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}/theme';
         $formParams = [];
@@ -2147,6 +5506,10 @@ class PagesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {
@@ -2232,15 +5595,16 @@ class PagesApi
      * Take a page offline.
      *
      * @param  string $page_id page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUnpublish'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pagesUnpublish($page_id, string $contentType = self::contentTypes['pagesUnpublish'][0])
+    public function pagesUnpublish($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesUnpublish'][0])
     {
-        list($response) = $this->pagesUnpublishWithHttpInfo($page_id, $contentType);
+        list($response) = $this->pagesUnpublishWithHttpInfo($page_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2250,15 +5614,16 @@ class PagesApi
      * Take a page offline.
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUnpublish'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pagesUnpublishWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesUnpublish'][0])
+    public function pagesUnpublishWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesUnpublish'][0])
     {
-        $request = $this->pagesUnpublishRequest($page_id, $contentType);
+        $request = $this->pagesUnpublishRequest($page_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2349,14 +5714,15 @@ class PagesApi
      * Take a page offline.
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUnpublish'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesUnpublishAsync($page_id, string $contentType = self::contentTypes['pagesUnpublish'][0])
+    public function pagesUnpublishAsync($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesUnpublish'][0])
     {
-        return $this->pagesUnpublishAsyncWithHttpInfo($page_id, $contentType)
+        return $this->pagesUnpublishAsyncWithHttpInfo($page_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2370,15 +5736,16 @@ class PagesApi
      * Take a page offline.
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUnpublish'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesUnpublishAsyncWithHttpInfo($page_id, string $contentType = self::contentTypes['pagesUnpublish'][0])
+    public function pagesUnpublishAsyncWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesUnpublish'][0])
     {
         $returnType = 'object';
-        $request = $this->pagesUnpublishRequest($page_id, $contentType);
+        $request = $this->pagesUnpublishRequest($page_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2420,12 +5787,13 @@ class PagesApi
      * Create request for operation 'pagesUnpublish'
      *
      * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUnpublish'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pagesUnpublishRequest($page_id, string $contentType = self::contentTypes['pagesUnpublish'][0])
+    public function pagesUnpublishRequest($page_id, $idempotency_key = null, string $contentType = self::contentTypes['pagesUnpublish'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -2441,6 +5809,13 @@ class PagesApi
             throw new \InvalidArgumentException('invalid length for "$page_id" when calling PagesApi.pagesUnpublish, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesUnpublish, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesUnpublish, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}/unpublish';
         $formParams = [];
@@ -2450,6 +5825,10 @@ class PagesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {
@@ -2525,38 +5904,40 @@ class PagesApi
     /**
      * Operation pagesUpdate
      *
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      *
      * @param  string $page_id page_id (required)
      * @param  \LinkyHub\Api\Model\PagesUpdateRequest $pages_update_request pages_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function pagesUpdate($page_id, $pages_update_request, string $contentType = self::contentTypes['pagesUpdate'][0])
+    public function pagesUpdate($page_id, $pages_update_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesUpdate'][0])
     {
-        list($response) = $this->pagesUpdateWithHttpInfo($page_id, $pages_update_request, $contentType);
+        list($response) = $this->pagesUpdateWithHttpInfo($page_id, $pages_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
     /**
      * Operation pagesUpdateWithHttpInfo
      *
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesUpdateRequest $pages_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function pagesUpdateWithHttpInfo($page_id, $pages_update_request, string $contentType = self::contentTypes['pagesUpdate'][0])
+    public function pagesUpdateWithHttpInfo($page_id, $pages_update_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesUpdate'][0])
     {
-        $request = $this->pagesUpdateRequest($page_id, $pages_update_request, $contentType);
+        $request = $this->pagesUpdateRequest($page_id, $pages_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2644,18 +6025,19 @@ class PagesApi
     /**
      * Operation pagesUpdateAsync
      *
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesUpdateRequest $pages_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesUpdateAsync($page_id, $pages_update_request, string $contentType = self::contentTypes['pagesUpdate'][0])
+    public function pagesUpdateAsync($page_id, $pages_update_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesUpdate'][0])
     {
-        return $this->pagesUpdateAsyncWithHttpInfo($page_id, $pages_update_request, $contentType)
+        return $this->pagesUpdateAsyncWithHttpInfo($page_id, $pages_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2666,19 +6048,20 @@ class PagesApi
     /**
      * Operation pagesUpdateAsyncWithHttpInfo
      *
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesUpdateRequest $pages_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function pagesUpdateAsyncWithHttpInfo($page_id, $pages_update_request, string $contentType = self::contentTypes['pagesUpdate'][0])
+    public function pagesUpdateAsyncWithHttpInfo($page_id, $pages_update_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->pagesUpdateRequest($page_id, $pages_update_request, $contentType);
+        $request = $this->pagesUpdateRequest($page_id, $pages_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2721,12 +6104,13 @@ class PagesApi
      *
      * @param  string $page_id (required)
      * @param  \LinkyHub\Api\Model\PagesUpdateRequest $pages_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['pagesUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function pagesUpdateRequest($page_id, $pages_update_request, string $contentType = self::contentTypes['pagesUpdate'][0])
+    public function pagesUpdateRequest($page_id, $pages_update_request, $idempotency_key = null, string $contentType = self::contentTypes['pagesUpdate'][0])
     {
 
         // verify the required parameter 'page_id' is set
@@ -2749,6 +6133,13 @@ class PagesApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling PagesApi.pagesUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/pages/{pageId}';
         $formParams = [];
@@ -2758,6 +6149,10 @@ class PagesApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($page_id !== null) {

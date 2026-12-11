@@ -152,15 +152,16 @@ class EventsApi
      * Mark an event cancelled. Use this instead of delete once people have registered.
      *
      * @param  string $event_id event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCancel'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function eventsCancel($event_id, string $contentType = self::contentTypes['eventsCancel'][0])
+    public function eventsCancel($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsCancel'][0])
     {
-        list($response) = $this->eventsCancelWithHttpInfo($event_id, $contentType);
+        list($response) = $this->eventsCancelWithHttpInfo($event_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -170,15 +171,16 @@ class EventsApi
      * Mark an event cancelled. Use this instead of delete once people have registered.
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCancel'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function eventsCancelWithHttpInfo($event_id, string $contentType = self::contentTypes['eventsCancel'][0])
+    public function eventsCancelWithHttpInfo($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsCancel'][0])
     {
-        $request = $this->eventsCancelRequest($event_id, $contentType);
+        $request = $this->eventsCancelRequest($event_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -269,14 +271,15 @@ class EventsApi
      * Mark an event cancelled. Use this instead of delete once people have registered.
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCancel'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsCancelAsync($event_id, string $contentType = self::contentTypes['eventsCancel'][0])
+    public function eventsCancelAsync($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsCancel'][0])
     {
-        return $this->eventsCancelAsyncWithHttpInfo($event_id, $contentType)
+        return $this->eventsCancelAsyncWithHttpInfo($event_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -290,15 +293,16 @@ class EventsApi
      * Mark an event cancelled. Use this instead of delete once people have registered.
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCancel'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsCancelAsyncWithHttpInfo($event_id, string $contentType = self::contentTypes['eventsCancel'][0])
+    public function eventsCancelAsyncWithHttpInfo($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsCancel'][0])
     {
         $returnType = 'object';
-        $request = $this->eventsCancelRequest($event_id, $contentType);
+        $request = $this->eventsCancelRequest($event_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -340,12 +344,13 @@ class EventsApi
      * Create request for operation 'eventsCancel'
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCancel'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function eventsCancelRequest($event_id, string $contentType = self::contentTypes['eventsCancel'][0])
+    public function eventsCancelRequest($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsCancel'][0])
     {
 
         // verify the required parameter 'event_id' is set
@@ -361,6 +366,13 @@ class EventsApi
             throw new \InvalidArgumentException('invalid length for "$event_id" when calling EventsApi.eventsCancel, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsCancel, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsCancel, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/events/{eventId}/cancel';
         $formParams = [];
@@ -370,6 +382,10 @@ class EventsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($event_id !== null) {
@@ -448,15 +464,16 @@ class EventsApi
      * Create an event. Drafts are private until published.
      *
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function eventsCreate($events_create_request, string $contentType = self::contentTypes['eventsCreate'][0])
+    public function eventsCreate($events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsCreate'][0])
     {
-        list($response) = $this->eventsCreateWithHttpInfo($events_create_request, $contentType);
+        list($response) = $this->eventsCreateWithHttpInfo($events_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -466,15 +483,16 @@ class EventsApi
      * Create an event. Drafts are private until published.
      *
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCreate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function eventsCreateWithHttpInfo($events_create_request, string $contentType = self::contentTypes['eventsCreate'][0])
+    public function eventsCreateWithHttpInfo($events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsCreate'][0])
     {
-        $request = $this->eventsCreateRequest($events_create_request, $contentType);
+        $request = $this->eventsCreateRequest($events_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -565,14 +583,15 @@ class EventsApi
      * Create an event. Drafts are private until published.
      *
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsCreateAsync($events_create_request, string $contentType = self::contentTypes['eventsCreate'][0])
+    public function eventsCreateAsync($events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsCreate'][0])
     {
-        return $this->eventsCreateAsyncWithHttpInfo($events_create_request, $contentType)
+        return $this->eventsCreateAsyncWithHttpInfo($events_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -586,15 +605,16 @@ class EventsApi
      * Create an event. Drafts are private until published.
      *
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsCreateAsyncWithHttpInfo($events_create_request, string $contentType = self::contentTypes['eventsCreate'][0])
+    public function eventsCreateAsyncWithHttpInfo($events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsCreate'][0])
     {
         $returnType = 'object';
-        $request = $this->eventsCreateRequest($events_create_request, $contentType);
+        $request = $this->eventsCreateRequest($events_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -636,12 +656,13 @@ class EventsApi
      * Create request for operation 'eventsCreate'
      *
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsCreate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function eventsCreateRequest($events_create_request, string $contentType = self::contentTypes['eventsCreate'][0])
+    public function eventsCreateRequest($events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsCreate'][0])
     {
 
         // verify the required parameter 'events_create_request' is set
@@ -651,6 +672,13 @@ class EventsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsCreate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsCreate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/events';
         $formParams = [];
@@ -660,6 +688,10 @@ class EventsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -737,15 +769,16 @@ class EventsApi
      * Delete an event.
      *
      * @param  string $event_id event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function eventsDelete($event_id, string $contentType = self::contentTypes['eventsDelete'][0])
+    public function eventsDelete($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsDelete'][0])
     {
-        list($response) = $this->eventsDeleteWithHttpInfo($event_id, $contentType);
+        list($response) = $this->eventsDeleteWithHttpInfo($event_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -755,15 +788,16 @@ class EventsApi
      * Delete an event.
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function eventsDeleteWithHttpInfo($event_id, string $contentType = self::contentTypes['eventsDelete'][0])
+    public function eventsDeleteWithHttpInfo($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsDelete'][0])
     {
-        $request = $this->eventsDeleteRequest($event_id, $contentType);
+        $request = $this->eventsDeleteRequest($event_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -854,14 +888,15 @@ class EventsApi
      * Delete an event.
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsDeleteAsync($event_id, string $contentType = self::contentTypes['eventsDelete'][0])
+    public function eventsDeleteAsync($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsDelete'][0])
     {
-        return $this->eventsDeleteAsyncWithHttpInfo($event_id, $contentType)
+        return $this->eventsDeleteAsyncWithHttpInfo($event_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -875,15 +910,16 @@ class EventsApi
      * Delete an event.
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsDeleteAsyncWithHttpInfo($event_id, string $contentType = self::contentTypes['eventsDelete'][0])
+    public function eventsDeleteAsyncWithHttpInfo($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->eventsDeleteRequest($event_id, $contentType);
+        $request = $this->eventsDeleteRequest($event_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -925,12 +961,13 @@ class EventsApi
      * Create request for operation 'eventsDelete'
      *
      * @param  string $event_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function eventsDeleteRequest($event_id, string $contentType = self::contentTypes['eventsDelete'][0])
+    public function eventsDeleteRequest($event_id, $idempotency_key = null, string $contentType = self::contentTypes['eventsDelete'][0])
     {
 
         // verify the required parameter 'event_id' is set
@@ -946,6 +983,13 @@ class EventsApi
             throw new \InvalidArgumentException('invalid length for "$event_id" when calling EventsApi.eventsDelete, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/events/{eventId}';
         $formParams = [];
@@ -955,6 +999,10 @@ class EventsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($event_id !== null) {
@@ -1896,15 +1944,16 @@ class EventsApi
      *
      * @param  string $event_id event_id (required)
      * @param  \LinkyHub\Api\Model\EventsStatusRequest $events_status_request events_status_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsStatus'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function eventsStatus($event_id, $events_status_request, string $contentType = self::contentTypes['eventsStatus'][0])
+    public function eventsStatus($event_id, $events_status_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsStatus'][0])
     {
-        list($response) = $this->eventsStatusWithHttpInfo($event_id, $events_status_request, $contentType);
+        list($response) = $this->eventsStatusWithHttpInfo($event_id, $events_status_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1915,15 +1964,16 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsStatusRequest $events_status_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsStatus'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function eventsStatusWithHttpInfo($event_id, $events_status_request, string $contentType = self::contentTypes['eventsStatus'][0])
+    public function eventsStatusWithHttpInfo($event_id, $events_status_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsStatus'][0])
     {
-        $request = $this->eventsStatusRequest($event_id, $events_status_request, $contentType);
+        $request = $this->eventsStatusRequest($event_id, $events_status_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2015,14 +2065,15 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsStatusRequest $events_status_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsStatusAsync($event_id, $events_status_request, string $contentType = self::contentTypes['eventsStatus'][0])
+    public function eventsStatusAsync($event_id, $events_status_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsStatus'][0])
     {
-        return $this->eventsStatusAsyncWithHttpInfo($event_id, $events_status_request, $contentType)
+        return $this->eventsStatusAsyncWithHttpInfo($event_id, $events_status_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2037,15 +2088,16 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsStatusRequest $events_status_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsStatusAsyncWithHttpInfo($event_id, $events_status_request, string $contentType = self::contentTypes['eventsStatus'][0])
+    public function eventsStatusAsyncWithHttpInfo($event_id, $events_status_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsStatus'][0])
     {
         $returnType = 'object';
-        $request = $this->eventsStatusRequest($event_id, $events_status_request, $contentType);
+        $request = $this->eventsStatusRequest($event_id, $events_status_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2088,12 +2140,13 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsStatusRequest $events_status_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function eventsStatusRequest($event_id, $events_status_request, string $contentType = self::contentTypes['eventsStatus'][0])
+    public function eventsStatusRequest($event_id, $events_status_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsStatus'][0])
     {
 
         // verify the required parameter 'event_id' is set
@@ -2116,6 +2169,13 @@ class EventsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsStatus, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsStatus, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/events/{eventId}/status';
         $formParams = [];
@@ -2125,6 +2185,10 @@ class EventsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($event_id !== null) {
@@ -2211,15 +2275,16 @@ class EventsApi
      *
      * @param  string $event_id event_id (required)
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function eventsUpdate($event_id, $events_create_request, string $contentType = self::contentTypes['eventsUpdate'][0])
+    public function eventsUpdate($event_id, $events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsUpdate'][0])
     {
-        list($response) = $this->eventsUpdateWithHttpInfo($event_id, $events_create_request, $contentType);
+        list($response) = $this->eventsUpdateWithHttpInfo($event_id, $events_create_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2230,15 +2295,16 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function eventsUpdateWithHttpInfo($event_id, $events_create_request, string $contentType = self::contentTypes['eventsUpdate'][0])
+    public function eventsUpdateWithHttpInfo($event_id, $events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsUpdate'][0])
     {
-        $request = $this->eventsUpdateRequest($event_id, $events_create_request, $contentType);
+        $request = $this->eventsUpdateRequest($event_id, $events_create_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2330,14 +2396,15 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsUpdateAsync($event_id, $events_create_request, string $contentType = self::contentTypes['eventsUpdate'][0])
+    public function eventsUpdateAsync($event_id, $events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsUpdate'][0])
     {
-        return $this->eventsUpdateAsyncWithHttpInfo($event_id, $events_create_request, $contentType)
+        return $this->eventsUpdateAsyncWithHttpInfo($event_id, $events_create_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2352,15 +2419,16 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function eventsUpdateAsyncWithHttpInfo($event_id, $events_create_request, string $contentType = self::contentTypes['eventsUpdate'][0])
+    public function eventsUpdateAsyncWithHttpInfo($event_id, $events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->eventsUpdateRequest($event_id, $events_create_request, $contentType);
+        $request = $this->eventsUpdateRequest($event_id, $events_create_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2403,12 +2471,13 @@ class EventsApi
      *
      * @param  string $event_id (required)
      * @param  \LinkyHub\Api\Model\EventsCreateRequest $events_create_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['eventsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function eventsUpdateRequest($event_id, $events_create_request, string $contentType = self::contentTypes['eventsUpdate'][0])
+    public function eventsUpdateRequest($event_id, $events_create_request, $idempotency_key = null, string $contentType = self::contentTypes['eventsUpdate'][0])
     {
 
         // verify the required parameter 'event_id' is set
@@ -2431,6 +2500,13 @@ class EventsApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling EventsApi.eventsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/events/{eventId}';
         $formParams = [];
@@ -2440,6 +2516,10 @@ class EventsApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($event_id !== null) {

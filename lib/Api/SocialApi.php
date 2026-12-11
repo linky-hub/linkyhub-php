@@ -140,15 +140,16 @@ class SocialApi
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      *
      * @param  \LinkyHub\Api\Model\SocialConnectRequest $social_connect_request social_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialConnect'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function socialConnect($social_connect_request, string $contentType = self::contentTypes['socialConnect'][0])
+    public function socialConnect($social_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['socialConnect'][0])
     {
-        list($response) = $this->socialConnectWithHttpInfo($social_connect_request, $contentType);
+        list($response) = $this->socialConnectWithHttpInfo($social_connect_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -158,15 +159,16 @@ class SocialApi
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      *
      * @param  \LinkyHub\Api\Model\SocialConnectRequest $social_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialConnect'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function socialConnectWithHttpInfo($social_connect_request, string $contentType = self::contentTypes['socialConnect'][0])
+    public function socialConnectWithHttpInfo($social_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['socialConnect'][0])
     {
-        $request = $this->socialConnectRequest($social_connect_request, $contentType);
+        $request = $this->socialConnectRequest($social_connect_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -257,14 +259,15 @@ class SocialApi
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      *
      * @param  \LinkyHub\Api\Model\SocialConnectRequest $social_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialConnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function socialConnectAsync($social_connect_request, string $contentType = self::contentTypes['socialConnect'][0])
+    public function socialConnectAsync($social_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['socialConnect'][0])
     {
-        return $this->socialConnectAsyncWithHttpInfo($social_connect_request, $contentType)
+        return $this->socialConnectAsyncWithHttpInfo($social_connect_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -278,15 +281,16 @@ class SocialApi
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      *
      * @param  \LinkyHub\Api\Model\SocialConnectRequest $social_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialConnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function socialConnectAsyncWithHttpInfo($social_connect_request, string $contentType = self::contentTypes['socialConnect'][0])
+    public function socialConnectAsyncWithHttpInfo($social_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['socialConnect'][0])
     {
         $returnType = 'object';
-        $request = $this->socialConnectRequest($social_connect_request, $contentType);
+        $request = $this->socialConnectRequest($social_connect_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -328,12 +332,13 @@ class SocialApi
      * Create request for operation 'socialConnect'
      *
      * @param  \LinkyHub\Api\Model\SocialConnectRequest $social_connect_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialConnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function socialConnectRequest($social_connect_request, string $contentType = self::contentTypes['socialConnect'][0])
+    public function socialConnectRequest($social_connect_request, $idempotency_key = null, string $contentType = self::contentTypes['socialConnect'][0])
     {
 
         // verify the required parameter 'social_connect_request' is set
@@ -343,6 +348,13 @@ class SocialApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SocialApi.socialConnect, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SocialApi.socialConnect, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/social/accounts';
         $formParams = [];
@@ -352,6 +364,10 @@ class SocialApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -429,15 +445,16 @@ class SocialApi
      * Remove a connected account and its synced posts.
      *
      * @param  string $account_id account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialDisconnect'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function socialDisconnect($account_id, string $contentType = self::contentTypes['socialDisconnect'][0])
+    public function socialDisconnect($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialDisconnect'][0])
     {
-        list($response) = $this->socialDisconnectWithHttpInfo($account_id, $contentType);
+        list($response) = $this->socialDisconnectWithHttpInfo($account_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -447,15 +464,16 @@ class SocialApi
      * Remove a connected account and its synced posts.
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialDisconnect'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function socialDisconnectWithHttpInfo($account_id, string $contentType = self::contentTypes['socialDisconnect'][0])
+    public function socialDisconnectWithHttpInfo($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialDisconnect'][0])
     {
-        $request = $this->socialDisconnectRequest($account_id, $contentType);
+        $request = $this->socialDisconnectRequest($account_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -546,14 +564,15 @@ class SocialApi
      * Remove a connected account and its synced posts.
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialDisconnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function socialDisconnectAsync($account_id, string $contentType = self::contentTypes['socialDisconnect'][0])
+    public function socialDisconnectAsync($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialDisconnect'][0])
     {
-        return $this->socialDisconnectAsyncWithHttpInfo($account_id, $contentType)
+        return $this->socialDisconnectAsyncWithHttpInfo($account_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -567,15 +586,16 @@ class SocialApi
      * Remove a connected account and its synced posts.
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialDisconnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function socialDisconnectAsyncWithHttpInfo($account_id, string $contentType = self::contentTypes['socialDisconnect'][0])
+    public function socialDisconnectAsyncWithHttpInfo($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialDisconnect'][0])
     {
         $returnType = 'object';
-        $request = $this->socialDisconnectRequest($account_id, $contentType);
+        $request = $this->socialDisconnectRequest($account_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -617,12 +637,13 @@ class SocialApi
      * Create request for operation 'socialDisconnect'
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialDisconnect'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function socialDisconnectRequest($account_id, string $contentType = self::contentTypes['socialDisconnect'][0])
+    public function socialDisconnectRequest($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialDisconnect'][0])
     {
 
         // verify the required parameter 'account_id' is set
@@ -638,6 +659,13 @@ class SocialApi
             throw new \InvalidArgumentException('invalid length for "$account_id" when calling SocialApi.socialDisconnect, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SocialApi.socialDisconnect, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SocialApi.socialDisconnect, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/social/accounts/{accountId}';
         $formParams = [];
@@ -647,6 +675,10 @@ class SocialApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($account_id !== null) {
@@ -995,15 +1027,16 @@ class SocialApi
      * Refresh a connected account now. It also refreshes hourly on its own.
      *
      * @param  string $account_id account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialSync'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function socialSync($account_id, string $contentType = self::contentTypes['socialSync'][0])
+    public function socialSync($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialSync'][0])
     {
-        list($response) = $this->socialSyncWithHttpInfo($account_id, $contentType);
+        list($response) = $this->socialSyncWithHttpInfo($account_id, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1013,15 +1046,16 @@ class SocialApi
      * Refresh a connected account now. It also refreshes hourly on its own.
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialSync'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function socialSyncWithHttpInfo($account_id, string $contentType = self::contentTypes['socialSync'][0])
+    public function socialSyncWithHttpInfo($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialSync'][0])
     {
-        $request = $this->socialSyncRequest($account_id, $contentType);
+        $request = $this->socialSyncRequest($account_id, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1112,14 +1146,15 @@ class SocialApi
      * Refresh a connected account now. It also refreshes hourly on its own.
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialSync'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function socialSyncAsync($account_id, string $contentType = self::contentTypes['socialSync'][0])
+    public function socialSyncAsync($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialSync'][0])
     {
-        return $this->socialSyncAsyncWithHttpInfo($account_id, $contentType)
+        return $this->socialSyncAsyncWithHttpInfo($account_id, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1133,15 +1168,16 @@ class SocialApi
      * Refresh a connected account now. It also refreshes hourly on its own.
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialSync'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function socialSyncAsyncWithHttpInfo($account_id, string $contentType = self::contentTypes['socialSync'][0])
+    public function socialSyncAsyncWithHttpInfo($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialSync'][0])
     {
         $returnType = 'object';
-        $request = $this->socialSyncRequest($account_id, $contentType);
+        $request = $this->socialSyncRequest($account_id, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1183,12 +1219,13 @@ class SocialApi
      * Create request for operation 'socialSync'
      *
      * @param  string $account_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['socialSync'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function socialSyncRequest($account_id, string $contentType = self::contentTypes['socialSync'][0])
+    public function socialSyncRequest($account_id, $idempotency_key = null, string $contentType = self::contentTypes['socialSync'][0])
     {
 
         // verify the required parameter 'account_id' is set
@@ -1204,6 +1241,13 @@ class SocialApi
             throw new \InvalidArgumentException('invalid length for "$account_id" when calling SocialApi.socialSync, must be bigger than or equal to 1.');
         }
         
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SocialApi.socialSync, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling SocialApi.socialSync, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/social/accounts/{accountId}/sync';
         $formParams = [];
@@ -1213,6 +1257,10 @@ class SocialApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
         // path params
         if ($account_id !== null) {

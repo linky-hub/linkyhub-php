@@ -151,15 +151,16 @@ class ProfileApi
      *
      * Remove the avatar.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function profileAvatarDelete(string $contentType = self::contentTypes['profileAvatarDelete'][0])
+    public function profileAvatarDelete($idempotency_key = null, string $contentType = self::contentTypes['profileAvatarDelete'][0])
     {
-        list($response) = $this->profileAvatarDeleteWithHttpInfo($contentType);
+        list($response) = $this->profileAvatarDeleteWithHttpInfo($idempotency_key, $contentType);
         return $response;
     }
 
@@ -168,15 +169,16 @@ class ProfileApi
      *
      * Remove the avatar.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarDelete'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function profileAvatarDeleteWithHttpInfo(string $contentType = self::contentTypes['profileAvatarDelete'][0])
+    public function profileAvatarDeleteWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['profileAvatarDelete'][0])
     {
-        $request = $this->profileAvatarDeleteRequest($contentType);
+        $request = $this->profileAvatarDeleteRequest($idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -266,14 +268,15 @@ class ProfileApi
      *
      * Remove the avatar.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileAvatarDeleteAsync(string $contentType = self::contentTypes['profileAvatarDelete'][0])
+    public function profileAvatarDeleteAsync($idempotency_key = null, string $contentType = self::contentTypes['profileAvatarDelete'][0])
     {
-        return $this->profileAvatarDeleteAsyncWithHttpInfo($contentType)
+        return $this->profileAvatarDeleteAsyncWithHttpInfo($idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -286,15 +289,16 @@ class ProfileApi
      *
      * Remove the avatar.
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileAvatarDeleteAsyncWithHttpInfo(string $contentType = self::contentTypes['profileAvatarDelete'][0])
+    public function profileAvatarDeleteAsyncWithHttpInfo($idempotency_key = null, string $contentType = self::contentTypes['profileAvatarDelete'][0])
     {
         $returnType = 'object';
-        $request = $this->profileAvatarDeleteRequest($contentType);
+        $request = $this->profileAvatarDeleteRequest($idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -335,14 +339,22 @@ class ProfileApi
     /**
      * Create request for operation 'profileAvatarDelete'
      *
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function profileAvatarDeleteRequest(string $contentType = self::contentTypes['profileAvatarDelete'][0])
+    public function profileAvatarDeleteRequest($idempotency_key = null, string $contentType = self::contentTypes['profileAvatarDelete'][0])
     {
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileAvatarDelete, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileAvatarDelete, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/me/avatar';
         $formParams = [];
@@ -352,6 +364,10 @@ class ProfileApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -422,15 +438,16 @@ class ProfileApi
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      *
      * @param  string $file file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarUpload'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function profileAvatarUpload($file, string $contentType = self::contentTypes['profileAvatarUpload'][0])
+    public function profileAvatarUpload($file, $idempotency_key = null, string $contentType = self::contentTypes['profileAvatarUpload'][0])
     {
-        list($response) = $this->profileAvatarUploadWithHttpInfo($file, $contentType);
+        list($response) = $this->profileAvatarUploadWithHttpInfo($file, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -440,15 +457,16 @@ class ProfileApi
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarUpload'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function profileAvatarUploadWithHttpInfo($file, string $contentType = self::contentTypes['profileAvatarUpload'][0])
+    public function profileAvatarUploadWithHttpInfo($file, $idempotency_key = null, string $contentType = self::contentTypes['profileAvatarUpload'][0])
     {
-        $request = $this->profileAvatarUploadRequest($file, $contentType);
+        $request = $this->profileAvatarUploadRequest($file, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -539,14 +557,15 @@ class ProfileApi
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileAvatarUploadAsync($file, string $contentType = self::contentTypes['profileAvatarUpload'][0])
+    public function profileAvatarUploadAsync($file, $idempotency_key = null, string $contentType = self::contentTypes['profileAvatarUpload'][0])
     {
-        return $this->profileAvatarUploadAsyncWithHttpInfo($file, $contentType)
+        return $this->profileAvatarUploadAsyncWithHttpInfo($file, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -560,15 +579,16 @@ class ProfileApi
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileAvatarUploadAsyncWithHttpInfo($file, string $contentType = self::contentTypes['profileAvatarUpload'][0])
+    public function profileAvatarUploadAsyncWithHttpInfo($file, $idempotency_key = null, string $contentType = self::contentTypes['profileAvatarUpload'][0])
     {
         $returnType = 'object';
-        $request = $this->profileAvatarUploadRequest($file, $contentType);
+        $request = $this->profileAvatarUploadRequest($file, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -610,12 +630,13 @@ class ProfileApi
      * Create request for operation 'profileAvatarUpload'
      *
      * @param  string $file (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileAvatarUpload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function profileAvatarUploadRequest($file, string $contentType = self::contentTypes['profileAvatarUpload'][0])
+    public function profileAvatarUploadRequest($file, $idempotency_key = null, string $contentType = self::contentTypes['profileAvatarUpload'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -625,6 +646,13 @@ class ProfileApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileAvatarUpload, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileAvatarUpload, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/me/avatar';
         $formParams = [];
@@ -634,6 +662,10 @@ class ProfileApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
         // form params
@@ -1254,15 +1286,16 @@ class ProfileApi
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      *
      * @param  \LinkyHub\Api\Model\ProfileSettingsUpdateRequest $profile_settings_update_request profile_settings_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileSettingsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function profileSettingsUpdate($profile_settings_update_request, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
+    public function profileSettingsUpdate($profile_settings_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
     {
-        list($response) = $this->profileSettingsUpdateWithHttpInfo($profile_settings_update_request, $contentType);
+        list($response) = $this->profileSettingsUpdateWithHttpInfo($profile_settings_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1272,15 +1305,16 @@ class ProfileApi
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      *
      * @param  \LinkyHub\Api\Model\ProfileSettingsUpdateRequest $profile_settings_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileSettingsUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function profileSettingsUpdateWithHttpInfo($profile_settings_update_request, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
+    public function profileSettingsUpdateWithHttpInfo($profile_settings_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
     {
-        $request = $this->profileSettingsUpdateRequest($profile_settings_update_request, $contentType);
+        $request = $this->profileSettingsUpdateRequest($profile_settings_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1371,14 +1405,15 @@ class ProfileApi
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      *
      * @param  \LinkyHub\Api\Model\ProfileSettingsUpdateRequest $profile_settings_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileSettingsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileSettingsUpdateAsync($profile_settings_update_request, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
+    public function profileSettingsUpdateAsync($profile_settings_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
     {
-        return $this->profileSettingsUpdateAsyncWithHttpInfo($profile_settings_update_request, $contentType)
+        return $this->profileSettingsUpdateAsyncWithHttpInfo($profile_settings_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1392,15 +1427,16 @@ class ProfileApi
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      *
      * @param  \LinkyHub\Api\Model\ProfileSettingsUpdateRequest $profile_settings_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileSettingsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileSettingsUpdateAsyncWithHttpInfo($profile_settings_update_request, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
+    public function profileSettingsUpdateAsyncWithHttpInfo($profile_settings_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->profileSettingsUpdateRequest($profile_settings_update_request, $contentType);
+        $request = $this->profileSettingsUpdateRequest($profile_settings_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1442,12 +1478,13 @@ class ProfileApi
      * Create request for operation 'profileSettingsUpdate'
      *
      * @param  \LinkyHub\Api\Model\ProfileSettingsUpdateRequest $profile_settings_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileSettingsUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function profileSettingsUpdateRequest($profile_settings_update_request, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
+    public function profileSettingsUpdateRequest($profile_settings_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileSettingsUpdate'][0])
     {
 
         // verify the required parameter 'profile_settings_update_request' is set
@@ -1457,6 +1494,13 @@ class ProfileApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileSettingsUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileSettingsUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/me/settings';
         $formParams = [];
@@ -1466,6 +1510,10 @@ class ProfileApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -1543,15 +1591,16 @@ class ProfileApi
      * Change the display name, bio or social links. Social links replace the whole set.
      *
      * @param  \LinkyHub\Api\Model\ProfileUpdateRequest $profile_update_request profile_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function profileUpdate($profile_update_request, string $contentType = self::contentTypes['profileUpdate'][0])
+    public function profileUpdate($profile_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUpdate'][0])
     {
-        list($response) = $this->profileUpdateWithHttpInfo($profile_update_request, $contentType);
+        list($response) = $this->profileUpdateWithHttpInfo($profile_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -1561,15 +1610,16 @@ class ProfileApi
      * Change the display name, bio or social links. Social links replace the whole set.
      *
      * @param  \LinkyHub\Api\Model\ProfileUpdateRequest $profile_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function profileUpdateWithHttpInfo($profile_update_request, string $contentType = self::contentTypes['profileUpdate'][0])
+    public function profileUpdateWithHttpInfo($profile_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUpdate'][0])
     {
-        $request = $this->profileUpdateRequest($profile_update_request, $contentType);
+        $request = $this->profileUpdateRequest($profile_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1660,14 +1710,15 @@ class ProfileApi
      * Change the display name, bio or social links. Social links replace the whole set.
      *
      * @param  \LinkyHub\Api\Model\ProfileUpdateRequest $profile_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileUpdateAsync($profile_update_request, string $contentType = self::contentTypes['profileUpdate'][0])
+    public function profileUpdateAsync($profile_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUpdate'][0])
     {
-        return $this->profileUpdateAsyncWithHttpInfo($profile_update_request, $contentType)
+        return $this->profileUpdateAsyncWithHttpInfo($profile_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1681,15 +1732,16 @@ class ProfileApi
      * Change the display name, bio or social links. Social links replace the whole set.
      *
      * @param  \LinkyHub\Api\Model\ProfileUpdateRequest $profile_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileUpdateAsyncWithHttpInfo($profile_update_request, string $contentType = self::contentTypes['profileUpdate'][0])
+    public function profileUpdateAsyncWithHttpInfo($profile_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->profileUpdateRequest($profile_update_request, $contentType);
+        $request = $this->profileUpdateRequest($profile_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1731,12 +1783,13 @@ class ProfileApi
      * Create request for operation 'profileUpdate'
      *
      * @param  \LinkyHub\Api\Model\ProfileUpdateRequest $profile_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function profileUpdateRequest($profile_update_request, string $contentType = self::contentTypes['profileUpdate'][0])
+    public function profileUpdateRequest($profile_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUpdate'][0])
     {
 
         // verify the required parameter 'profile_update_request' is set
@@ -1746,6 +1799,13 @@ class ProfileApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/me';
         $formParams = [];
@@ -1755,6 +1815,10 @@ class ProfileApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 
@@ -2129,15 +2193,16 @@ class ProfileApi
      * Change the username. The page moves to the new address and old links to it stop working.
      *
      * @param  \LinkyHub\Api\Model\ProfileUsernameUpdateRequest $profile_username_update_request profile_username_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUsernameUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function profileUsernameUpdate($profile_username_update_request, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
+    public function profileUsernameUpdate($profile_username_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
     {
-        list($response) = $this->profileUsernameUpdateWithHttpInfo($profile_username_update_request, $contentType);
+        list($response) = $this->profileUsernameUpdateWithHttpInfo($profile_username_update_request, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2147,15 +2212,16 @@ class ProfileApi
      * Change the username. The page moves to the new address and old links to it stop working.
      *
      * @param  \LinkyHub\Api\Model\ProfileUsernameUpdateRequest $profile_username_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUsernameUpdate'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function profileUsernameUpdateWithHttpInfo($profile_username_update_request, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
+    public function profileUsernameUpdateWithHttpInfo($profile_username_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
     {
-        $request = $this->profileUsernameUpdateRequest($profile_username_update_request, $contentType);
+        $request = $this->profileUsernameUpdateRequest($profile_username_update_request, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2246,14 +2312,15 @@ class ProfileApi
      * Change the username. The page moves to the new address and old links to it stop working.
      *
      * @param  \LinkyHub\Api\Model\ProfileUsernameUpdateRequest $profile_username_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUsernameUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileUsernameUpdateAsync($profile_username_update_request, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
+    public function profileUsernameUpdateAsync($profile_username_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
     {
-        return $this->profileUsernameUpdateAsyncWithHttpInfo($profile_username_update_request, $contentType)
+        return $this->profileUsernameUpdateAsyncWithHttpInfo($profile_username_update_request, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2267,15 +2334,16 @@ class ProfileApi
      * Change the username. The page moves to the new address and old links to it stop working.
      *
      * @param  \LinkyHub\Api\Model\ProfileUsernameUpdateRequest $profile_username_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUsernameUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function profileUsernameUpdateAsyncWithHttpInfo($profile_username_update_request, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
+    public function profileUsernameUpdateAsyncWithHttpInfo($profile_username_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
     {
         $returnType = 'object';
-        $request = $this->profileUsernameUpdateRequest($profile_username_update_request, $contentType);
+        $request = $this->profileUsernameUpdateRequest($profile_username_update_request, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2317,12 +2385,13 @@ class ProfileApi
      * Create request for operation 'profileUsernameUpdate'
      *
      * @param  \LinkyHub\Api\Model\ProfileUsernameUpdateRequest $profile_username_update_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['profileUsernameUpdate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function profileUsernameUpdateRequest($profile_username_update_request, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
+    public function profileUsernameUpdateRequest($profile_username_update_request, $idempotency_key = null, string $contentType = self::contentTypes['profileUsernameUpdate'][0])
     {
 
         // verify the required parameter 'profile_username_update_request' is set
@@ -2332,6 +2401,13 @@ class ProfileApi
             );
         }
 
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileUsernameUpdate, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling ProfileApi.profileUsernameUpdate, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/me/username';
         $formParams = [];
@@ -2341,6 +2417,10 @@ class ProfileApi
         $multipart = false;
 
 
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
 
 
 

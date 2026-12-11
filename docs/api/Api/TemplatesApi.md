@@ -131,7 +131,7 @@ This endpoint does not need any parameter.
 ## `templatesSubmit()`
 
 ```php
-templatesSubmit($templates_submit_request): object
+templatesSubmit($templates_submit_request, $idempotency_key): object
 ```
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
@@ -157,9 +157,10 @@ $apiInstance = new LinkyHub\Api\Api\TemplatesApi(
     $config
 );
 $templates_submit_request = new \LinkyHub\Api\Model\TemplatesSubmitRequest(); // \LinkyHub\Api\Model\TemplatesSubmitRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->templatesSubmit($templates_submit_request);
+    $result = $apiInstance->templatesSubmit($templates_submit_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->templatesSubmit: ', $e->getMessage(), PHP_EOL;
@@ -171,6 +172,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **templates_submit_request** | [**\LinkyHub\Api\Model\TemplatesSubmitRequest**](../Model/TemplatesSubmitRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -192,7 +194,7 @@ try {
 ## `templatesWithdraw()`
 
 ```php
-templatesWithdraw($template_id): object
+templatesWithdraw($template_id, $idempotency_key): object
 ```
 
 Withdraw a submission that is still waiting for review.
@@ -218,9 +220,10 @@ $apiInstance = new LinkyHub\Api\Api\TemplatesApi(
     $config
 );
 $template_id = 'template_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->templatesWithdraw($template_id);
+    $result = $apiInstance->templatesWithdraw($template_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->templatesWithdraw: ', $e->getMessage(), PHP_EOL;
@@ -232,6 +235,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **template_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

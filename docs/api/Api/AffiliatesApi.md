@@ -74,7 +74,7 @@ This endpoint does not need any parameter.
 ## `affiliatesMarkPaid()`
 
 ```php
-affiliatesMarkPaid($affiliate_id): object
+affiliatesMarkPaid($affiliate_id, $idempotency_key): object
 ```
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
@@ -100,9 +100,10 @@ $apiInstance = new LinkyHub\Api\Api\AffiliatesApi(
     $config
 );
 $affiliate_id = 'affiliate_id_example'; // string
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->affiliatesMarkPaid($affiliate_id);
+    $result = $apiInstance->affiliatesMarkPaid($affiliate_id, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AffiliatesApi->affiliatesMarkPaid: ', $e->getMessage(), PHP_EOL;
@@ -114,6 +115,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **affiliate_id** | **string**|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -193,7 +195,7 @@ This endpoint does not need any parameter.
 ## `affiliatesProgramSet()`
 
 ```php
-affiliatesProgramSet($affiliates_program_set_request): object
+affiliatesProgramSet($affiliates_program_set_request, $idempotency_key): object
 ```
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
@@ -219,9 +221,10 @@ $apiInstance = new LinkyHub\Api\Api\AffiliatesApi(
     $config
 );
 $affiliates_program_set_request = new \LinkyHub\Api\Model\AffiliatesProgramSetRequest(); // \LinkyHub\Api\Model\AffiliatesProgramSetRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->affiliatesProgramSet($affiliates_program_set_request);
+    $result = $apiInstance->affiliatesProgramSet($affiliates_program_set_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AffiliatesApi->affiliatesProgramSet: ', $e->getMessage(), PHP_EOL;
@@ -233,6 +236,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **affiliates_program_set_request** | [**\LinkyHub\Api\Model\AffiliatesProgramSetRequest**](../Model/AffiliatesProgramSetRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -254,7 +258,7 @@ try {
 ## `affiliatesUpdate()`
 
 ```php
-affiliatesUpdate($affiliate_id, $affiliates_update_request): object
+affiliatesUpdate($affiliate_id, $affiliates_update_request, $idempotency_key): object
 ```
 
 Approve, reject or suspend an affiliate.
@@ -281,9 +285,10 @@ $apiInstance = new LinkyHub\Api\Api\AffiliatesApi(
 );
 $affiliate_id = 'affiliate_id_example'; // string
 $affiliates_update_request = new \LinkyHub\Api\Model\AffiliatesUpdateRequest(); // \LinkyHub\Api\Model\AffiliatesUpdateRequest
+$idempotency_key = 'idempotency_key_example'; // string | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 
 try {
-    $result = $apiInstance->affiliatesUpdate($affiliate_id, $affiliates_update_request);
+    $result = $apiInstance->affiliatesUpdate($affiliate_id, $affiliates_update_request, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AffiliatesApi->affiliatesUpdate: ', $e->getMessage(), PHP_EOL;
@@ -296,6 +301,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **affiliate_id** | **string**|  | |
 | **affiliates_update_request** | [**\LinkyHub\Api\Model\AffiliatesUpdateRequest**](../Model/AffiliatesUpdateRequest.md)|  | |
+| **idempotency_key** | **string**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
