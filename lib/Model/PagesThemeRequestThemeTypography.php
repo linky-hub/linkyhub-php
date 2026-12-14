@@ -62,7 +62,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         'name_size' => 'int',
         'body_size' => 'int',
         'button_size' => 'int',
+        'heading_size' => 'int',
+        'bio_size' => 'int',
+        'caption_size' => 'int',
         'heading_weight' => 'string',
+        'body_weight' => 'string',
+        'name_weight' => 'string',
+        'button_weight' => 'string',
+        'name_case' => 'string',
+        'heading_case' => 'string',
+        'text_wrap' => 'string',
         'line_height' => 'float',
         'letter_spacing' => 'float',
         'heading_letter_spacing' => 'float',
@@ -82,7 +91,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         'name_size' => null,
         'body_size' => null,
         'button_size' => null,
+        'heading_size' => null,
+        'bio_size' => null,
+        'caption_size' => null,
         'heading_weight' => null,
+        'body_weight' => null,
+        'name_weight' => null,
+        'button_weight' => null,
+        'name_case' => null,
+        'heading_case' => null,
+        'text_wrap' => null,
         'line_height' => null,
         'letter_spacing' => null,
         'heading_letter_spacing' => null,
@@ -100,7 +118,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         'name_size' => false,
         'body_size' => false,
         'button_size' => false,
+        'heading_size' => false,
+        'bio_size' => false,
+        'caption_size' => false,
         'heading_weight' => false,
+        'body_weight' => false,
+        'name_weight' => false,
+        'button_weight' => false,
+        'name_case' => false,
+        'heading_case' => false,
+        'text_wrap' => false,
         'line_height' => false,
         'letter_spacing' => false,
         'heading_letter_spacing' => false,
@@ -198,7 +225,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         'name_size' => 'nameSize',
         'body_size' => 'bodySize',
         'button_size' => 'buttonSize',
+        'heading_size' => 'headingSize',
+        'bio_size' => 'bioSize',
+        'caption_size' => 'captionSize',
         'heading_weight' => 'headingWeight',
+        'body_weight' => 'bodyWeight',
+        'name_weight' => 'nameWeight',
+        'button_weight' => 'buttonWeight',
+        'name_case' => 'nameCase',
+        'heading_case' => 'headingCase',
+        'text_wrap' => 'textWrap',
         'line_height' => 'lineHeight',
         'letter_spacing' => 'letterSpacing',
         'heading_letter_spacing' => 'headingLetterSpacing',
@@ -216,7 +252,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         'name_size' => 'setNameSize',
         'body_size' => 'setBodySize',
         'button_size' => 'setButtonSize',
+        'heading_size' => 'setHeadingSize',
+        'bio_size' => 'setBioSize',
+        'caption_size' => 'setCaptionSize',
         'heading_weight' => 'setHeadingWeight',
+        'body_weight' => 'setBodyWeight',
+        'name_weight' => 'setNameWeight',
+        'button_weight' => 'setButtonWeight',
+        'name_case' => 'setNameCase',
+        'heading_case' => 'setHeadingCase',
+        'text_wrap' => 'setTextWrap',
         'line_height' => 'setLineHeight',
         'letter_spacing' => 'setLetterSpacing',
         'heading_letter_spacing' => 'setHeadingLetterSpacing',
@@ -234,7 +279,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         'name_size' => 'getNameSize',
         'body_size' => 'getBodySize',
         'button_size' => 'getButtonSize',
+        'heading_size' => 'getHeadingSize',
+        'bio_size' => 'getBioSize',
+        'caption_size' => 'getCaptionSize',
         'heading_weight' => 'getHeadingWeight',
+        'body_weight' => 'getBodyWeight',
+        'name_weight' => 'getNameWeight',
+        'button_weight' => 'getButtonWeight',
+        'name_case' => 'getNameCase',
+        'heading_case' => 'getHeadingCase',
+        'text_wrap' => 'getTextWrap',
         'line_height' => 'getLineHeight',
         'letter_spacing' => 'getLetterSpacing',
         'heading_letter_spacing' => 'getHeadingLetterSpacing',
@@ -288,6 +342,38 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     public const HEADING_WEIGHT__700 = '700';
     public const HEADING_WEIGHT__800 = '800';
     public const HEADING_WEIGHT__900 = '900';
+    public const BODY_WEIGHT__300 = '300';
+    public const BODY_WEIGHT__400 = '400';
+    public const BODY_WEIGHT__500 = '500';
+    public const BODY_WEIGHT__600 = '600';
+    public const BODY_WEIGHT__700 = '700';
+    public const BODY_WEIGHT__800 = '800';
+    public const BODY_WEIGHT__900 = '900';
+    public const NAME_WEIGHT__300 = '300';
+    public const NAME_WEIGHT__400 = '400';
+    public const NAME_WEIGHT__500 = '500';
+    public const NAME_WEIGHT__600 = '600';
+    public const NAME_WEIGHT__700 = '700';
+    public const NAME_WEIGHT__800 = '800';
+    public const NAME_WEIGHT__900 = '900';
+    public const BUTTON_WEIGHT__300 = '300';
+    public const BUTTON_WEIGHT__400 = '400';
+    public const BUTTON_WEIGHT__500 = '500';
+    public const BUTTON_WEIGHT__600 = '600';
+    public const BUTTON_WEIGHT__700 = '700';
+    public const BUTTON_WEIGHT__800 = '800';
+    public const BUTTON_WEIGHT__900 = '900';
+    public const NAME_CASE_NONE = 'none';
+    public const NAME_CASE_UPPERCASE = 'uppercase';
+    public const NAME_CASE_LOWERCASE = 'lowercase';
+    public const NAME_CASE_CAPITALIZE = 'capitalize';
+    public const HEADING_CASE_NONE = 'none';
+    public const HEADING_CASE_UPPERCASE = 'uppercase';
+    public const HEADING_CASE_LOWERCASE = 'lowercase';
+    public const HEADING_CASE_CAPITALIZE = 'capitalize';
+    public const TEXT_WRAP_AUTO = 'auto';
+    public const TEXT_WRAP_BALANCE = 'balance';
+    public const TEXT_WRAP_PRETTY = 'pretty';
 
     /**
      * Gets allowable values of the enum
@@ -303,6 +389,104 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
             self::HEADING_WEIGHT__700,
             self::HEADING_WEIGHT__800,
             self::HEADING_WEIGHT__900,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getBodyWeightAllowableValues()
+    {
+        return [
+            self::BODY_WEIGHT__300,
+            self::BODY_WEIGHT__400,
+            self::BODY_WEIGHT__500,
+            self::BODY_WEIGHT__600,
+            self::BODY_WEIGHT__700,
+            self::BODY_WEIGHT__800,
+            self::BODY_WEIGHT__900,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getNameWeightAllowableValues()
+    {
+        return [
+            self::NAME_WEIGHT__300,
+            self::NAME_WEIGHT__400,
+            self::NAME_WEIGHT__500,
+            self::NAME_WEIGHT__600,
+            self::NAME_WEIGHT__700,
+            self::NAME_WEIGHT__800,
+            self::NAME_WEIGHT__900,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getButtonWeightAllowableValues()
+    {
+        return [
+            self::BUTTON_WEIGHT__300,
+            self::BUTTON_WEIGHT__400,
+            self::BUTTON_WEIGHT__500,
+            self::BUTTON_WEIGHT__600,
+            self::BUTTON_WEIGHT__700,
+            self::BUTTON_WEIGHT__800,
+            self::BUTTON_WEIGHT__900,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getNameCaseAllowableValues()
+    {
+        return [
+            self::NAME_CASE_NONE,
+            self::NAME_CASE_UPPERCASE,
+            self::NAME_CASE_LOWERCASE,
+            self::NAME_CASE_CAPITALIZE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getHeadingCaseAllowableValues()
+    {
+        return [
+            self::HEADING_CASE_NONE,
+            self::HEADING_CASE_UPPERCASE,
+            self::HEADING_CASE_LOWERCASE,
+            self::HEADING_CASE_CAPITALIZE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTextWrapAllowableValues()
+    {
+        return [
+            self::TEXT_WRAP_AUTO,
+            self::TEXT_WRAP_BALANCE,
+            self::TEXT_WRAP_PRETTY,
         ];
     }
 
@@ -326,7 +510,16 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         $this->setIfExists('name_size', $data ?? [], null);
         $this->setIfExists('body_size', $data ?? [], null);
         $this->setIfExists('button_size', $data ?? [], null);
+        $this->setIfExists('heading_size', $data ?? [], null);
+        $this->setIfExists('bio_size', $data ?? [], null);
+        $this->setIfExists('caption_size', $data ?? [], null);
         $this->setIfExists('heading_weight', $data ?? [], null);
+        $this->setIfExists('body_weight', $data ?? [], null);
+        $this->setIfExists('name_weight', $data ?? [], null);
+        $this->setIfExists('button_weight', $data ?? [], null);
+        $this->setIfExists('name_case', $data ?? [], null);
+        $this->setIfExists('heading_case', $data ?? [], null);
+        $this->setIfExists('text_wrap', $data ?? [], null);
         $this->setIfExists('line_height', $data ?? [], null);
         $this->setIfExists('letter_spacing', $data ?? [], null);
         $this->setIfExists('heading_letter_spacing', $data ?? [], null);
@@ -392,11 +585,89 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
             $invalidProperties[] = "invalid value for 'button_size', must be bigger than or equal to 12.";
         }
 
+        if (!is_null($this->container['heading_size']) && ($this->container['heading_size'] > 64)) {
+            $invalidProperties[] = "invalid value for 'heading_size', must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['heading_size']) && ($this->container['heading_size'] < 14)) {
+            $invalidProperties[] = "invalid value for 'heading_size', must be bigger than or equal to 14.";
+        }
+
+        if (!is_null($this->container['bio_size']) && ($this->container['bio_size'] > 24)) {
+            $invalidProperties[] = "invalid value for 'bio_size', must be smaller than or equal to 24.";
+        }
+
+        if (!is_null($this->container['bio_size']) && ($this->container['bio_size'] < 11)) {
+            $invalidProperties[] = "invalid value for 'bio_size', must be bigger than or equal to 11.";
+        }
+
+        if (!is_null($this->container['caption_size']) && ($this->container['caption_size'] > 18)) {
+            $invalidProperties[] = "invalid value for 'caption_size', must be smaller than or equal to 18.";
+        }
+
+        if (!is_null($this->container['caption_size']) && ($this->container['caption_size'] < 10)) {
+            $invalidProperties[] = "invalid value for 'caption_size', must be bigger than or equal to 10.";
+        }
+
         $allowedValues = $this->getHeadingWeightAllowableValues();
         if (!is_null($this->container['heading_weight']) && !in_array($this->container['heading_weight'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'heading_weight', must be one of '%s'",
                 $this->container['heading_weight'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getBodyWeightAllowableValues();
+        if (!is_null($this->container['body_weight']) && !in_array($this->container['body_weight'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'body_weight', must be one of '%s'",
+                $this->container['body_weight'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getNameWeightAllowableValues();
+        if (!is_null($this->container['name_weight']) && !in_array($this->container['name_weight'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'name_weight', must be one of '%s'",
+                $this->container['name_weight'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getButtonWeightAllowableValues();
+        if (!is_null($this->container['button_weight']) && !in_array($this->container['button_weight'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'button_weight', must be one of '%s'",
+                $this->container['button_weight'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getNameCaseAllowableValues();
+        if (!is_null($this->container['name_case']) && !in_array($this->container['name_case'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'name_case', must be one of '%s'",
+                $this->container['name_case'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getHeadingCaseAllowableValues();
+        if (!is_null($this->container['heading_case']) && !in_array($this->container['heading_case'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'heading_case', must be one of '%s'",
+                $this->container['heading_case'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getTextWrapAllowableValues();
+        if (!is_null($this->container['text_wrap']) && !in_array($this->container['text_wrap'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'text_wrap', must be one of '%s'",
+                $this->container['text_wrap'],
                 implode("', '", $allowedValues)
             );
         }
@@ -515,7 +786,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets name_size
      *
-     * @param int|null $name_size name_size
+     * @param int|null $name_size Number in px, 14 to 72.
      *
      * @return self
      */
@@ -550,7 +821,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets body_size
      *
-     * @param int|null $body_size body_size
+     * @param int|null $body_size Number in px, 12 to 22.
      *
      * @return self
      */
@@ -585,7 +856,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets button_size
      *
-     * @param int|null $button_size button_size
+     * @param int|null $button_size Number in px, 12 to 22.
      *
      * @return self
      */
@@ -603,6 +874,111 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
         }
 
         $this->container['button_size'] = $button_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets heading_size
+     *
+     * @return int|null
+     */
+    public function getHeadingSize()
+    {
+        return $this->container['heading_size'];
+    }
+
+    /**
+     * Sets heading_size
+     *
+     * @param int|null $heading_size Block titles and section headings (h2, h3). Absent = each one's built-in size.
+     *
+     * @return self
+     */
+    public function setHeadingSize($heading_size)
+    {
+        if (is_null($heading_size)) {
+            throw new \InvalidArgumentException('non-nullable heading_size cannot be null');
+        }
+
+        if (($heading_size > 64)) {
+            throw new \InvalidArgumentException('invalid value for $heading_size when calling PagesThemeRequestThemeTypography., must be smaller than or equal to 64.');
+        }
+        if (($heading_size < 14)) {
+            throw new \InvalidArgumentException('invalid value for $heading_size when calling PagesThemeRequestThemeTypography., must be bigger than or equal to 14.');
+        }
+
+        $this->container['heading_size'] = $heading_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets bio_size
+     *
+     * @return int|null
+     */
+    public function getBioSize()
+    {
+        return $this->container['bio_size'];
+    }
+
+    /**
+     * Sets bio_size
+     *
+     * @param int|null $bio_size Number in px, 11 to 24.
+     *
+     * @return self
+     */
+    public function setBioSize($bio_size)
+    {
+        if (is_null($bio_size)) {
+            throw new \InvalidArgumentException('non-nullable bio_size cannot be null');
+        }
+
+        if (($bio_size > 24)) {
+            throw new \InvalidArgumentException('invalid value for $bio_size when calling PagesThemeRequestThemeTypography., must be smaller than or equal to 24.');
+        }
+        if (($bio_size < 11)) {
+            throw new \InvalidArgumentException('invalid value for $bio_size when calling PagesThemeRequestThemeTypography., must be bigger than or equal to 11.');
+        }
+
+        $this->container['bio_size'] = $bio_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets caption_size
+     *
+     * @return int|null
+     */
+    public function getCaptionSize()
+    {
+        return $this->container['caption_size'];
+    }
+
+    /**
+     * Sets caption_size
+     *
+     * @param int|null $caption_size Image and media captions.
+     *
+     * @return self
+     */
+    public function setCaptionSize($caption_size)
+    {
+        if (is_null($caption_size)) {
+            throw new \InvalidArgumentException('non-nullable caption_size cannot be null');
+        }
+
+        if (($caption_size > 18)) {
+            throw new \InvalidArgumentException('invalid value for $caption_size when calling PagesThemeRequestThemeTypography., must be smaller than or equal to 18.');
+        }
+        if (($caption_size < 10)) {
+            throw new \InvalidArgumentException('invalid value for $caption_size when calling PagesThemeRequestThemeTypography., must be bigger than or equal to 10.');
+        }
+
+        $this->container['caption_size'] = $caption_size;
 
         return $this;
     }
@@ -645,6 +1021,228 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     }
 
     /**
+     * Gets body_weight
+     *
+     * @return string|null
+     */
+    public function getBodyWeight()
+    {
+        return $this->container['body_weight'];
+    }
+
+    /**
+     * Sets body_weight
+     *
+     * @param string|null $body_weight body_weight
+     *
+     * @return self
+     */
+    public function setBodyWeight($body_weight)
+    {
+        if (is_null($body_weight)) {
+            throw new \InvalidArgumentException('non-nullable body_weight cannot be null');
+        }
+        $allowedValues = $this->getBodyWeightAllowableValues();
+        if (!in_array($body_weight, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'body_weight', must be one of '%s'",
+                    $body_weight,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['body_weight'] = $body_weight;
+
+        return $this;
+    }
+
+    /**
+     * Gets name_weight
+     *
+     * @return string|null
+     */
+    public function getNameWeight()
+    {
+        return $this->container['name_weight'];
+    }
+
+    /**
+     * Sets name_weight
+     *
+     * @param string|null $name_weight name_weight
+     *
+     * @return self
+     */
+    public function setNameWeight($name_weight)
+    {
+        if (is_null($name_weight)) {
+            throw new \InvalidArgumentException('non-nullable name_weight cannot be null');
+        }
+        $allowedValues = $this->getNameWeightAllowableValues();
+        if (!in_array($name_weight, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'name_weight', must be one of '%s'",
+                    $name_weight,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['name_weight'] = $name_weight;
+
+        return $this;
+    }
+
+    /**
+     * Gets button_weight
+     *
+     * @return string|null
+     */
+    public function getButtonWeight()
+    {
+        return $this->container['button_weight'];
+    }
+
+    /**
+     * Sets button_weight
+     *
+     * @param string|null $button_weight Link buttons.
+     *
+     * @return self
+     */
+    public function setButtonWeight($button_weight)
+    {
+        if (is_null($button_weight)) {
+            throw new \InvalidArgumentException('non-nullable button_weight cannot be null');
+        }
+        $allowedValues = $this->getButtonWeightAllowableValues();
+        if (!in_array($button_weight, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'button_weight', must be one of '%s'",
+                    $button_weight,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['button_weight'] = $button_weight;
+
+        return $this;
+    }
+
+    /**
+     * Gets name_case
+     *
+     * @return string|null
+     */
+    public function getNameCase()
+    {
+        return $this->container['name_case'];
+    }
+
+    /**
+     * Sets name_case
+     *
+     * @param string|null $name_case name_case
+     *
+     * @return self
+     */
+    public function setNameCase($name_case)
+    {
+        if (is_null($name_case)) {
+            throw new \InvalidArgumentException('non-nullable name_case cannot be null');
+        }
+        $allowedValues = $this->getNameCaseAllowableValues();
+        if (!in_array($name_case, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'name_case', must be one of '%s'",
+                    $name_case,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['name_case'] = $name_case;
+
+        return $this;
+    }
+
+    /**
+     * Gets heading_case
+     *
+     * @return string|null
+     */
+    public function getHeadingCase()
+    {
+        return $this->container['heading_case'];
+    }
+
+    /**
+     * Sets heading_case
+     *
+     * @param string|null $heading_case heading_case
+     *
+     * @return self
+     */
+    public function setHeadingCase($heading_case)
+    {
+        if (is_null($heading_case)) {
+            throw new \InvalidArgumentException('non-nullable heading_case cannot be null');
+        }
+        $allowedValues = $this->getHeadingCaseAllowableValues();
+        if (!in_array($heading_case, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'heading_case', must be one of '%s'",
+                    $heading_case,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['heading_case'] = $heading_case;
+
+        return $this;
+    }
+
+    /**
+     * Gets text_wrap
+     *
+     * @return string|null
+     */
+    public function getTextWrap()
+    {
+        return $this->container['text_wrap'];
+    }
+
+    /**
+     * Sets text_wrap
+     *
+     * @param string|null $text_wrap balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+     *
+     * @return self
+     */
+    public function setTextWrap($text_wrap)
+    {
+        if (is_null($text_wrap)) {
+            throw new \InvalidArgumentException('non-nullable text_wrap cannot be null');
+        }
+        $allowedValues = $this->getTextWrapAllowableValues();
+        if (!in_array($text_wrap, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'text_wrap', must be one of '%s'",
+                    $text_wrap,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['text_wrap'] = $text_wrap;
+
+        return $this;
+    }
+
+    /**
      * Gets line_height
      *
      * @return float|null
@@ -657,7 +1255,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets line_height
      *
-     * @param float|null $line_height line_height
+     * @param float|null $line_height Number in × the font size (unitless), 1 to 2.2.
      *
      * @return self
      */
@@ -692,7 +1290,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets letter_spacing
      *
-     * @param float|null $letter_spacing letter_spacing
+     * @param float|null $letter_spacing Number in em, -0.05 to 0.3.
      *
      * @return self
      */
@@ -727,7 +1325,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets heading_letter_spacing
      *
-     * @param float|null $heading_letter_spacing heading_letter_spacing
+     * @param float|null $heading_letter_spacing Number in em, -0.05 to 0.3.
      *
      * @return self
      */
@@ -762,7 +1360,7 @@ class PagesThemeRequestThemeTypography implements ModelInterface, ArrayAccess, \
     /**
      * Sets custom_fonts
      *
-     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeTypographyCustomFontsInner[]|null $custom_fonts custom_fonts
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeTypographyCustomFontsInner[]|null $custom_fonts Uploaded fonts; several files may share a family (one per weight/style).
      *
      * @return self
      */

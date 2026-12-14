@@ -6,5 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **family** | **string** |  |
 **url** | **string** |  |
+**weight** | **int** | The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent &#x3D; 400. | [optional]
+**style** | **string** | Absent &#x3D; normal. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

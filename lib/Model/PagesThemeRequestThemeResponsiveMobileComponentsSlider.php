@@ -73,9 +73,9 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'track' => null,
-        'fill' => null,
-        'thumb' => null,
+        'track' => 'color',
+        'fill' => 'color',
+        'thumb' => 'color',
         'track_height' => null,
         'thumb_size' => null,
         'thumb_radius' => null
@@ -309,6 +309,30 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['track']) && (mb_strlen($this->container['track']) > 120)) {
+            $invalidProperties[] = "invalid value for 'track', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['track']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['track'])) {
+            $invalidProperties[] = "invalid value for 'track', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['fill']) && (mb_strlen($this->container['fill']) > 120)) {
+            $invalidProperties[] = "invalid value for 'fill', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['fill']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['fill'])) {
+            $invalidProperties[] = "invalid value for 'fill', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['thumb']) && (mb_strlen($this->container['thumb']) > 120)) {
+            $invalidProperties[] = "invalid value for 'thumb', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['thumb']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['thumb'])) {
+            $invalidProperties[] = "invalid value for 'thumb', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['track_height']) && ($this->container['track_height'] > 16)) {
             $invalidProperties[] = "invalid value for 'track_height', must be smaller than or equal to 16.";
         }
@@ -370,6 +394,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
         if (is_null($track)) {
             throw new \InvalidArgumentException('non-nullable track cannot be null');
         }
+        if ((mb_strlen($track) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $track when calling PagesThemeRequestThemeResponsiveMobileComponentsSlider., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($track)))) {
+            throw new \InvalidArgumentException("invalid value for \$track when calling PagesThemeRequestThemeResponsiveMobileComponentsSlider., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['track'] = $track;
 
         return $this;
@@ -397,6 +428,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
         if (is_null($fill)) {
             throw new \InvalidArgumentException('non-nullable fill cannot be null');
         }
+        if ((mb_strlen($fill) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $fill when calling PagesThemeRequestThemeResponsiveMobileComponentsSlider., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($fill)))) {
+            throw new \InvalidArgumentException("invalid value for \$fill when calling PagesThemeRequestThemeResponsiveMobileComponentsSlider., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['fill'] = $fill;
 
         return $this;
@@ -424,6 +462,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
         if (is_null($thumb)) {
             throw new \InvalidArgumentException('non-nullable thumb cannot be null');
         }
+        if ((mb_strlen($thumb) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $thumb when calling PagesThemeRequestThemeResponsiveMobileComponentsSlider., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($thumb)))) {
+            throw new \InvalidArgumentException("invalid value for \$thumb when calling PagesThemeRequestThemeResponsiveMobileComponentsSlider., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['thumb'] = $thumb;
 
         return $this;
@@ -442,7 +487,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
     /**
      * Sets track_height
      *
-     * @param int|null $track_height Track height (px)
+     * @param int|null $track_height Track height (px, 2 to 16)
      *
      * @return self
      */
@@ -477,7 +522,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
     /**
      * Sets thumb_size
      *
-     * @param int|null $thumb_size Thumb size (px)
+     * @param int|null $thumb_size Thumb size (px, 8 to 32)
      *
      * @return self
      */
@@ -512,7 +557,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider implements ModelInt
     /**
      * Sets thumb_radius
      *
-     * @param int|null $thumb_radius Thumb radius (px)
+     * @param int|null $thumb_radius Thumb radius (px, 0 to 16)
      *
      * @return self
      */

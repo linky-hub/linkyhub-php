@@ -90,9 +90,6 @@ require_once(__DIR__ . '/vendor/autoload.php');
 // Configure Bearer authorization: personalKey
 $config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
-// Configure OAuth2 access token for authorization: atlas
-$config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
 
 $apiInstance = new LinkyHub\Api\Api\PayoutsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
@@ -122,7 +119,7 @@ try {
 
 ### Authorization
 
-[personalKey](../../README.md#personalKey), [atlas](../../README.md#atlas)
+[personalKey](../../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -149,9 +146,6 @@ require_once(__DIR__ . '/vendor/autoload.php');
 
 
 // Configure Bearer authorization: personalKey
-$config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-// Configure OAuth2 access token for authorization: atlas
 $config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -183,7 +177,7 @@ try {
 
 ### Authorization
 
-[personalKey](../../README.md#personalKey), [atlas](../../README.md#atlas)
+[personalKey](../../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -273,9 +267,6 @@ require_once(__DIR__ . '/vendor/autoload.php');
 // Configure Bearer authorization: personalKey
 $config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
-// Configure OAuth2 access token for authorization: atlas
-$config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
 
 $apiInstance = new LinkyHub\Api\Api\PayoutsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
@@ -305,7 +296,7 @@ try {
 
 ### Authorization
 
-[personalKey](../../README.md#personalKey), [atlas](../../README.md#atlas)
+[personalKey](../../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -332,9 +323,6 @@ require_once(__DIR__ . '/vendor/autoload.php');
 
 
 // Configure Bearer authorization: personalKey
-$config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-// Configure OAuth2 access token for authorization: atlas
 $config = LinkyHub\Api\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
@@ -366,7 +354,7 @@ try {
 
 ### Authorization
 
-[personalKey](../../README.md#personalKey), [atlas](../../README.md#atlas)
+[personalKey](../../README.md#personalKey)
 
 ### HTTP request headers
 

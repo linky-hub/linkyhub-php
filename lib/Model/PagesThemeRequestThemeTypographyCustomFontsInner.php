@@ -58,7 +58,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
       */
     protected static $openAPITypes = [
         'family' => 'string',
-        'url' => 'string'
+        'url' => 'string',
+        'weight' => 'int',
+        'style' => 'string'
     ];
 
     /**
@@ -70,7 +72,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
       */
     protected static $openAPIFormats = [
         'family' => null,
-        'url' => 'uri'
+        'url' => 'uri',
+        'weight' => null,
+        'style' => null
     ];
 
     /**
@@ -80,7 +84,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
       */
     protected static array $openAPINullables = [
         'family' => false,
-        'url' => false
+        'url' => false,
+        'weight' => false,
+        'style' => false
     ];
 
     /**
@@ -170,7 +176,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
      */
     protected static $attributeMap = [
         'family' => 'family',
-        'url' => 'url'
+        'url' => 'url',
+        'weight' => 'weight',
+        'style' => 'style'
     ];
 
     /**
@@ -180,7 +188,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
      */
     protected static $setters = [
         'family' => 'setFamily',
-        'url' => 'setUrl'
+        'url' => 'setUrl',
+        'weight' => 'setWeight',
+        'style' => 'setStyle'
     ];
 
     /**
@@ -190,7 +200,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
      */
     protected static $getters = [
         'family' => 'getFamily',
-        'url' => 'getUrl'
+        'url' => 'getUrl',
+        'weight' => 'getWeight',
+        'style' => 'getStyle'
     ];
 
     /**
@@ -234,6 +246,21 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
         return self::$openAPIModelName;
     }
 
+    public const STYLE_NORMAL = 'normal';
+    public const STYLE_ITALIC = 'italic';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStyleAllowableValues()
+    {
+        return [
+            self::STYLE_NORMAL,
+            self::STYLE_ITALIC,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -252,6 +279,8 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
     {
         $this->setIfExists('family', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
+        $this->setIfExists('weight', $data ?? [], null);
+        $this->setIfExists('style', $data ?? [], null);
     }
 
     /**
@@ -289,6 +318,23 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
         }
         if ((mb_strlen($this->container['url']) > 2048)) {
             $invalidProperties[] = "invalid value for 'url', the character length must be smaller than or equal to 2048.";
+        }
+
+        if (!is_null($this->container['weight']) && ($this->container['weight'] > 900)) {
+            $invalidProperties[] = "invalid value for 'weight', must be smaller than or equal to 900.";
+        }
+
+        if (!is_null($this->container['weight']) && ($this->container['weight'] < 100)) {
+            $invalidProperties[] = "invalid value for 'weight', must be bigger than or equal to 100.";
+        }
+
+        $allowedValues = $this->getStyleAllowableValues();
+        if (!is_null($this->container['style']) && !in_array($this->container['style'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'style', must be one of '%s'",
+                $this->container['style'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -360,6 +406,78 @@ class PagesThemeRequestThemeTypographyCustomFontsInner implements ModelInterface
         }
 
         $this->container['url'] = $url;
+
+        return $this;
+    }
+
+    /**
+     * Gets weight
+     *
+     * @return int|null
+     */
+    public function getWeight()
+    {
+        return $this->container['weight'];
+    }
+
+    /**
+     * Sets weight
+     *
+     * @param int|null $weight The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400.
+     *
+     * @return self
+     */
+    public function setWeight($weight)
+    {
+        if (is_null($weight)) {
+            throw new \InvalidArgumentException('non-nullable weight cannot be null');
+        }
+
+        if (($weight > 900)) {
+            throw new \InvalidArgumentException('invalid value for $weight when calling PagesThemeRequestThemeTypographyCustomFontsInner., must be smaller than or equal to 900.');
+        }
+        if (($weight < 100)) {
+            throw new \InvalidArgumentException('invalid value for $weight when calling PagesThemeRequestThemeTypographyCustomFontsInner., must be bigger than or equal to 100.');
+        }
+
+        $this->container['weight'] = $weight;
+
+        return $this;
+    }
+
+    /**
+     * Gets style
+     *
+     * @return string|null
+     */
+    public function getStyle()
+    {
+        return $this->container['style'];
+    }
+
+    /**
+     * Sets style
+     *
+     * @param string|null $style Absent = normal.
+     *
+     * @return self
+     */
+    public function setStyle($style)
+    {
+        if (is_null($style)) {
+            throw new \InvalidArgumentException('non-nullable style cannot be null');
+        }
+        $allowedValues = $this->getStyleAllowableValues();
+        if (!in_array($style, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'style', must be one of '%s'",
+                    $style,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['style'] = $style;
 
         return $this;
     }

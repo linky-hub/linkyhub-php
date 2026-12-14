@@ -60,6 +60,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         'focus_color' => 'string',
         'focus_width' => 'int',
         'focus_offset' => 'int',
+        'focus_style' => 'string',
+        'focus_on_click' => 'string',
         'selection_bg' => 'string',
         'selection_text' => 'string',
         'caret' => 'string',
@@ -82,19 +84,21 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'focus_color' => null,
+        'focus_color' => 'color',
         'focus_width' => null,
         'focus_offset' => null,
-        'selection_bg' => null,
-        'selection_text' => null,
-        'caret' => null,
+        'focus_style' => null,
+        'focus_on_click' => null,
+        'selection_bg' => 'color',
+        'selection_text' => 'color',
+        'caret' => 'color',
         'scrollbar' => null,
         'scrollbar_width' => null,
-        'scrollbar_track' => null,
-        'scrollbar_thumb' => null,
+        'scrollbar_track' => 'color',
+        'scrollbar_thumb' => 'color',
         'scrollbar_radius' => null,
-        'link_color' => null,
-        'link_hover_color' => null,
+        'link_color' => 'color',
+        'link_hover_color' => 'color',
         'link_underline' => null,
         'cursor' => null
     ];
@@ -108,6 +112,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         'focus_color' => false,
         'focus_width' => false,
         'focus_offset' => false,
+        'focus_style' => false,
+        'focus_on_click' => false,
         'selection_bg' => false,
         'selection_text' => false,
         'caret' => false,
@@ -211,6 +217,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         'focus_color' => 'focusColor',
         'focus_width' => 'focusWidth',
         'focus_offset' => 'focusOffset',
+        'focus_style' => 'focusStyle',
+        'focus_on_click' => 'focusOnClick',
         'selection_bg' => 'selectionBg',
         'selection_text' => 'selectionText',
         'caret' => 'caret',
@@ -234,6 +242,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         'focus_color' => 'setFocusColor',
         'focus_width' => 'setFocusWidth',
         'focus_offset' => 'setFocusOffset',
+        'focus_style' => 'setFocusStyle',
+        'focus_on_click' => 'setFocusOnClick',
         'selection_bg' => 'setSelectionBg',
         'selection_text' => 'setSelectionText',
         'caret' => 'setCaret',
@@ -257,6 +267,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         'focus_color' => 'getFocusColor',
         'focus_width' => 'getFocusWidth',
         'focus_offset' => 'getFocusOffset',
+        'focus_style' => 'getFocusStyle',
+        'focus_on_click' => 'getFocusOnClick',
         'selection_bg' => 'getSelectionBg',
         'selection_text' => 'getSelectionText',
         'caret' => 'getCaret',
@@ -312,6 +324,12 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         return self::$openAPIModelName;
     }
 
+    public const FOCUS_STYLE_APP = 'app';
+    public const FOCUS_STYLE_ACCENT = 'accent';
+    public const FOCUS_STYLE_RING = 'ring';
+    public const FOCUS_STYLE_GLOW = 'glow';
+    public const FOCUS_ON_CLICK_OFF = 'off';
+    public const FOCUS_ON_CLICK_ON = 'on';
     public const SCROLLBAR_AUTO = 'auto';
     public const SCROLLBAR_THIN = 'thin';
     public const SCROLLBAR_HIDDEN = 'hidden';
@@ -325,6 +343,34 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     public const CURSOR__DEFAULT = 'default';
     public const CURSOR_CROSSHAIR = 'crosshair';
     public const CURSOR_CELL = 'cell';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFocusStyleAllowableValues()
+    {
+        return [
+            self::FOCUS_STYLE_APP,
+            self::FOCUS_STYLE_ACCENT,
+            self::FOCUS_STYLE_RING,
+            self::FOCUS_STYLE_GLOW,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFocusOnClickAllowableValues()
+    {
+        return [
+            self::FOCUS_ON_CLICK_OFF,
+            self::FOCUS_ON_CLICK_ON,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -390,6 +436,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         $this->setIfExists('focus_color', $data ?? [], null);
         $this->setIfExists('focus_width', $data ?? [], null);
         $this->setIfExists('focus_offset', $data ?? [], null);
+        $this->setIfExists('focus_style', $data ?? [], null);
+        $this->setIfExists('focus_on_click', $data ?? [], null);
         $this->setIfExists('selection_bg', $data ?? [], null);
         $this->setIfExists('selection_text', $data ?? [], null);
         $this->setIfExists('caret', $data ?? [], null);
@@ -431,6 +479,14 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['focus_color']) && (mb_strlen($this->container['focus_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'focus_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['focus_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['focus_color'])) {
+            $invalidProperties[] = "invalid value for 'focus_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['focus_width']) && ($this->container['focus_width'] > 6)) {
             $invalidProperties[] = "invalid value for 'focus_width', must be smaller than or equal to 6.";
         }
@@ -445,6 +501,48 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
 
         if (!is_null($this->container['focus_offset']) && ($this->container['focus_offset'] < -2)) {
             $invalidProperties[] = "invalid value for 'focus_offset', must be bigger than or equal to -2.";
+        }
+
+        $allowedValues = $this->getFocusStyleAllowableValues();
+        if (!is_null($this->container['focus_style']) && !in_array($this->container['focus_style'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'focus_style', must be one of '%s'",
+                $this->container['focus_style'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getFocusOnClickAllowableValues();
+        if (!is_null($this->container['focus_on_click']) && !in_array($this->container['focus_on_click'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'focus_on_click', must be one of '%s'",
+                $this->container['focus_on_click'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['selection_bg']) && (mb_strlen($this->container['selection_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'selection_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['selection_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['selection_bg'])) {
+            $invalidProperties[] = "invalid value for 'selection_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['selection_text']) && (mb_strlen($this->container['selection_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'selection_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['selection_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['selection_text'])) {
+            $invalidProperties[] = "invalid value for 'selection_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['caret']) && (mb_strlen($this->container['caret']) > 120)) {
+            $invalidProperties[] = "invalid value for 'caret', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['caret']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['caret'])) {
+            $invalidProperties[] = "invalid value for 'caret', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
         }
 
         $allowedValues = $this->getScrollbarAllowableValues();
@@ -464,12 +562,44 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
             $invalidProperties[] = "invalid value for 'scrollbar_width', must be bigger than or equal to 2.";
         }
 
+        if (!is_null($this->container['scrollbar_track']) && (mb_strlen($this->container['scrollbar_track']) > 120)) {
+            $invalidProperties[] = "invalid value for 'scrollbar_track', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['scrollbar_track']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['scrollbar_track'])) {
+            $invalidProperties[] = "invalid value for 'scrollbar_track', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['scrollbar_thumb']) && (mb_strlen($this->container['scrollbar_thumb']) > 120)) {
+            $invalidProperties[] = "invalid value for 'scrollbar_thumb', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['scrollbar_thumb']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['scrollbar_thumb'])) {
+            $invalidProperties[] = "invalid value for 'scrollbar_thumb', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['scrollbar_radius']) && ($this->container['scrollbar_radius'] > 12)) {
             $invalidProperties[] = "invalid value for 'scrollbar_radius', must be smaller than or equal to 12.";
         }
 
         if (!is_null($this->container['scrollbar_radius']) && ($this->container['scrollbar_radius'] < 0)) {
             $invalidProperties[] = "invalid value for 'scrollbar_radius', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['link_color']) && (mb_strlen($this->container['link_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'link_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['link_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['link_color'])) {
+            $invalidProperties[] = "invalid value for 'link_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['link_hover_color']) && (mb_strlen($this->container['link_hover_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'link_hover_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['link_hover_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['link_hover_color'])) {
+            $invalidProperties[] = "invalid value for 'link_hover_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
         }
 
         $allowedValues = $this->getLinkUnderlineAllowableValues();
@@ -527,6 +657,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($focus_color)) {
             throw new \InvalidArgumentException('non-nullable focus_color cannot be null');
         }
+        if ((mb_strlen($focus_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $focus_color when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($focus_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$focus_color when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['focus_color'] = $focus_color;
 
         return $this;
@@ -545,7 +682,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets focus_width
      *
-     * @param int|null $focus_width Focus ring width (px)
+     * @param int|null $focus_width Focus ring width (px, 0 to 6)
      *
      * @return self
      */
@@ -580,7 +717,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets focus_offset
      *
-     * @param int|null $focus_offset Focus ring offset (px)
+     * @param int|null $focus_offset Focus ring offset (px, -2 to 8)
      *
      * @return self
      */
@@ -598,6 +735,80 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         }
 
         $this->container['focus_offset'] = $focus_offset;
+
+        return $this;
+    }
+
+    /**
+     * Gets focus_style
+     *
+     * @return string|null
+     */
+    public function getFocusStyle()
+    {
+        return $this->container['focus_style'];
+    }
+
+    /**
+     * Sets focus_style
+     *
+     * @param string|null $focus_style Focus ring style (app = the built-in indigo)
+     *
+     * @return self
+     */
+    public function setFocusStyle($focus_style)
+    {
+        if (is_null($focus_style)) {
+            throw new \InvalidArgumentException('non-nullable focus_style cannot be null');
+        }
+        $allowedValues = $this->getFocusStyleAllowableValues();
+        if (!in_array($focus_style, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'focus_style', must be one of '%s'",
+                    $focus_style,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['focus_style'] = $focus_style;
+
+        return $this;
+    }
+
+    /**
+     * Gets focus_on_click
+     *
+     * @return string|null
+     */
+    public function getFocusOnClick()
+    {
+        return $this->container['focus_on_click'];
+    }
+
+    /**
+     * Sets focus_on_click
+     *
+     * @param string|null $focus_on_click Show the focus ring on click too (not only keyboard)
+     *
+     * @return self
+     */
+    public function setFocusOnClick($focus_on_click)
+    {
+        if (is_null($focus_on_click)) {
+            throw new \InvalidArgumentException('non-nullable focus_on_click cannot be null');
+        }
+        $allowedValues = $this->getFocusOnClickAllowableValues();
+        if (!in_array($focus_on_click, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'focus_on_click', must be one of '%s'",
+                    $focus_on_click,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['focus_on_click'] = $focus_on_click;
 
         return $this;
     }
@@ -624,6 +835,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($selection_bg)) {
             throw new \InvalidArgumentException('non-nullable selection_bg cannot be null');
         }
+        if ((mb_strlen($selection_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $selection_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($selection_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$selection_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['selection_bg'] = $selection_bg;
 
         return $this;
@@ -651,6 +869,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($selection_text)) {
             throw new \InvalidArgumentException('non-nullable selection_text cannot be null');
         }
+        if ((mb_strlen($selection_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $selection_text when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($selection_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$selection_text when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['selection_text'] = $selection_text;
 
         return $this;
@@ -678,6 +903,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($caret)) {
             throw new \InvalidArgumentException('non-nullable caret cannot be null');
         }
+        if ((mb_strlen($caret) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $caret when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($caret)))) {
+            throw new \InvalidArgumentException("invalid value for \$caret when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['caret'] = $caret;
 
         return $this;
@@ -696,7 +928,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets scrollbar
      *
-     * @param string|null $scrollbar Scrollbar
+     * @param string|null $scrollbar Page scrollbar
      *
      * @return self
      */
@@ -733,7 +965,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets scrollbar_width
      *
-     * @param int|null $scrollbar_width Scrollbar width (px)
+     * @param int|null $scrollbar_width Page scrollbar width (px, 2 to 20)
      *
      * @return self
      */
@@ -768,7 +1000,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets scrollbar_track
      *
-     * @param string|null $scrollbar_track Scrollbar track
+     * @param string|null $scrollbar_track Page scrollbar track
      *
      * @return self
      */
@@ -777,6 +1009,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($scrollbar_track)) {
             throw new \InvalidArgumentException('non-nullable scrollbar_track cannot be null');
         }
+        if ((mb_strlen($scrollbar_track) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $scrollbar_track when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($scrollbar_track)))) {
+            throw new \InvalidArgumentException("invalid value for \$scrollbar_track when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['scrollbar_track'] = $scrollbar_track;
 
         return $this;
@@ -795,7 +1034,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets scrollbar_thumb
      *
-     * @param string|null $scrollbar_thumb Scrollbar thumb
+     * @param string|null $scrollbar_thumb Page scrollbar thumb
      *
      * @return self
      */
@@ -804,6 +1043,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($scrollbar_thumb)) {
             throw new \InvalidArgumentException('non-nullable scrollbar_thumb cannot be null');
         }
+        if ((mb_strlen($scrollbar_thumb) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $scrollbar_thumb when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($scrollbar_thumb)))) {
+            throw new \InvalidArgumentException("invalid value for \$scrollbar_thumb when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['scrollbar_thumb'] = $scrollbar_thumb;
 
         return $this;
@@ -822,7 +1068,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
     /**
      * Sets scrollbar_radius
      *
-     * @param int|null $scrollbar_radius Scrollbar radius (px)
+     * @param int|null $scrollbar_radius Page scrollbar radius (px, 0 to 12)
      *
      * @return self
      */
@@ -866,6 +1112,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($link_color)) {
             throw new \InvalidArgumentException('non-nullable link_color cannot be null');
         }
+        if ((mb_strlen($link_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $link_color when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($link_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$link_color when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['link_color'] = $link_color;
 
         return $this;
@@ -893,6 +1146,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage implements ModelInter
         if (is_null($link_hover_color)) {
             throw new \InvalidArgumentException('non-nullable link_hover_color cannot be null');
         }
+        if ((mb_strlen($link_hover_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $link_hover_color when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($link_hover_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$link_hover_color when calling PagesThemeRequestThemeResponsiveMobileComponentsPage., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['link_hover_color'] = $link_hover_color;
 
         return $this;

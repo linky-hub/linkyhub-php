@@ -76,7 +76,7 @@ class PagesThemeRequestThemeResponsiveMobile implements ModelInterface, ArrayAcc
       */
     protected static $openAPIFormats = [
         'background_type' => null,
-        'background_color' => null,
+        'background_color' => 'color',
         'background_image_url' => 'uri',
         'background_video_url' => 'uri',
         'background_config' => null,
@@ -92,7 +92,7 @@ class PagesThemeRequestThemeResponsiveMobile implements ModelInterface, ArrayAcc
       */
     protected static array $openAPINullables = [
         'background_type' => false,
-        'background_color' => false,
+        'background_color' => true,
         'background_image_url' => true,
         'background_video_url' => true,
         'background_config' => false,
@@ -353,6 +353,14 @@ class PagesThemeRequestThemeResponsiveMobile implements ModelInterface, ArrayAcc
             );
         }
 
+        if (!is_null($this->container['background_color']) && (mb_strlen($this->container['background_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'background_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['background_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['background_color'])) {
+            $invalidProperties[] = "invalid value for 'background_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['background_image_url']) && (mb_strlen($this->container['background_image_url']) > 2048)) {
             $invalidProperties[] = "invalid value for 'background_image_url', the character length must be smaller than or equal to 2048.";
         }
@@ -434,15 +442,29 @@ class PagesThemeRequestThemeResponsiveMobile implements ModelInterface, ArrayAcc
     /**
      * Sets background_color
      *
-     * @param string|null $background_color background_color
+     * @param string|null $background_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setBackgroundColor($background_color)
     {
         if (is_null($background_color)) {
-            throw new \InvalidArgumentException('non-nullable background_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'background_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('background_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($background_color) && (mb_strlen($background_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $background_color when calling PagesThemeRequestThemeResponsiveMobile., must be smaller than or equal to 120.');
+        }
+        if (!is_null($background_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($background_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$background_color when calling PagesThemeRequestThemeResponsiveMobile., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['background_color'] = $background_color;
 
         return $this;

@@ -428,15 +428,16 @@ class SiteApi
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      *
      * @param  string|null $path path (optional)
+     * @param  bool|null $subpages subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteGet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function siteGet($path = null, string $contentType = self::contentTypes['siteGet'][0])
+    public function siteGet($path = null, $subpages = null, string $contentType = self::contentTypes['siteGet'][0])
     {
-        list($response) = $this->siteGetWithHttpInfo($path, $contentType);
+        list($response) = $this->siteGetWithHttpInfo($path, $subpages, $contentType);
         return $response;
     }
 
@@ -446,15 +447,16 @@ class SiteApi
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      *
      * @param  string|null $path (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteGet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function siteGetWithHttpInfo($path = null, string $contentType = self::contentTypes['siteGet'][0])
+    public function siteGetWithHttpInfo($path = null, $subpages = null, string $contentType = self::contentTypes['siteGet'][0])
     {
-        $request = $this->siteGetRequest($path, $contentType);
+        $request = $this->siteGetRequest($path, $subpages, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -545,14 +547,15 @@ class SiteApi
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      *
      * @param  string|null $path (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function siteGetAsync($path = null, string $contentType = self::contentTypes['siteGet'][0])
+    public function siteGetAsync($path = null, $subpages = null, string $contentType = self::contentTypes['siteGet'][0])
     {
-        return $this->siteGetAsyncWithHttpInfo($path, $contentType)
+        return $this->siteGetAsyncWithHttpInfo($path, $subpages, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -566,15 +569,16 @@ class SiteApi
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      *
      * @param  string|null $path (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function siteGetAsyncWithHttpInfo($path = null, string $contentType = self::contentTypes['siteGet'][0])
+    public function siteGetAsyncWithHttpInfo($path = null, $subpages = null, string $contentType = self::contentTypes['siteGet'][0])
     {
         $returnType = 'object';
-        $request = $this->siteGetRequest($path, $contentType);
+        $request = $this->siteGetRequest($path, $subpages, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -616,18 +620,20 @@ class SiteApi
      * Create request for operation 'siteGet'
      *
      * @param  string|null $path (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function siteGetRequest($path = null, string $contentType = self::contentTypes['siteGet'][0])
+    public function siteGetRequest($path = null, $subpages = null, string $contentType = self::contentTypes['siteGet'][0])
     {
 
         if ($path !== null && strlen($path) > 200) {
             throw new \InvalidArgumentException('invalid length for "$path" when calling SiteApi.siteGet, must be smaller than or equal to 200.');
         }
         
+
 
         $resourcePath = '/site';
         $formParams = [];
@@ -641,6 +647,15 @@ class SiteApi
             $path,
             'path', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $subpages,
+            'subpages', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -718,15 +733,16 @@ class SiteApi
      * @param  string $platform platform (required)
      * @param  string|null $path path (optional)
      * @param  string|null $host host (optional)
+     * @param  bool|null $subpages subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteProxySnippet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function siteProxySnippet($platform, $path = null, $host = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
+    public function siteProxySnippet($platform, $path = null, $host = null, $subpages = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
     {
-        list($response) = $this->siteProxySnippetWithHttpInfo($platform, $path, $host, $contentType);
+        list($response) = $this->siteProxySnippetWithHttpInfo($platform, $path, $host, $subpages, $contentType);
         return $response;
     }
 
@@ -738,15 +754,16 @@ class SiteApi
      * @param  string $platform (required)
      * @param  string|null $path (optional)
      * @param  string|null $host (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteProxySnippet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function siteProxySnippetWithHttpInfo($platform, $path = null, $host = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
+    public function siteProxySnippetWithHttpInfo($platform, $path = null, $host = null, $subpages = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
     {
-        $request = $this->siteProxySnippetRequest($platform, $path, $host, $contentType);
+        $request = $this->siteProxySnippetRequest($platform, $path, $host, $subpages, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -839,14 +856,15 @@ class SiteApi
      * @param  string $platform (required)
      * @param  string|null $path (optional)
      * @param  string|null $host (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteProxySnippet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function siteProxySnippetAsync($platform, $path = null, $host = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
+    public function siteProxySnippetAsync($platform, $path = null, $host = null, $subpages = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
     {
-        return $this->siteProxySnippetAsyncWithHttpInfo($platform, $path, $host, $contentType)
+        return $this->siteProxySnippetAsyncWithHttpInfo($platform, $path, $host, $subpages, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -862,15 +880,16 @@ class SiteApi
      * @param  string $platform (required)
      * @param  string|null $path (optional)
      * @param  string|null $host (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteProxySnippet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function siteProxySnippetAsyncWithHttpInfo($platform, $path = null, $host = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
+    public function siteProxySnippetAsyncWithHttpInfo($platform, $path = null, $host = null, $subpages = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
     {
         $returnType = 'object';
-        $request = $this->siteProxySnippetRequest($platform, $path, $host, $contentType);
+        $request = $this->siteProxySnippetRequest($platform, $path, $host, $subpages, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -914,12 +933,13 @@ class SiteApi
      * @param  string $platform (required)
      * @param  string|null $path (optional)
      * @param  string|null $host (optional)
+     * @param  bool|null $subpages (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['siteProxySnippet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function siteProxySnippetRequest($platform, $path = null, $host = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
+    public function siteProxySnippetRequest($platform, $path = null, $host = null, $subpages = null, string $contentType = self::contentTypes['siteProxySnippet'][0])
     {
 
         // verify the required parameter 'platform' is set
@@ -937,6 +957,7 @@ class SiteApi
             throw new \InvalidArgumentException('invalid length for "$host" when calling SiteApi.siteProxySnippet, must be smaller than or equal to 253.');
         }
         
+
 
         $resourcePath = '/site/proxy-snippet';
         $formParams = [];
@@ -968,6 +989,15 @@ class SiteApi
             $host,
             'host', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $subpages,
+            'subpages', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false // required

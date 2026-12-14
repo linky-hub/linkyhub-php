@@ -58,18 +58,28 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPITypes = [
         'level' => 'string',
-        'reveal' => 'bool',
+        'reveal' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionReveal',
         'progress_bar' => 'bool',
+        'progress' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionProgress',
         'intro' => 'string',
         'intro_skip' => 'string',
         'intro_skip_label' => 'string',
         'intro_skip_position' => 'string',
         'intro_duration_ms' => 'int',
         'intro_repeat' => 'string',
+        'intro_style' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionIntroStyle',
         'cursor' => 'string',
         'cursor_emoji' => 'string',
+        'cursor_style' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionCursorStyle',
         'cursor_trail' => 'bool',
-        'color_scheme_toggle' => 'bool'
+        'trail' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionTrail',
+        'effects' => 'bool',
+        'effects_preset' => 'string',
+        'effects_defaults' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionEffectsDefaults',
+        'effects_intensity' => 'float',
+        'effects_speed' => 'float',
+        'color_scheme_toggle' => 'bool',
+        'scheme' => '\LinkyHub\Api\Model\PagesThemeRequestThemeMotionScheme'
     ];
 
     /**
@@ -83,16 +93,26 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
         'level' => null,
         'reveal' => null,
         'progress_bar' => null,
+        'progress' => null,
         'intro' => null,
         'intro_skip' => null,
         'intro_skip_label' => null,
         'intro_skip_position' => null,
         'intro_duration_ms' => null,
         'intro_repeat' => null,
+        'intro_style' => null,
         'cursor' => null,
         'cursor_emoji' => null,
+        'cursor_style' => null,
         'cursor_trail' => null,
-        'color_scheme_toggle' => null
+        'trail' => null,
+        'effects' => null,
+        'effects_preset' => null,
+        'effects_defaults' => null,
+        'effects_intensity' => null,
+        'effects_speed' => null,
+        'color_scheme_toggle' => null,
+        'scheme' => null
     ];
 
     /**
@@ -104,16 +124,26 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
         'level' => false,
         'reveal' => false,
         'progress_bar' => false,
+        'progress' => false,
         'intro' => false,
         'intro_skip' => false,
         'intro_skip_label' => false,
         'intro_skip_position' => false,
         'intro_duration_ms' => false,
         'intro_repeat' => false,
+        'intro_style' => false,
         'cursor' => false,
         'cursor_emoji' => false,
+        'cursor_style' => false,
         'cursor_trail' => false,
-        'color_scheme_toggle' => false
+        'trail' => false,
+        'effects' => false,
+        'effects_preset' => false,
+        'effects_defaults' => false,
+        'effects_intensity' => false,
+        'effects_speed' => false,
+        'color_scheme_toggle' => false,
+        'scheme' => false
     ];
 
     /**
@@ -205,16 +235,26 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
         'level' => 'level',
         'reveal' => 'reveal',
         'progress_bar' => 'progressBar',
+        'progress' => 'progress',
         'intro' => 'intro',
         'intro_skip' => 'introSkip',
         'intro_skip_label' => 'introSkipLabel',
         'intro_skip_position' => 'introSkipPosition',
         'intro_duration_ms' => 'introDurationMs',
         'intro_repeat' => 'introRepeat',
+        'intro_style' => 'introStyle',
         'cursor' => 'cursor',
         'cursor_emoji' => 'cursorEmoji',
+        'cursor_style' => 'cursorStyle',
         'cursor_trail' => 'cursorTrail',
-        'color_scheme_toggle' => 'colorSchemeToggle'
+        'trail' => 'trail',
+        'effects' => 'effects',
+        'effects_preset' => 'effectsPreset',
+        'effects_defaults' => 'effectsDefaults',
+        'effects_intensity' => 'effectsIntensity',
+        'effects_speed' => 'effectsSpeed',
+        'color_scheme_toggle' => 'colorSchemeToggle',
+        'scheme' => 'scheme'
     ];
 
     /**
@@ -226,16 +266,26 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
         'level' => 'setLevel',
         'reveal' => 'setReveal',
         'progress_bar' => 'setProgressBar',
+        'progress' => 'setProgress',
         'intro' => 'setIntro',
         'intro_skip' => 'setIntroSkip',
         'intro_skip_label' => 'setIntroSkipLabel',
         'intro_skip_position' => 'setIntroSkipPosition',
         'intro_duration_ms' => 'setIntroDurationMs',
         'intro_repeat' => 'setIntroRepeat',
+        'intro_style' => 'setIntroStyle',
         'cursor' => 'setCursor',
         'cursor_emoji' => 'setCursorEmoji',
+        'cursor_style' => 'setCursorStyle',
         'cursor_trail' => 'setCursorTrail',
-        'color_scheme_toggle' => 'setColorSchemeToggle'
+        'trail' => 'setTrail',
+        'effects' => 'setEffects',
+        'effects_preset' => 'setEffectsPreset',
+        'effects_defaults' => 'setEffectsDefaults',
+        'effects_intensity' => 'setEffectsIntensity',
+        'effects_speed' => 'setEffectsSpeed',
+        'color_scheme_toggle' => 'setColorSchemeToggle',
+        'scheme' => 'setScheme'
     ];
 
     /**
@@ -247,16 +297,26 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
         'level' => 'getLevel',
         'reveal' => 'getReveal',
         'progress_bar' => 'getProgressBar',
+        'progress' => 'getProgress',
         'intro' => 'getIntro',
         'intro_skip' => 'getIntroSkip',
         'intro_skip_label' => 'getIntroSkipLabel',
         'intro_skip_position' => 'getIntroSkipPosition',
         'intro_duration_ms' => 'getIntroDurationMs',
         'intro_repeat' => 'getIntroRepeat',
+        'intro_style' => 'getIntroStyle',
         'cursor' => 'getCursor',
         'cursor_emoji' => 'getCursorEmoji',
+        'cursor_style' => 'getCursorStyle',
         'cursor_trail' => 'getCursorTrail',
-        'color_scheme_toggle' => 'getColorSchemeToggle'
+        'trail' => 'getTrail',
+        'effects' => 'getEffects',
+        'effects_preset' => 'getEffectsPreset',
+        'effects_defaults' => 'getEffectsDefaults',
+        'effects_intensity' => 'getEffectsIntensity',
+        'effects_speed' => 'getEffectsSpeed',
+        'color_scheme_toggle' => 'getColorSchemeToggle',
+        'scheme' => 'getScheme'
     ];
 
     /**
@@ -319,6 +379,11 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     public const CURSOR_RING = 'ring';
     public const CURSOR_GLOW = 'glow';
     public const CURSOR_EMOJI = 'emoji';
+    public const EFFECTS_PRESET_NONE = 'none';
+    public const EFFECTS_PRESET_PLAYFUL = 'playful';
+    public const EFFECTS_PRESET_PREMIUM = 'premium';
+    public const EFFECTS_PRESET_NEON = 'neon';
+    public const EFFECTS_PRESET_CALM = 'calm';
 
     /**
      * Gets allowable values of the enum
@@ -406,6 +471,22 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getEffectsPresetAllowableValues()
+    {
+        return [
+            self::EFFECTS_PRESET_NONE,
+            self::EFFECTS_PRESET_PLAYFUL,
+            self::EFFECTS_PRESET_PREMIUM,
+            self::EFFECTS_PRESET_NEON,
+            self::EFFECTS_PRESET_CALM,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -423,16 +504,26 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('level', $data ?? [], null);
         $this->setIfExists('reveal', $data ?? [], null);
         $this->setIfExists('progress_bar', $data ?? [], null);
+        $this->setIfExists('progress', $data ?? [], null);
         $this->setIfExists('intro', $data ?? [], null);
         $this->setIfExists('intro_skip', $data ?? [], null);
         $this->setIfExists('intro_skip_label', $data ?? [], null);
         $this->setIfExists('intro_skip_position', $data ?? [], null);
         $this->setIfExists('intro_duration_ms', $data ?? [], null);
         $this->setIfExists('intro_repeat', $data ?? [], null);
+        $this->setIfExists('intro_style', $data ?? [], null);
         $this->setIfExists('cursor', $data ?? [], null);
         $this->setIfExists('cursor_emoji', $data ?? [], null);
+        $this->setIfExists('cursor_style', $data ?? [], null);
         $this->setIfExists('cursor_trail', $data ?? [], null);
+        $this->setIfExists('trail', $data ?? [], null);
+        $this->setIfExists('effects', $data ?? [], null);
+        $this->setIfExists('effects_preset', $data ?? [], null);
+        $this->setIfExists('effects_defaults', $data ?? [], null);
+        $this->setIfExists('effects_intensity', $data ?? [], null);
+        $this->setIfExists('effects_speed', $data ?? [], null);
         $this->setIfExists('color_scheme_toggle', $data ?? [], null);
+        $this->setIfExists('scheme', $data ?? [], null);
     }
 
     /**
@@ -536,6 +627,31 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
             $invalidProperties[] = "invalid value for 'cursor_emoji', the character length must be smaller than or equal to 16.";
         }
 
+        $allowedValues = $this->getEffectsPresetAllowableValues();
+        if (!is_null($this->container['effects_preset']) && !in_array($this->container['effects_preset'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'effects_preset', must be one of '%s'",
+                $this->container['effects_preset'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['effects_intensity']) && ($this->container['effects_intensity'] > 2)) {
+            $invalidProperties[] = "invalid value for 'effects_intensity', must be smaller than or equal to 2.";
+        }
+
+        if (!is_null($this->container['effects_intensity']) && ($this->container['effects_intensity'] < 0)) {
+            $invalidProperties[] = "invalid value for 'effects_intensity', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['effects_speed']) && ($this->container['effects_speed'] > 3)) {
+            $invalidProperties[] = "invalid value for 'effects_speed', must be smaller than or equal to 3.";
+        }
+
+        if (!is_null($this->container['effects_speed']) && ($this->container['effects_speed'] < 0.25)) {
+            $invalidProperties[] = "invalid value for 'effects_speed', must be bigger than or equal to 0.25.";
+        }
+
         return $invalidProperties;
     }
 
@@ -591,7 +707,7 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets reveal
      *
-     * @return bool|null
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionReveal|null
      */
     public function getReveal()
     {
@@ -601,7 +717,7 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets reveal
      *
-     * @param bool|null $reveal Blocks fade in as they scroll into view.
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionReveal|null $reveal reveal
      *
      * @return self
      */
@@ -638,6 +754,33 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable progress_bar cannot be null');
         }
         $this->container['progress_bar'] = $progress_bar;
+
+        return $this;
+    }
+
+    /**
+     * Gets progress
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionProgress|null
+     */
+    public function getProgress()
+    {
+        return $this->container['progress'];
+    }
+
+    /**
+     * Sets progress
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionProgress|null $progress progress
+     *
+     * @return self
+     */
+    public function setProgress($progress)
+    {
+        if (is_null($progress)) {
+            throw new \InvalidArgumentException('non-nullable progress cannot be null');
+        }
+        $this->container['progress'] = $progress;
 
         return $this;
     }
@@ -860,6 +1003,33 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets intro_style
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionIntroStyle|null
+     */
+    public function getIntroStyle()
+    {
+        return $this->container['intro_style'];
+    }
+
+    /**
+     * Sets intro_style
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionIntroStyle|null $intro_style intro_style
+     *
+     * @return self
+     */
+    public function setIntroStyle($intro_style)
+    {
+        if (is_null($intro_style)) {
+            throw new \InvalidArgumentException('non-nullable intro_style cannot be null');
+        }
+        $this->container['intro_style'] = $intro_style;
+
+        return $this;
+    }
+
+    /**
      * Gets cursor
      *
      * @return string|null
@@ -928,6 +1098,33 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets cursor_style
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionCursorStyle|null
+     */
+    public function getCursorStyle()
+    {
+        return $this->container['cursor_style'];
+    }
+
+    /**
+     * Sets cursor_style
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionCursorStyle|null $cursor_style cursor_style
+     *
+     * @return self
+     */
+    public function setCursorStyle($cursor_style)
+    {
+        if (is_null($cursor_style)) {
+            throw new \InvalidArgumentException('non-nullable cursor_style cannot be null');
+        }
+        $this->container['cursor_style'] = $cursor_style;
+
+        return $this;
+    }
+
+    /**
      * Gets cursor_trail
      *
      * @return bool|null
@@ -955,6 +1152,194 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets trail
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionTrail|null
+     */
+    public function getTrail()
+    {
+        return $this->container['trail'];
+    }
+
+    /**
+     * Sets trail
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionTrail|null $trail trail
+     *
+     * @return self
+     */
+    public function setTrail($trail)
+    {
+        if (is_null($trail)) {
+            throw new \InvalidArgumentException('non-nullable trail cannot be null');
+        }
+        $this->container['trail'] = $trail;
+
+        return $this;
+    }
+
+    /**
+     * Gets effects
+     *
+     * @return bool|null
+     */
+    public function getEffects()
+    {
+        return $this->container['effects'];
+    }
+
+    /**
+     * Sets effects
+     *
+     * @param bool|null $effects Global switch for effects (page defaults and every block style.effects); false turns them all off.
+     *
+     * @return self
+     */
+    public function setEffects($effects)
+    {
+        if (is_null($effects)) {
+            throw new \InvalidArgumentException('non-nullable effects cannot be null');
+        }
+        $this->container['effects'] = $effects;
+
+        return $this;
+    }
+
+    /**
+     * Gets effects_preset
+     *
+     * @return string|null
+     */
+    public function getEffectsPreset()
+    {
+        return $this->container['effects_preset'];
+    }
+
+    /**
+     * Sets effects_preset
+     *
+     * @param string|null $effects_preset A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+     *
+     * @return self
+     */
+    public function setEffectsPreset($effects_preset)
+    {
+        if (is_null($effects_preset)) {
+            throw new \InvalidArgumentException('non-nullable effects_preset cannot be null');
+        }
+        $allowedValues = $this->getEffectsPresetAllowableValues();
+        if (!in_array($effects_preset, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'effects_preset', must be one of '%s'",
+                    $effects_preset,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['effects_preset'] = $effects_preset;
+
+        return $this;
+    }
+
+    /**
+     * Gets effects_defaults
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionEffectsDefaults|null
+     */
+    public function getEffectsDefaults()
+    {
+        return $this->container['effects_defaults'];
+    }
+
+    /**
+     * Sets effects_defaults
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionEffectsDefaults|null $effects_defaults effects_defaults
+     *
+     * @return self
+     */
+    public function setEffectsDefaults($effects_defaults)
+    {
+        if (is_null($effects_defaults)) {
+            throw new \InvalidArgumentException('non-nullable effects_defaults cannot be null');
+        }
+        $this->container['effects_defaults'] = $effects_defaults;
+
+        return $this;
+    }
+
+    /**
+     * Gets effects_intensity
+     *
+     * @return float|null
+     */
+    public function getEffectsIntensity()
+    {
+        return $this->container['effects_intensity'];
+    }
+
+    /**
+     * Sets effects_intensity
+     *
+     * @param float|null $effects_intensity Multiplies every effect's intensity; 0 turns them off.
+     *
+     * @return self
+     */
+    public function setEffectsIntensity($effects_intensity)
+    {
+        if (is_null($effects_intensity)) {
+            throw new \InvalidArgumentException('non-nullable effects_intensity cannot be null');
+        }
+
+        if (($effects_intensity > 2)) {
+            throw new \InvalidArgumentException('invalid value for $effects_intensity when calling PagesThemeRequestThemeMotion., must be smaller than or equal to 2.');
+        }
+        if (($effects_intensity < 0)) {
+            throw new \InvalidArgumentException('invalid value for $effects_intensity when calling PagesThemeRequestThemeMotion., must be bigger than or equal to 0.');
+        }
+
+        $this->container['effects_intensity'] = $effects_intensity;
+
+        return $this;
+    }
+
+    /**
+     * Gets effects_speed
+     *
+     * @return float|null
+     */
+    public function getEffectsSpeed()
+    {
+        return $this->container['effects_speed'];
+    }
+
+    /**
+     * Sets effects_speed
+     *
+     * @param float|null $effects_speed Speeds every effect up (2 = twice as fast) or down (0.5 = half speed).
+     *
+     * @return self
+     */
+    public function setEffectsSpeed($effects_speed)
+    {
+        if (is_null($effects_speed)) {
+            throw new \InvalidArgumentException('non-nullable effects_speed cannot be null');
+        }
+
+        if (($effects_speed > 3)) {
+            throw new \InvalidArgumentException('invalid value for $effects_speed when calling PagesThemeRequestThemeMotion., must be smaller than or equal to 3.');
+        }
+        if (($effects_speed < 0.25)) {
+            throw new \InvalidArgumentException('invalid value for $effects_speed when calling PagesThemeRequestThemeMotion., must be bigger than or equal to 0.25.');
+        }
+
+        $this->container['effects_speed'] = $effects_speed;
+
+        return $this;
+    }
+
+    /**
      * Gets color_scheme_toggle
      *
      * @return bool|null
@@ -967,7 +1352,7 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets color_scheme_toggle
      *
-     * @param bool|null $color_scheme_toggle Shows a light/dark switch that sets data-lh-scheme on the page.
+     * @param bool|null $color_scheme_toggle Legacy: same as scheme.toggle.enabled.
      *
      * @return self
      */
@@ -977,6 +1362,33 @@ class PagesThemeRequestThemeMotion implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable color_scheme_toggle cannot be null');
         }
         $this->container['color_scheme_toggle'] = $color_scheme_toggle;
+
+        return $this;
+    }
+
+    /**
+     * Gets scheme
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeMotionScheme|null
+     */
+    public function getScheme()
+    {
+        return $this->container['scheme'];
+    }
+
+    /**
+     * Sets scheme
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeMotionScheme|null $scheme scheme
+     *
+     * @return self
+     */
+    public function setScheme($scheme)
+    {
+        if (is_null($scheme)) {
+            throw new \InvalidArgumentException('non-nullable scheme cannot be null');
+        }
+        $this->container['scheme'] = $scheme;
 
         return $this;
     }

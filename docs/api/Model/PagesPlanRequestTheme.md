@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**background_color** | **string** |  |
-**text_color** | **string** |  |
-**button_color** | **string** |  |
-**accent_color** | **string** |  |
-**secondary_color** | **string** |  |
+**background_color** | **string** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. |
+**text_color** | **string** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. |
+**button_color** | **string** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. |
+**accent_color** | **string** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. |
+**secondary_color** | **string** | Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. |
 **font_family** | **string** |  |
 **font_source** | **string** |  |
 **typography** | [**\LinkyHub\Api\Model\PagesThemeRequestThemeTypography**](PagesThemeRequestThemeTypography.md) |  | [optional]

@@ -86,6 +86,9 @@ class DraftsApi
         'draftsPublish' => [
             'application/json',
         ],
+        'draftsRevokePreviews' => [
+            'application/json',
+        ],
         'draftsSave' => [
             'application/json',
         ],
@@ -1319,6 +1322,318 @@ class DraftsApi
                 $httpBody = $drafts_publish_request;
             }
         } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation draftsRevokePreviews
+     *
+     * Revokes every preview link issued so far for this page; links made afterwards work as usual.
+     *
+     * @param  string $page_id page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['draftsRevokePreviews'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function draftsRevokePreviews($page_id, $idempotency_key = null, string $contentType = self::contentTypes['draftsRevokePreviews'][0])
+    {
+        list($response) = $this->draftsRevokePreviewsWithHttpInfo($page_id, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation draftsRevokePreviewsWithHttpInfo
+     *
+     * Revokes every preview link issued so far for this page; links made afterwards work as usual.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['draftsRevokePreviews'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function draftsRevokePreviewsWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['draftsRevokePreviews'][0])
+    {
+        $request = $this->draftsRevokePreviewsRequest($page_id, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation draftsRevokePreviewsAsync
+     *
+     * Revokes every preview link issued so far for this page; links made afterwards work as usual.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['draftsRevokePreviews'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function draftsRevokePreviewsAsync($page_id, $idempotency_key = null, string $contentType = self::contentTypes['draftsRevokePreviews'][0])
+    {
+        return $this->draftsRevokePreviewsAsyncWithHttpInfo($page_id, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation draftsRevokePreviewsAsyncWithHttpInfo
+     *
+     * Revokes every preview link issued so far for this page; links made afterwards work as usual.
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['draftsRevokePreviews'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function draftsRevokePreviewsAsyncWithHttpInfo($page_id, $idempotency_key = null, string $contentType = self::contentTypes['draftsRevokePreviews'][0])
+    {
+        $returnType = 'object';
+        $request = $this->draftsRevokePreviewsRequest($page_id, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'draftsRevokePreviews'
+     *
+     * @param  string $page_id (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['draftsRevokePreviews'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function draftsRevokePreviewsRequest($page_id, $idempotency_key = null, string $contentType = self::contentTypes['draftsRevokePreviews'][0])
+    {
+
+        // verify the required parameter 'page_id' is set
+        if ($page_id === null || (is_array($page_id) && count($page_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_id when calling draftsRevokePreviews'
+            );
+        }
+        if (strlen($page_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling DraftsApi.draftsRevokePreviews, must be smaller than or equal to 64.');
+        }
+        if (strlen($page_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$page_id" when calling DraftsApi.draftsRevokePreviews, must be bigger than or equal to 1.');
+        }
+        
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DraftsApi.draftsRevokePreviews, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling DraftsApi.draftsRevokePreviews, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/pages/{pageId}/draft/preview/revoke';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($page_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'pageId' . '}',
+                ObjectSerializer::toPathValue($page_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

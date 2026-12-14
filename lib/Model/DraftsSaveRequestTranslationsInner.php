@@ -58,7 +58,7 @@ class DraftsSaveRequestTranslationsInner implements ModelInterface, ArrayAccess,
       */
     protected static $openAPITypes = [
         'locale' => 'string',
-        'profile_overrides' => '\LinkyHub\Api\Model\TranslationsSaveRequestProfileOverrides',
+        'profile_overrides' => '\LinkyHub\Api\Model\DraftsSaveRequestTranslationsInnerProfileOverrides',
         'seo_title' => 'string',
         'seo_description' => 'string',
         'is_published' => 'bool'
@@ -373,7 +373,7 @@ class DraftsSaveRequestTranslationsInner implements ModelInterface, ArrayAccess,
     /**
      * Gets profile_overrides
      *
-     * @return \LinkyHub\Api\Model\TranslationsSaveRequestProfileOverrides|null
+     * @return \LinkyHub\Api\Model\DraftsSaveRequestTranslationsInnerProfileOverrides|null
      */
     public function getProfileOverrides()
     {
@@ -383,7 +383,7 @@ class DraftsSaveRequestTranslationsInner implements ModelInterface, ArrayAccess,
     /**
      * Sets profile_overrides
      *
-     * @param \LinkyHub\Api\Model\TranslationsSaveRequestProfileOverrides|null $profile_overrides profile_overrides
+     * @param \LinkyHub\Api\Model\DraftsSaveRequestTranslationsInnerProfileOverrides|null $profile_overrides profile_overrides
      *
      * @return self
      */

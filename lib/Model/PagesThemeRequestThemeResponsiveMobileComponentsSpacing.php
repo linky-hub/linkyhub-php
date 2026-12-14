@@ -62,7 +62,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         'card_padding' => 'int',
         'inner_gap' => 'int',
         'max_width' => 'int',
-        'align' => 'string'
+        'align' => 'string',
+        'page_padding_x' => 'int',
+        'page_padding_top' => 'int',
+        'page_padding_bottom' => 'int',
+        'content_align_v' => 'string',
+        'bottom_zone_gap' => 'int',
+        'bottom_zone_item_gap' => 'int',
+        'corner_inset' => 'int',
+        'corner_gap' => 'int',
+        'corner_anchor' => 'string'
     ];
 
     /**
@@ -78,7 +87,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         'card_padding' => null,
         'inner_gap' => null,
         'max_width' => null,
-        'align' => null
+        'align' => null,
+        'page_padding_x' => null,
+        'page_padding_top' => null,
+        'page_padding_bottom' => null,
+        'content_align_v' => null,
+        'bottom_zone_gap' => null,
+        'bottom_zone_item_gap' => null,
+        'corner_inset' => null,
+        'corner_gap' => null,
+        'corner_anchor' => null
     ];
 
     /**
@@ -92,7 +110,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         'card_padding' => false,
         'inner_gap' => false,
         'max_width' => false,
-        'align' => false
+        'align' => false,
+        'page_padding_x' => false,
+        'page_padding_top' => false,
+        'page_padding_bottom' => false,
+        'content_align_v' => false,
+        'bottom_zone_gap' => false,
+        'bottom_zone_item_gap' => false,
+        'corner_inset' => false,
+        'corner_gap' => false,
+        'corner_anchor' => false
     ];
 
     /**
@@ -186,7 +213,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         'card_padding' => 'cardPadding',
         'inner_gap' => 'innerGap',
         'max_width' => 'maxWidth',
-        'align' => 'align'
+        'align' => 'align',
+        'page_padding_x' => 'pagePaddingX',
+        'page_padding_top' => 'pagePaddingTop',
+        'page_padding_bottom' => 'pagePaddingBottom',
+        'content_align_v' => 'contentAlignV',
+        'bottom_zone_gap' => 'bottomZoneGap',
+        'bottom_zone_item_gap' => 'bottomZoneItemGap',
+        'corner_inset' => 'cornerInset',
+        'corner_gap' => 'cornerGap',
+        'corner_anchor' => 'cornerAnchor'
     ];
 
     /**
@@ -200,7 +236,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         'card_padding' => 'setCardPadding',
         'inner_gap' => 'setInnerGap',
         'max_width' => 'setMaxWidth',
-        'align' => 'setAlign'
+        'align' => 'setAlign',
+        'page_padding_x' => 'setPagePaddingX',
+        'page_padding_top' => 'setPagePaddingTop',
+        'page_padding_bottom' => 'setPagePaddingBottom',
+        'content_align_v' => 'setContentAlignV',
+        'bottom_zone_gap' => 'setBottomZoneGap',
+        'bottom_zone_item_gap' => 'setBottomZoneItemGap',
+        'corner_inset' => 'setCornerInset',
+        'corner_gap' => 'setCornerGap',
+        'corner_anchor' => 'setCornerAnchor'
     ];
 
     /**
@@ -214,7 +259,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         'card_padding' => 'getCardPadding',
         'inner_gap' => 'getInnerGap',
         'max_width' => 'getMaxWidth',
-        'align' => 'getAlign'
+        'align' => 'getAlign',
+        'page_padding_x' => 'getPagePaddingX',
+        'page_padding_top' => 'getPagePaddingTop',
+        'page_padding_bottom' => 'getPagePaddingBottom',
+        'content_align_v' => 'getContentAlignV',
+        'bottom_zone_gap' => 'getBottomZoneGap',
+        'bottom_zone_item_gap' => 'getBottomZoneItemGap',
+        'corner_inset' => 'getCornerInset',
+        'corner_gap' => 'getCornerGap',
+        'corner_anchor' => 'getCornerAnchor'
     ];
 
     /**
@@ -261,6 +315,10 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
     public const ALIGN_LEFT = 'left';
     public const ALIGN_CENTER = 'center';
     public const ALIGN_RIGHT = 'right';
+    public const CONTENT_ALIGN_V_TOP = 'top';
+    public const CONTENT_ALIGN_V_CENTER = 'center';
+    public const CORNER_ANCHOR_VIEWPORT = 'viewport';
+    public const CORNER_ANCHOR_COLUMN = 'column';
 
     /**
      * Gets allowable values of the enum
@@ -273,6 +331,32 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
             self::ALIGN_LEFT,
             self::ALIGN_CENTER,
             self::ALIGN_RIGHT,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getContentAlignVAllowableValues()
+    {
+        return [
+            self::CONTENT_ALIGN_V_TOP,
+            self::CONTENT_ALIGN_V_CENTER,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCornerAnchorAllowableValues()
+    {
+        return [
+            self::CORNER_ANCHOR_VIEWPORT,
+            self::CORNER_ANCHOR_COLUMN,
         ];
     }
 
@@ -297,6 +381,15 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
         $this->setIfExists('inner_gap', $data ?? [], null);
         $this->setIfExists('max_width', $data ?? [], null);
         $this->setIfExists('align', $data ?? [], null);
+        $this->setIfExists('page_padding_x', $data ?? [], null);
+        $this->setIfExists('page_padding_top', $data ?? [], null);
+        $this->setIfExists('page_padding_bottom', $data ?? [], null);
+        $this->setIfExists('content_align_v', $data ?? [], null);
+        $this->setIfExists('bottom_zone_gap', $data ?? [], null);
+        $this->setIfExists('bottom_zone_item_gap', $data ?? [], null);
+        $this->setIfExists('corner_inset', $data ?? [], null);
+        $this->setIfExists('corner_gap', $data ?? [], null);
+        $this->setIfExists('corner_anchor', $data ?? [], null);
     }
 
     /**
@@ -375,6 +468,80 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
             );
         }
 
+        if (!is_null($this->container['page_padding_x']) && ($this->container['page_padding_x'] > 64)) {
+            $invalidProperties[] = "invalid value for 'page_padding_x', must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['page_padding_x']) && ($this->container['page_padding_x'] < 0)) {
+            $invalidProperties[] = "invalid value for 'page_padding_x', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['page_padding_top']) && ($this->container['page_padding_top'] > 200)) {
+            $invalidProperties[] = "invalid value for 'page_padding_top', must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['page_padding_top']) && ($this->container['page_padding_top'] < 0)) {
+            $invalidProperties[] = "invalid value for 'page_padding_top', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['page_padding_bottom']) && ($this->container['page_padding_bottom'] > 200)) {
+            $invalidProperties[] = "invalid value for 'page_padding_bottom', must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['page_padding_bottom']) && ($this->container['page_padding_bottom'] < 0)) {
+            $invalidProperties[] = "invalid value for 'page_padding_bottom', must be bigger than or equal to 0.";
+        }
+
+        $allowedValues = $this->getContentAlignVAllowableValues();
+        if (!is_null($this->container['content_align_v']) && !in_array($this->container['content_align_v'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'content_align_v', must be one of '%s'",
+                $this->container['content_align_v'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['bottom_zone_gap']) && ($this->container['bottom_zone_gap'] > 160)) {
+            $invalidProperties[] = "invalid value for 'bottom_zone_gap', must be smaller than or equal to 160.";
+        }
+
+        if (!is_null($this->container['bottom_zone_gap']) && ($this->container['bottom_zone_gap'] < 0)) {
+            $invalidProperties[] = "invalid value for 'bottom_zone_gap', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['bottom_zone_item_gap']) && ($this->container['bottom_zone_item_gap'] > 48)) {
+            $invalidProperties[] = "invalid value for 'bottom_zone_item_gap', must be smaller than or equal to 48.";
+        }
+
+        if (!is_null($this->container['bottom_zone_item_gap']) && ($this->container['bottom_zone_item_gap'] < 0)) {
+            $invalidProperties[] = "invalid value for 'bottom_zone_item_gap', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['corner_inset']) && ($this->container['corner_inset'] > 48)) {
+            $invalidProperties[] = "invalid value for 'corner_inset', must be smaller than or equal to 48.";
+        }
+
+        if (!is_null($this->container['corner_inset']) && ($this->container['corner_inset'] < 0)) {
+            $invalidProperties[] = "invalid value for 'corner_inset', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['corner_gap']) && ($this->container['corner_gap'] > 24)) {
+            $invalidProperties[] = "invalid value for 'corner_gap', must be smaller than or equal to 24.";
+        }
+
+        if (!is_null($this->container['corner_gap']) && ($this->container['corner_gap'] < 0)) {
+            $invalidProperties[] = "invalid value for 'corner_gap', must be bigger than or equal to 0.";
+        }
+
+        $allowedValues = $this->getCornerAnchorAllowableValues();
+        if (!is_null($this->container['corner_anchor']) && !in_array($this->container['corner_anchor'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'corner_anchor', must be one of '%s'",
+                $this->container['corner_anchor'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -403,7 +570,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
     /**
      * Sets block_gap
      *
-     * @param int|null $block_gap Gap between blocks (px)
+     * @param int|null $block_gap Gap between blocks (px, 0 to 96)
      *
      * @return self
      */
@@ -438,7 +605,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
     /**
      * Sets section_padding
      *
-     * @param int|null $section_padding Section padding (px)
+     * @param int|null $section_padding Section padding (px, 0 to 128)
      *
      * @return self
      */
@@ -473,7 +640,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
     /**
      * Sets card_padding
      *
-     * @param int|null $card_padding Card padding (px)
+     * @param int|null $card_padding Card padding (px, 0 to 64)
      *
      * @return self
      */
@@ -508,7 +675,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
     /**
      * Sets inner_gap
      *
-     * @param int|null $inner_gap Gap inside blocks (px)
+     * @param int|null $inner_gap Gap inside blocks (px, 0 to 48)
      *
      * @return self
      */
@@ -543,7 +710,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
     /**
      * Sets max_width
      *
-     * @param int|null $max_width Content max width (px)
+     * @param int|null $max_width Content max width (px, 320 to 1600)
      *
      * @return self
      */
@@ -598,6 +765,325 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing implements ModelIn
             );
         }
         $this->container['align'] = $align;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_padding_x
+     *
+     * @return int|null
+     */
+    public function getPagePaddingX()
+    {
+        return $this->container['page_padding_x'];
+    }
+
+    /**
+     * Sets page_padding_x
+     *
+     * @param int|null $page_padding_x Page side padding (px, 0 to 64)
+     *
+     * @return self
+     */
+    public function setPagePaddingX($page_padding_x)
+    {
+        if (is_null($page_padding_x)) {
+            throw new \InvalidArgumentException('non-nullable page_padding_x cannot be null');
+        }
+
+        if (($page_padding_x > 64)) {
+            throw new \InvalidArgumentException('invalid value for $page_padding_x when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 64.');
+        }
+        if (($page_padding_x < 0)) {
+            throw new \InvalidArgumentException('invalid value for $page_padding_x when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['page_padding_x'] = $page_padding_x;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_padding_top
+     *
+     * @return int|null
+     */
+    public function getPagePaddingTop()
+    {
+        return $this->container['page_padding_top'];
+    }
+
+    /**
+     * Sets page_padding_top
+     *
+     * @param int|null $page_padding_top Page top padding (px, 0 to 200)
+     *
+     * @return self
+     */
+    public function setPagePaddingTop($page_padding_top)
+    {
+        if (is_null($page_padding_top)) {
+            throw new \InvalidArgumentException('non-nullable page_padding_top cannot be null');
+        }
+
+        if (($page_padding_top > 200)) {
+            throw new \InvalidArgumentException('invalid value for $page_padding_top when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 200.');
+        }
+        if (($page_padding_top < 0)) {
+            throw new \InvalidArgumentException('invalid value for $page_padding_top when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['page_padding_top'] = $page_padding_top;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_padding_bottom
+     *
+     * @return int|null
+     */
+    public function getPagePaddingBottom()
+    {
+        return $this->container['page_padding_bottom'];
+    }
+
+    /**
+     * Sets page_padding_bottom
+     *
+     * @param int|null $page_padding_bottom Page bottom padding (px, 0 to 200)
+     *
+     * @return self
+     */
+    public function setPagePaddingBottom($page_padding_bottom)
+    {
+        if (is_null($page_padding_bottom)) {
+            throw new \InvalidArgumentException('non-nullable page_padding_bottom cannot be null');
+        }
+
+        if (($page_padding_bottom > 200)) {
+            throw new \InvalidArgumentException('invalid value for $page_padding_bottom when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 200.');
+        }
+        if (($page_padding_bottom < 0)) {
+            throw new \InvalidArgumentException('invalid value for $page_padding_bottom when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['page_padding_bottom'] = $page_padding_bottom;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_align_v
+     *
+     * @return string|null
+     */
+    public function getContentAlignV()
+    {
+        return $this->container['content_align_v'];
+    }
+
+    /**
+     * Sets content_align_v
+     *
+     * @param string|null $content_align_v Short pages sit
+     *
+     * @return self
+     */
+    public function setContentAlignV($content_align_v)
+    {
+        if (is_null($content_align_v)) {
+            throw new \InvalidArgumentException('non-nullable content_align_v cannot be null');
+        }
+        $allowedValues = $this->getContentAlignVAllowableValues();
+        if (!in_array($content_align_v, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'content_align_v', must be one of '%s'",
+                    $content_align_v,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['content_align_v'] = $content_align_v;
+
+        return $this;
+    }
+
+    /**
+     * Gets bottom_zone_gap
+     *
+     * @return int|null
+     */
+    public function getBottomZoneGap()
+    {
+        return $this->container['bottom_zone_gap'];
+    }
+
+    /**
+     * Sets bottom_zone_gap
+     *
+     * @param int|null $bottom_zone_gap Space above the bottom blocks (px, 0 to 160)
+     *
+     * @return self
+     */
+    public function setBottomZoneGap($bottom_zone_gap)
+    {
+        if (is_null($bottom_zone_gap)) {
+            throw new \InvalidArgumentException('non-nullable bottom_zone_gap cannot be null');
+        }
+
+        if (($bottom_zone_gap > 160)) {
+            throw new \InvalidArgumentException('invalid value for $bottom_zone_gap when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 160.');
+        }
+        if (($bottom_zone_gap < 0)) {
+            throw new \InvalidArgumentException('invalid value for $bottom_zone_gap when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['bottom_zone_gap'] = $bottom_zone_gap;
+
+        return $this;
+    }
+
+    /**
+     * Gets bottom_zone_item_gap
+     *
+     * @return int|null
+     */
+    public function getBottomZoneItemGap()
+    {
+        return $this->container['bottom_zone_item_gap'];
+    }
+
+    /**
+     * Sets bottom_zone_item_gap
+     *
+     * @param int|null $bottom_zone_item_gap Gap between the bottom blocks (px, 0 to 48)
+     *
+     * @return self
+     */
+    public function setBottomZoneItemGap($bottom_zone_item_gap)
+    {
+        if (is_null($bottom_zone_item_gap)) {
+            throw new \InvalidArgumentException('non-nullable bottom_zone_item_gap cannot be null');
+        }
+
+        if (($bottom_zone_item_gap > 48)) {
+            throw new \InvalidArgumentException('invalid value for $bottom_zone_item_gap when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 48.');
+        }
+        if (($bottom_zone_item_gap < 0)) {
+            throw new \InvalidArgumentException('invalid value for $bottom_zone_item_gap when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['bottom_zone_item_gap'] = $bottom_zone_item_gap;
+
+        return $this;
+    }
+
+    /**
+     * Gets corner_inset
+     *
+     * @return int|null
+     */
+    public function getCornerInset()
+    {
+        return $this->container['corner_inset'];
+    }
+
+    /**
+     * Sets corner_inset
+     *
+     * @param int|null $corner_inset Corner blocks: distance from the edge (px, 0 to 48)
+     *
+     * @return self
+     */
+    public function setCornerInset($corner_inset)
+    {
+        if (is_null($corner_inset)) {
+            throw new \InvalidArgumentException('non-nullable corner_inset cannot be null');
+        }
+
+        if (($corner_inset > 48)) {
+            throw new \InvalidArgumentException('invalid value for $corner_inset when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 48.');
+        }
+        if (($corner_inset < 0)) {
+            throw new \InvalidArgumentException('invalid value for $corner_inset when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['corner_inset'] = $corner_inset;
+
+        return $this;
+    }
+
+    /**
+     * Gets corner_gap
+     *
+     * @return int|null
+     */
+    public function getCornerGap()
+    {
+        return $this->container['corner_gap'];
+    }
+
+    /**
+     * Sets corner_gap
+     *
+     * @param int|null $corner_gap Corner blocks: gap between them (px, 0 to 24)
+     *
+     * @return self
+     */
+    public function setCornerGap($corner_gap)
+    {
+        if (is_null($corner_gap)) {
+            throw new \InvalidArgumentException('non-nullable corner_gap cannot be null');
+        }
+
+        if (($corner_gap > 24)) {
+            throw new \InvalidArgumentException('invalid value for $corner_gap when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be smaller than or equal to 24.');
+        }
+        if (($corner_gap < 0)) {
+            throw new \InvalidArgumentException('invalid value for $corner_gap when calling PagesThemeRequestThemeResponsiveMobileComponentsSpacing., must be bigger than or equal to 0.');
+        }
+
+        $this->container['corner_gap'] = $corner_gap;
+
+        return $this;
+    }
+
+    /**
+     * Gets corner_anchor
+     *
+     * @return string|null
+     */
+    public function getCornerAnchor()
+    {
+        return $this->container['corner_anchor'];
+    }
+
+    /**
+     * Sets corner_anchor
+     *
+     * @param string|null $corner_anchor Corner blocks line up with
+     *
+     * @return self
+     */
+    public function setCornerAnchor($corner_anchor)
+    {
+        if (is_null($corner_anchor)) {
+            throw new \InvalidArgumentException('non-nullable corner_anchor cannot be null');
+        }
+        $allowedValues = $this->getCornerAnchorAllowableValues();
+        if (!in_array($corner_anchor, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'corner_anchor', must be one of '%s'",
+                    $corner_anchor,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['corner_anchor'] = $corner_anchor;
 
         return $this;
     }

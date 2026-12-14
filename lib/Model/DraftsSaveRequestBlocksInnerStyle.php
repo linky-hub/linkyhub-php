@@ -64,11 +64,23 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         'border_color' => 'string',
         'radius' => 'int',
         'padding' => 'int',
-        'font_family' => 'string',
+        'space_above' => 'int',
+        'space_below' => 'int',
+        'font_family' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleFontFamily',
         'align' => 'string',
+        'look' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleLook',
+        'media_load' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleMediaLoad',
+        'surface' => '\LinkyHub\Api\Model\BlocksUpdateRequestStyleSurface',
         'animation' => 'string',
+        'animation_options' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleAnimationOptions',
+        'reveal' => 'string',
+        'item_stagger' => 'int',
+        'effects' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleEffects',
+        'item_effects' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleItemEffectsInner[]',
         'device' => 'string',
-        'responsive' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleResponsive'
+        'responsive' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleResponsive',
+        'responsive_style' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleResponsiveStyle',
+        'order' => '\LinkyHub\Api\Model\BlocksCreateRequestStyleOrder'
     ];
 
     /**
@@ -79,18 +91,30 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'text_color' => null,
-        'background_color' => null,
-        'button_color' => null,
-        'accent_color' => null,
-        'border_color' => null,
+        'text_color' => 'color',
+        'background_color' => 'color',
+        'button_color' => 'color',
+        'accent_color' => 'color',
+        'border_color' => 'color',
         'radius' => null,
         'padding' => null,
+        'space_above' => null,
+        'space_below' => null,
         'font_family' => null,
         'align' => null,
+        'look' => null,
+        'media_load' => null,
+        'surface' => null,
         'animation' => null,
+        'animation_options' => null,
+        'reveal' => null,
+        'item_stagger' => null,
+        'effects' => null,
+        'item_effects' => null,
         'device' => null,
-        'responsive' => null
+        'responsive' => null,
+        'responsive_style' => null,
+        'order' => null
     ];
 
     /**
@@ -99,18 +123,30 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'text_color' => false,
+        'text_color' => true,
         'background_color' => false,
         'button_color' => false,
-        'accent_color' => false,
-        'border_color' => false,
+        'accent_color' => true,
+        'border_color' => true,
         'radius' => false,
         'padding' => false,
+        'space_above' => false,
+        'space_below' => false,
         'font_family' => false,
         'align' => false,
+        'look' => false,
+        'media_load' => false,
+        'surface' => false,
         'animation' => false,
+        'animation_options' => false,
+        'reveal' => false,
+        'item_stagger' => false,
+        'effects' => false,
+        'item_effects' => false,
         'device' => false,
-        'responsive' => false
+        'responsive' => false,
+        'responsive_style' => false,
+        'order' => false
     ];
 
     /**
@@ -206,11 +242,23 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         'border_color' => 'borderColor',
         'radius' => 'radius',
         'padding' => 'padding',
+        'space_above' => 'spaceAbove',
+        'space_below' => 'spaceBelow',
         'font_family' => 'fontFamily',
         'align' => 'align',
+        'look' => 'look',
+        'media_load' => 'mediaLoad',
+        'surface' => 'surface',
         'animation' => 'animation',
+        'animation_options' => 'animationOptions',
+        'reveal' => 'reveal',
+        'item_stagger' => 'itemStagger',
+        'effects' => 'effects',
+        'item_effects' => 'itemEffects',
         'device' => 'device',
-        'responsive' => 'responsive'
+        'responsive' => 'responsive',
+        'responsive_style' => 'responsiveStyle',
+        'order' => 'order'
     ];
 
     /**
@@ -226,11 +274,23 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         'border_color' => 'setBorderColor',
         'radius' => 'setRadius',
         'padding' => 'setPadding',
+        'space_above' => 'setSpaceAbove',
+        'space_below' => 'setSpaceBelow',
         'font_family' => 'setFontFamily',
         'align' => 'setAlign',
+        'look' => 'setLook',
+        'media_load' => 'setMediaLoad',
+        'surface' => 'setSurface',
         'animation' => 'setAnimation',
+        'animation_options' => 'setAnimationOptions',
+        'reveal' => 'setReveal',
+        'item_stagger' => 'setItemStagger',
+        'effects' => 'setEffects',
+        'item_effects' => 'setItemEffects',
         'device' => 'setDevice',
-        'responsive' => 'setResponsive'
+        'responsive' => 'setResponsive',
+        'responsive_style' => 'setResponsiveStyle',
+        'order' => 'setOrder'
     ];
 
     /**
@@ -246,11 +306,23 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         'border_color' => 'getBorderColor',
         'radius' => 'getRadius',
         'padding' => 'getPadding',
+        'space_above' => 'getSpaceAbove',
+        'space_below' => 'getSpaceBelow',
         'font_family' => 'getFontFamily',
         'align' => 'getAlign',
+        'look' => 'getLook',
+        'media_load' => 'getMediaLoad',
+        'surface' => 'getSurface',
         'animation' => 'getAnimation',
+        'animation_options' => 'getAnimationOptions',
+        'reveal' => 'getReveal',
+        'item_stagger' => 'getItemStagger',
+        'effects' => 'getEffects',
+        'item_effects' => 'getItemEffects',
         'device' => 'getDevice',
-        'responsive' => 'getResponsive'
+        'responsive' => 'getResponsive',
+        'responsive_style' => 'getResponsiveStyle',
+        'order' => 'getOrder'
     ];
 
     /**
@@ -294,86 +366,6 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
-    public const FONT_FAMILY_SYSTEM = 'System';
-    public const FONT_FAMILY_GEORGIA = 'Georgia';
-    public const FONT_FAMILY_TIMES_NEW_ROMAN = 'Times New Roman';
-    public const FONT_FAMILY_COURIER_NEW = 'Courier New';
-    public const FONT_FAMILY_INTER = 'Inter';
-    public const FONT_FAMILY_ROBOTO = 'Roboto';
-    public const FONT_FAMILY_OPEN_SANS = 'Open Sans';
-    public const FONT_FAMILY_LATO = 'Lato';
-    public const FONT_FAMILY_MONTSERRAT = 'Montserrat';
-    public const FONT_FAMILY_POPPINS = 'Poppins';
-    public const FONT_FAMILY_RALEWAY = 'Raleway';
-    public const FONT_FAMILY_NUNITO = 'Nunito';
-    public const FONT_FAMILY_SPACE_GROTESK = 'Space Grotesk';
-    public const FONT_FAMILY_DM_SANS = 'DM Sans';
-    public const FONT_FAMILY_WORK_SANS = 'Work Sans';
-    public const FONT_FAMILY_OUTFIT = 'Outfit';
-    public const FONT_FAMILY_MANROPE = 'Manrope';
-    public const FONT_FAMILY_PLUS_JAKARTA_SANS = 'Plus Jakarta Sans';
-    public const FONT_FAMILY_SORA = 'Sora';
-    public const FONT_FAMILY_FIGTREE = 'Figtree';
-    public const FONT_FAMILY_RUBIK = 'Rubik';
-    public const FONT_FAMILY_KARLA = 'Karla';
-    public const FONT_FAMILY_MULISH = 'Mulish';
-    public const FONT_FAMILY_URBANIST = 'Urbanist';
-    public const FONT_FAMILY_LEXEND = 'Lexend';
-    public const FONT_FAMILY_BARLOW = 'Barlow';
-    public const FONT_FAMILY_IBM_PLEX_SANS = 'IBM Plex Sans';
-    public const FONT_FAMILY_SOURCE_SANS_3 = 'Source Sans 3';
-    public const FONT_FAMILY_NOTO_SANS = 'Noto Sans';
-    public const FONT_FAMILY_QUICKSAND = 'Quicksand';
-    public const FONT_FAMILY_JOSEFIN_SANS = 'Josefin Sans';
-    public const FONT_FAMILY_ARCHIVO = 'Archivo';
-    public const FONT_FAMILY_RED_HAT_DISPLAY = 'Red Hat Display';
-    public const FONT_FAMILY_EPILOGUE = 'Epilogue';
-    public const FONT_FAMILY_ALBERT_SANS = 'Albert Sans';
-    public const FONT_FAMILY_ONEST = 'Onest';
-    public const FONT_FAMILY_INSTRUMENT_SANS = 'Instrument Sans';
-    public const FONT_FAMILY_BRICOLAGE_GROTESQUE = 'Bricolage Grotesque';
-    public const FONT_FAMILY_SCHIBSTED_GROTESK = 'Schibsted Grotesk';
-    public const FONT_FAMILY_PLAYFAIR_DISPLAY = 'Playfair Display';
-    public const FONT_FAMILY_MERRIWEATHER = 'Merriweather';
-    public const FONT_FAMILY_LORA = 'Lora';
-    public const FONT_FAMILY_LIBRE_BASKERVILLE = 'Libre Baskerville';
-    public const FONT_FAMILY_CORMORANT_GARAMOND = 'Cormorant Garamond';
-    public const FONT_FAMILY_EB_GARAMOND = 'EB Garamond';
-    public const FONT_FAMILY_CRIMSON_PRO = 'Crimson Pro';
-    public const FONT_FAMILY_DM_SERIF_DISPLAY = 'DM Serif Display';
-    public const FONT_FAMILY_FRAUNCES = 'Fraunces';
-    public const FONT_FAMILY_INSTRUMENT_SERIF = 'Instrument Serif';
-    public const FONT_FAMILY_SOURCE_SERIF_4 = 'Source Serif 4';
-    public const FONT_FAMILY_NOTO_SERIF = 'Noto Serif';
-    public const FONT_FAMILY_BODONI_MODA = 'Bodoni Moda';
-    public const FONT_FAMILY_YOUNG_SERIF = 'Young Serif';
-    public const FONT_FAMILY_BEBAS_NEUE = 'Bebas Neue';
-    public const FONT_FAMILY_OSWALD = 'Oswald';
-    public const FONT_FAMILY_ANTON = 'Anton';
-    public const FONT_FAMILY_ARCHIVO_BLACK = 'Archivo Black';
-    public const FONT_FAMILY_ABRIL_FATFACE = 'Abril Fatface';
-    public const FONT_FAMILY_RIGHTEOUS = 'Righteous';
-    public const FONT_FAMILY_UNBOUNDED = 'Unbounded';
-    public const FONT_FAMILY_SYNE = 'Syne';
-    public const FONT_FAMILY_LOBSTER = 'Lobster';
-    public const FONT_FAMILY_BUNGEE = 'Bungee';
-    public const FONT_FAMILY_MONOTON = 'Monoton';
-    public const FONT_FAMILY_RUBIK_MONO_ONE = 'Rubik Mono One';
-    public const FONT_FAMILY_DELA_GOTHIC_ONE = 'Dela Gothic One';
-    public const FONT_FAMILY_PACIFICO = 'Pacifico';
-    public const FONT_FAMILY_CAVEAT = 'Caveat';
-    public const FONT_FAMILY_DANCING_SCRIPT = 'Dancing Script';
-    public const FONT_FAMILY_SATISFY = 'Satisfy';
-    public const FONT_FAMILY_GREAT_VIBES = 'Great Vibes';
-    public const FONT_FAMILY_PERMANENT_MARKER = 'Permanent Marker';
-    public const FONT_FAMILY_SHADOWS_INTO_LIGHT = 'Shadows Into Light';
-    public const FONT_FAMILY_KALAM = 'Kalam';
-    public const FONT_FAMILY_JET_BRAINS_MONO = 'JetBrains Mono';
-    public const FONT_FAMILY_SPACE_MONO = 'Space Mono';
-    public const FONT_FAMILY_IBM_PLEX_MONO = 'IBM Plex Mono';
-    public const FONT_FAMILY_FIRA_CODE = 'Fira Code';
-    public const FONT_FAMILY_DM_MONO = 'DM Mono';
-    public const FONT_FAMILY_ROBOTO_MONO = 'Roboto Mono';
     public const ALIGN_LEFT = 'left';
     public const ALIGN_CENTER = 'center';
     public const ALIGN_RIGHT = 'right';
@@ -385,99 +377,16 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     public const ANIMATION_WIGGLE = 'wiggle';
     public const ANIMATION_BOUNCE = 'bounce';
     public const ANIMATION_GLOW = 'glow';
+    public const REVEAL_FADE = 'fade';
+    public const REVEAL_UP = 'up';
+    public const REVEAL_DOWN = 'down';
+    public const REVEAL_LEFT = 'left';
+    public const REVEAL_RIGHT = 'right';
+    public const REVEAL_ZOOM = 'zoom';
+    public const REVEAL_BLUR = 'blur';
+    public const REVEAL_NONE = 'none';
     public const DEVICE_MOBILE = 'mobile';
     public const DEVICE_DESKTOP = 'desktop';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getFontFamilyAllowableValues()
-    {
-        return [
-            self::FONT_FAMILY_SYSTEM,
-            self::FONT_FAMILY_GEORGIA,
-            self::FONT_FAMILY_TIMES_NEW_ROMAN,
-            self::FONT_FAMILY_COURIER_NEW,
-            self::FONT_FAMILY_INTER,
-            self::FONT_FAMILY_ROBOTO,
-            self::FONT_FAMILY_OPEN_SANS,
-            self::FONT_FAMILY_LATO,
-            self::FONT_FAMILY_MONTSERRAT,
-            self::FONT_FAMILY_POPPINS,
-            self::FONT_FAMILY_RALEWAY,
-            self::FONT_FAMILY_NUNITO,
-            self::FONT_FAMILY_SPACE_GROTESK,
-            self::FONT_FAMILY_DM_SANS,
-            self::FONT_FAMILY_WORK_SANS,
-            self::FONT_FAMILY_OUTFIT,
-            self::FONT_FAMILY_MANROPE,
-            self::FONT_FAMILY_PLUS_JAKARTA_SANS,
-            self::FONT_FAMILY_SORA,
-            self::FONT_FAMILY_FIGTREE,
-            self::FONT_FAMILY_RUBIK,
-            self::FONT_FAMILY_KARLA,
-            self::FONT_FAMILY_MULISH,
-            self::FONT_FAMILY_URBANIST,
-            self::FONT_FAMILY_LEXEND,
-            self::FONT_FAMILY_BARLOW,
-            self::FONT_FAMILY_IBM_PLEX_SANS,
-            self::FONT_FAMILY_SOURCE_SANS_3,
-            self::FONT_FAMILY_NOTO_SANS,
-            self::FONT_FAMILY_QUICKSAND,
-            self::FONT_FAMILY_JOSEFIN_SANS,
-            self::FONT_FAMILY_ARCHIVO,
-            self::FONT_FAMILY_RED_HAT_DISPLAY,
-            self::FONT_FAMILY_EPILOGUE,
-            self::FONT_FAMILY_ALBERT_SANS,
-            self::FONT_FAMILY_ONEST,
-            self::FONT_FAMILY_INSTRUMENT_SANS,
-            self::FONT_FAMILY_BRICOLAGE_GROTESQUE,
-            self::FONT_FAMILY_SCHIBSTED_GROTESK,
-            self::FONT_FAMILY_PLAYFAIR_DISPLAY,
-            self::FONT_FAMILY_MERRIWEATHER,
-            self::FONT_FAMILY_LORA,
-            self::FONT_FAMILY_LIBRE_BASKERVILLE,
-            self::FONT_FAMILY_CORMORANT_GARAMOND,
-            self::FONT_FAMILY_EB_GARAMOND,
-            self::FONT_FAMILY_CRIMSON_PRO,
-            self::FONT_FAMILY_DM_SERIF_DISPLAY,
-            self::FONT_FAMILY_FRAUNCES,
-            self::FONT_FAMILY_INSTRUMENT_SERIF,
-            self::FONT_FAMILY_SOURCE_SERIF_4,
-            self::FONT_FAMILY_NOTO_SERIF,
-            self::FONT_FAMILY_BODONI_MODA,
-            self::FONT_FAMILY_YOUNG_SERIF,
-            self::FONT_FAMILY_BEBAS_NEUE,
-            self::FONT_FAMILY_OSWALD,
-            self::FONT_FAMILY_ANTON,
-            self::FONT_FAMILY_ARCHIVO_BLACK,
-            self::FONT_FAMILY_ABRIL_FATFACE,
-            self::FONT_FAMILY_RIGHTEOUS,
-            self::FONT_FAMILY_UNBOUNDED,
-            self::FONT_FAMILY_SYNE,
-            self::FONT_FAMILY_LOBSTER,
-            self::FONT_FAMILY_BUNGEE,
-            self::FONT_FAMILY_MONOTON,
-            self::FONT_FAMILY_RUBIK_MONO_ONE,
-            self::FONT_FAMILY_DELA_GOTHIC_ONE,
-            self::FONT_FAMILY_PACIFICO,
-            self::FONT_FAMILY_CAVEAT,
-            self::FONT_FAMILY_DANCING_SCRIPT,
-            self::FONT_FAMILY_SATISFY,
-            self::FONT_FAMILY_GREAT_VIBES,
-            self::FONT_FAMILY_PERMANENT_MARKER,
-            self::FONT_FAMILY_SHADOWS_INTO_LIGHT,
-            self::FONT_FAMILY_KALAM,
-            self::FONT_FAMILY_JET_BRAINS_MONO,
-            self::FONT_FAMILY_SPACE_MONO,
-            self::FONT_FAMILY_IBM_PLEX_MONO,
-            self::FONT_FAMILY_FIRA_CODE,
-            self::FONT_FAMILY_DM_MONO,
-            self::FONT_FAMILY_ROBOTO_MONO,
-        ];
-    }
 
     /**
      * Gets allowable values of the enum
@@ -517,6 +426,25 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
      *
      * @return string[]
      */
+    public function getRevealAllowableValues()
+    {
+        return [
+            self::REVEAL_FADE,
+            self::REVEAL_UP,
+            self::REVEAL_DOWN,
+            self::REVEAL_LEFT,
+            self::REVEAL_RIGHT,
+            self::REVEAL_ZOOM,
+            self::REVEAL_BLUR,
+            self::REVEAL_NONE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
     public function getDeviceAllowableValues()
     {
         return [
@@ -547,11 +475,23 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         $this->setIfExists('border_color', $data ?? [], null);
         $this->setIfExists('radius', $data ?? [], null);
         $this->setIfExists('padding', $data ?? [], null);
+        $this->setIfExists('space_above', $data ?? [], null);
+        $this->setIfExists('space_below', $data ?? [], null);
         $this->setIfExists('font_family', $data ?? [], null);
         $this->setIfExists('align', $data ?? [], null);
+        $this->setIfExists('look', $data ?? [], null);
+        $this->setIfExists('media_load', $data ?? [], null);
+        $this->setIfExists('surface', $data ?? [], null);
         $this->setIfExists('animation', $data ?? [], null);
+        $this->setIfExists('animation_options', $data ?? [], null);
+        $this->setIfExists('reveal', $data ?? [], null);
+        $this->setIfExists('item_stagger', $data ?? [], null);
+        $this->setIfExists('effects', $data ?? [], null);
+        $this->setIfExists('item_effects', $data ?? [], null);
         $this->setIfExists('device', $data ?? [], null);
         $this->setIfExists('responsive', $data ?? [], null);
+        $this->setIfExists('responsive_style', $data ?? [], null);
+        $this->setIfExists('order', $data ?? [], null);
     }
 
     /**
@@ -581,6 +521,46 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['text_color']) && (mb_strlen($this->container['text_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'text_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['text_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['text_color'])) {
+            $invalidProperties[] = "invalid value for 'text_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['background_color']) && (mb_strlen($this->container['background_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'background_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['background_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['background_color'])) {
+            $invalidProperties[] = "invalid value for 'background_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['button_color']) && (mb_strlen($this->container['button_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'button_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['button_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['button_color'])) {
+            $invalidProperties[] = "invalid value for 'button_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['accent_color']) && (mb_strlen($this->container['accent_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'accent_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['accent_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['accent_color'])) {
+            $invalidProperties[] = "invalid value for 'accent_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['border_color']) && (mb_strlen($this->container['border_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'border_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['border_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['border_color'])) {
+            $invalidProperties[] = "invalid value for 'border_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['radius']) && ($this->container['radius'] > 64)) {
             $invalidProperties[] = "invalid value for 'radius', must be smaller than or equal to 64.";
         }
@@ -597,13 +577,20 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
             $invalidProperties[] = "invalid value for 'padding', must be bigger than or equal to 0.";
         }
 
-        $allowedValues = $this->getFontFamilyAllowableValues();
-        if (!is_null($this->container['font_family']) && !in_array($this->container['font_family'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'font_family', must be one of '%s'",
-                $this->container['font_family'],
-                implode("', '", $allowedValues)
-            );
+        if (!is_null($this->container['space_above']) && ($this->container['space_above'] > 160)) {
+            $invalidProperties[] = "invalid value for 'space_above', must be smaller than or equal to 160.";
+        }
+
+        if (!is_null($this->container['space_above']) && ($this->container['space_above'] < -32)) {
+            $invalidProperties[] = "invalid value for 'space_above', must be bigger than or equal to -32.";
+        }
+
+        if (!is_null($this->container['space_below']) && ($this->container['space_below'] > 160)) {
+            $invalidProperties[] = "invalid value for 'space_below', must be smaller than or equal to 160.";
+        }
+
+        if (!is_null($this->container['space_below']) && ($this->container['space_below'] < -32)) {
+            $invalidProperties[] = "invalid value for 'space_below', must be bigger than or equal to -32.";
         }
 
         $allowedValues = $this->getAlignAllowableValues();
@@ -622,6 +609,23 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
                 $this->container['animation'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        $allowedValues = $this->getRevealAllowableValues();
+        if (!is_null($this->container['reveal']) && !in_array($this->container['reveal'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'reveal', must be one of '%s'",
+                $this->container['reveal'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['item_stagger']) && ($this->container['item_stagger'] > 400)) {
+            $invalidProperties[] = "invalid value for 'item_stagger', must be smaller than or equal to 400.";
+        }
+
+        if (!is_null($this->container['item_stagger']) && ($this->container['item_stagger'] < 0)) {
+            $invalidProperties[] = "invalid value for 'item_stagger', must be bigger than or equal to 0.";
         }
 
         $allowedValues = $this->getDeviceAllowableValues();
@@ -661,15 +665,29 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     /**
      * Sets text_color
      *
-     * @param string|null $text_color text_color
+     * @param string|null $text_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setTextColor($text_color)
     {
         if (is_null($text_color)) {
-            throw new \InvalidArgumentException('non-nullable text_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'text_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('text_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($text_color) && (mb_strlen($text_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $text_color when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 120.');
+        }
+        if (!is_null($text_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($text_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$text_color when calling DraftsSaveRequestBlocksInnerStyle., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['text_color'] = $text_color;
 
         return $this;
@@ -697,6 +715,13 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         if (is_null($background_color)) {
             throw new \InvalidArgumentException('non-nullable background_color cannot be null');
         }
+        if ((mb_strlen($background_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $background_color when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($background_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$background_color when calling DraftsSaveRequestBlocksInnerStyle., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['background_color'] = $background_color;
 
         return $this;
@@ -724,6 +749,13 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
         if (is_null($button_color)) {
             throw new \InvalidArgumentException('non-nullable button_color cannot be null');
         }
+        if ((mb_strlen($button_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $button_color when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($button_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$button_color when calling DraftsSaveRequestBlocksInnerStyle., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['button_color'] = $button_color;
 
         return $this;
@@ -742,15 +774,29 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     /**
      * Sets accent_color
      *
-     * @param string|null $accent_color accent_color
+     * @param string|null $accent_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setAccentColor($accent_color)
     {
         if (is_null($accent_color)) {
-            throw new \InvalidArgumentException('non-nullable accent_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'accent_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('accent_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($accent_color) && (mb_strlen($accent_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $accent_color when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 120.');
+        }
+        if (!is_null($accent_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($accent_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$accent_color when calling DraftsSaveRequestBlocksInnerStyle., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['accent_color'] = $accent_color;
 
         return $this;
@@ -769,15 +815,29 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     /**
      * Sets border_color
      *
-     * @param string|null $border_color border_color
+     * @param string|null $border_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setBorderColor($border_color)
     {
         if (is_null($border_color)) {
-            throw new \InvalidArgumentException('non-nullable border_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'border_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('border_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($border_color) && (mb_strlen($border_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $border_color when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 120.');
+        }
+        if (!is_null($border_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($border_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$border_color when calling DraftsSaveRequestBlocksInnerStyle., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['border_color'] = $border_color;
 
         return $this;
@@ -796,7 +856,7 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     /**
      * Sets radius
      *
-     * @param int|null $radius Corner radius in px, for the wrapper and the buttons in it.
+     * @param int|null $radius Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
      *
      * @return self
      */
@@ -854,9 +914,79 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     }
 
     /**
+     * Gets space_above
+     *
+     * @return int|null
+     */
+    public function getSpaceAbove()
+    {
+        return $this->container['space_above'];
+    }
+
+    /**
+     * Sets space_above
+     *
+     * @param int|null $space_above Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+     *
+     * @return self
+     */
+    public function setSpaceAbove($space_above)
+    {
+        if (is_null($space_above)) {
+            throw new \InvalidArgumentException('non-nullable space_above cannot be null');
+        }
+
+        if (($space_above > 160)) {
+            throw new \InvalidArgumentException('invalid value for $space_above when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 160.');
+        }
+        if (($space_above < -32)) {
+            throw new \InvalidArgumentException('invalid value for $space_above when calling DraftsSaveRequestBlocksInnerStyle., must be bigger than or equal to -32.');
+        }
+
+        $this->container['space_above'] = $space_above;
+
+        return $this;
+    }
+
+    /**
+     * Gets space_below
+     *
+     * @return int|null
+     */
+    public function getSpaceBelow()
+    {
+        return $this->container['space_below'];
+    }
+
+    /**
+     * Sets space_below
+     *
+     * @param int|null $space_below Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+     *
+     * @return self
+     */
+    public function setSpaceBelow($space_below)
+    {
+        if (is_null($space_below)) {
+            throw new \InvalidArgumentException('non-nullable space_below cannot be null');
+        }
+
+        if (($space_below > 160)) {
+            throw new \InvalidArgumentException('invalid value for $space_below when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 160.');
+        }
+        if (($space_below < -32)) {
+            throw new \InvalidArgumentException('invalid value for $space_below when calling DraftsSaveRequestBlocksInnerStyle., must be bigger than or equal to -32.');
+        }
+
+        $this->container['space_below'] = $space_below;
+
+        return $this;
+    }
+
+    /**
      * Gets font_family
      *
-     * @return string|null
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleFontFamily|null
      */
     public function getFontFamily()
     {
@@ -866,7 +996,7 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     /**
      * Sets font_family
      *
-     * @param string|null $font_family font_family
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleFontFamily|null $font_family font_family
      *
      * @return self
      */
@@ -874,16 +1004,6 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     {
         if (is_null($font_family)) {
             throw new \InvalidArgumentException('non-nullable font_family cannot be null');
-        }
-        $allowedValues = $this->getFontFamilyAllowableValues();
-        if (!in_array($font_family, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'font_family', must be one of '%s'",
-                    $font_family,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['font_family'] = $font_family;
 
@@ -928,6 +1048,87 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
     }
 
     /**
+     * Gets look
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleLook|null
+     */
+    public function getLook()
+    {
+        return $this->container['look'];
+    }
+
+    /**
+     * Sets look
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleLook|null $look look
+     *
+     * @return self
+     */
+    public function setLook($look)
+    {
+        if (is_null($look)) {
+            throw new \InvalidArgumentException('non-nullable look cannot be null');
+        }
+        $this->container['look'] = $look;
+
+        return $this;
+    }
+
+    /**
+     * Gets media_load
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleMediaLoad|null
+     */
+    public function getMediaLoad()
+    {
+        return $this->container['media_load'];
+    }
+
+    /**
+     * Sets media_load
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleMediaLoad|null $media_load media_load
+     *
+     * @return self
+     */
+    public function setMediaLoad($media_load)
+    {
+        if (is_null($media_load)) {
+            throw new \InvalidArgumentException('non-nullable media_load cannot be null');
+        }
+        $this->container['media_load'] = $media_load;
+
+        return $this;
+    }
+
+    /**
+     * Gets surface
+     *
+     * @return \LinkyHub\Api\Model\BlocksUpdateRequestStyleSurface|null
+     */
+    public function getSurface()
+    {
+        return $this->container['surface'];
+    }
+
+    /**
+     * Sets surface
+     *
+     * @param \LinkyHub\Api\Model\BlocksUpdateRequestStyleSurface|null $surface surface
+     *
+     * @return self
+     */
+    public function setSurface($surface)
+    {
+        if (is_null($surface)) {
+            throw new \InvalidArgumentException('non-nullable surface cannot be null');
+        }
+        $this->container['surface'] = $surface;
+
+        return $this;
+    }
+
+    /**
      * Gets animation
      *
      * @return string|null
@@ -960,6 +1161,159 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
             );
         }
         $this->container['animation'] = $animation;
+
+        return $this;
+    }
+
+    /**
+     * Gets animation_options
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleAnimationOptions|null
+     */
+    public function getAnimationOptions()
+    {
+        return $this->container['animation_options'];
+    }
+
+    /**
+     * Sets animation_options
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleAnimationOptions|null $animation_options animation_options
+     *
+     * @return self
+     */
+    public function setAnimationOptions($animation_options)
+    {
+        if (is_null($animation_options)) {
+            throw new \InvalidArgumentException('non-nullable animation_options cannot be null');
+        }
+        $this->container['animation_options'] = $animation_options;
+
+        return $this;
+    }
+
+    /**
+     * Gets reveal
+     *
+     * @return string|null
+     */
+    public function getReveal()
+    {
+        return $this->container['reveal'];
+    }
+
+    /**
+     * Sets reveal
+     *
+     * @param string|null $reveal How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+     *
+     * @return self
+     */
+    public function setReveal($reveal)
+    {
+        if (is_null($reveal)) {
+            throw new \InvalidArgumentException('non-nullable reveal cannot be null');
+        }
+        $allowedValues = $this->getRevealAllowableValues();
+        if (!in_array($reveal, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'reveal', must be one of '%s'",
+                    $reveal,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['reveal'] = $reveal;
+
+        return $this;
+    }
+
+    /**
+     * Gets item_stagger
+     *
+     * @return int|null
+     */
+    public function getItemStagger()
+    {
+        return $this->container['item_stagger'];
+    }
+
+    /**
+     * Sets item_stagger
+     *
+     * @param int|null $item_stagger Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together.
+     *
+     * @return self
+     */
+    public function setItemStagger($item_stagger)
+    {
+        if (is_null($item_stagger)) {
+            throw new \InvalidArgumentException('non-nullable item_stagger cannot be null');
+        }
+
+        if (($item_stagger > 400)) {
+            throw new \InvalidArgumentException('invalid value for $item_stagger when calling DraftsSaveRequestBlocksInnerStyle., must be smaller than or equal to 400.');
+        }
+        if (($item_stagger < 0)) {
+            throw new \InvalidArgumentException('invalid value for $item_stagger when calling DraftsSaveRequestBlocksInnerStyle., must be bigger than or equal to 0.');
+        }
+
+        $this->container['item_stagger'] = $item_stagger;
+
+        return $this;
+    }
+
+    /**
+     * Gets effects
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleEffects|null
+     */
+    public function getEffects()
+    {
+        return $this->container['effects'];
+    }
+
+    /**
+     * Sets effects
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleEffects|null $effects effects
+     *
+     * @return self
+     */
+    public function setEffects($effects)
+    {
+        if (is_null($effects)) {
+            throw new \InvalidArgumentException('non-nullable effects cannot be null');
+        }
+        $this->container['effects'] = $effects;
+
+        return $this;
+    }
+
+    /**
+     * Gets item_effects
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleItemEffectsInner[]|null
+     */
+    public function getItemEffects()
+    {
+        return $this->container['item_effects'];
+    }
+
+    /**
+     * Sets item_effects
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleItemEffectsInner[]|null $item_effects Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above.
+     *
+     * @return self
+     */
+    public function setItemEffects($item_effects)
+    {
+        if (is_null($item_effects)) {
+            throw new \InvalidArgumentException('non-nullable item_effects cannot be null');
+        }
+        $this->container['item_effects'] = $item_effects;
 
         return $this;
     }
@@ -1024,6 +1378,60 @@ class DraftsSaveRequestBlocksInnerStyle implements ModelInterface, ArrayAccess, 
             throw new \InvalidArgumentException('non-nullable responsive cannot be null');
         }
         $this->container['responsive'] = $responsive;
+
+        return $this;
+    }
+
+    /**
+     * Gets responsive_style
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleResponsiveStyle|null
+     */
+    public function getResponsiveStyle()
+    {
+        return $this->container['responsive_style'];
+    }
+
+    /**
+     * Sets responsive_style
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleResponsiveStyle|null $responsive_style responsive_style
+     *
+     * @return self
+     */
+    public function setResponsiveStyle($responsive_style)
+    {
+        if (is_null($responsive_style)) {
+            throw new \InvalidArgumentException('non-nullable responsive_style cannot be null');
+        }
+        $this->container['responsive_style'] = $responsive_style;
+
+        return $this;
+    }
+
+    /**
+     * Gets order
+     *
+     * @return \LinkyHub\Api\Model\BlocksCreateRequestStyleOrder|null
+     */
+    public function getOrder()
+    {
+        return $this->container['order'];
+    }
+
+    /**
+     * Sets order
+     *
+     * @param \LinkyHub\Api\Model\BlocksCreateRequestStyleOrder|null $order order
+     *
+     * @return self
+     */
+    public function setOrder($order)
+    {
+        if (is_null($order)) {
+            throw new \InvalidArgumentException('non-nullable order cannot be null');
+        }
+        $this->container['order'] = $order;
 
         return $this;
     }

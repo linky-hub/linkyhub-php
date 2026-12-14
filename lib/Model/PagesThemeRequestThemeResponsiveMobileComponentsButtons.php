@@ -64,13 +64,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         'radius' => 'int',
         'padding_y' => 'int',
         'padding_x' => 'int',
+        'link_padding' => 'string',
         'shadow' => 'string',
         'weight' => 'string',
         'text_case' => 'string',
         'secondary_bg' => 'string',
         'secondary_text' => 'string',
         'secondary_border' => 'string',
-        'ghost_text' => 'string'
+        'ghost_text' => 'string',
+        'auto_text' => 'string',
+        'hover' => 'string',
+        'hover_amount' => 'int',
+        'hover_bg' => 'string',
+        'hover_text' => 'string',
+        'link_hover' => 'string',
+        'feedback_style' => 'string',
+        'press_scale' => 'int',
+        'transition_ms' => 'int',
+        'transition_ease' => 'string',
+        'loading_style' => 'string',
+        'font_size' => 'int',
+        'gap' => 'int',
+        'secondary_border_width' => 'int',
+        'ghost_hover_tint' => 'int'
     ];
 
     /**
@@ -81,20 +97,36 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'primary_bg' => null,
-        'primary_text' => null,
-        'primary_border' => null,
+        'primary_bg' => 'color',
+        'primary_text' => 'color',
+        'primary_border' => 'color',
         'border_width' => null,
         'radius' => null,
         'padding_y' => null,
         'padding_x' => null,
+        'link_padding' => null,
         'shadow' => null,
         'weight' => null,
         'text_case' => null,
-        'secondary_bg' => null,
-        'secondary_text' => null,
-        'secondary_border' => null,
-        'ghost_text' => null
+        'secondary_bg' => 'color',
+        'secondary_text' => 'color',
+        'secondary_border' => 'color',
+        'ghost_text' => 'color',
+        'auto_text' => null,
+        'hover' => null,
+        'hover_amount' => null,
+        'hover_bg' => 'color',
+        'hover_text' => 'color',
+        'link_hover' => null,
+        'feedback_style' => null,
+        'press_scale' => null,
+        'transition_ms' => null,
+        'transition_ease' => null,
+        'loading_style' => null,
+        'font_size' => null,
+        'gap' => null,
+        'secondary_border_width' => null,
+        'ghost_hover_tint' => null
     ];
 
     /**
@@ -110,13 +142,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         'radius' => false,
         'padding_y' => false,
         'padding_x' => false,
+        'link_padding' => false,
         'shadow' => false,
         'weight' => false,
         'text_case' => false,
         'secondary_bg' => false,
         'secondary_text' => false,
         'secondary_border' => false,
-        'ghost_text' => false
+        'ghost_text' => false,
+        'auto_text' => false,
+        'hover' => false,
+        'hover_amount' => false,
+        'hover_bg' => false,
+        'hover_text' => false,
+        'link_hover' => false,
+        'feedback_style' => false,
+        'press_scale' => false,
+        'transition_ms' => false,
+        'transition_ease' => false,
+        'loading_style' => false,
+        'font_size' => false,
+        'gap' => false,
+        'secondary_border_width' => false,
+        'ghost_hover_tint' => false
     ];
 
     /**
@@ -212,13 +260,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         'radius' => 'radius',
         'padding_y' => 'paddingY',
         'padding_x' => 'paddingX',
+        'link_padding' => 'linkPadding',
         'shadow' => 'shadow',
         'weight' => 'weight',
         'text_case' => 'textCase',
         'secondary_bg' => 'secondaryBg',
         'secondary_text' => 'secondaryText',
         'secondary_border' => 'secondaryBorder',
-        'ghost_text' => 'ghostText'
+        'ghost_text' => 'ghostText',
+        'auto_text' => 'autoText',
+        'hover' => 'hover',
+        'hover_amount' => 'hoverAmount',
+        'hover_bg' => 'hoverBg',
+        'hover_text' => 'hoverText',
+        'link_hover' => 'linkHover',
+        'feedback_style' => 'feedbackStyle',
+        'press_scale' => 'pressScale',
+        'transition_ms' => 'transitionMs',
+        'transition_ease' => 'transitionEase',
+        'loading_style' => 'loadingStyle',
+        'font_size' => 'fontSize',
+        'gap' => 'gap',
+        'secondary_border_width' => 'secondaryBorderWidth',
+        'ghost_hover_tint' => 'ghostHoverTint'
     ];
 
     /**
@@ -234,13 +298,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         'radius' => 'setRadius',
         'padding_y' => 'setPaddingY',
         'padding_x' => 'setPaddingX',
+        'link_padding' => 'setLinkPadding',
         'shadow' => 'setShadow',
         'weight' => 'setWeight',
         'text_case' => 'setTextCase',
         'secondary_bg' => 'setSecondaryBg',
         'secondary_text' => 'setSecondaryText',
         'secondary_border' => 'setSecondaryBorder',
-        'ghost_text' => 'setGhostText'
+        'ghost_text' => 'setGhostText',
+        'auto_text' => 'setAutoText',
+        'hover' => 'setHover',
+        'hover_amount' => 'setHoverAmount',
+        'hover_bg' => 'setHoverBg',
+        'hover_text' => 'setHoverText',
+        'link_hover' => 'setLinkHover',
+        'feedback_style' => 'setFeedbackStyle',
+        'press_scale' => 'setPressScale',
+        'transition_ms' => 'setTransitionMs',
+        'transition_ease' => 'setTransitionEase',
+        'loading_style' => 'setLoadingStyle',
+        'font_size' => 'setFontSize',
+        'gap' => 'setGap',
+        'secondary_border_width' => 'setSecondaryBorderWidth',
+        'ghost_hover_tint' => 'setGhostHoverTint'
     ];
 
     /**
@@ -256,13 +336,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         'radius' => 'getRadius',
         'padding_y' => 'getPaddingY',
         'padding_x' => 'getPaddingX',
+        'link_padding' => 'getLinkPadding',
         'shadow' => 'getShadow',
         'weight' => 'getWeight',
         'text_case' => 'getTextCase',
         'secondary_bg' => 'getSecondaryBg',
         'secondary_text' => 'getSecondaryText',
         'secondary_border' => 'getSecondaryBorder',
-        'ghost_text' => 'getGhostText'
+        'ghost_text' => 'getGhostText',
+        'auto_text' => 'getAutoText',
+        'hover' => 'getHover',
+        'hover_amount' => 'getHoverAmount',
+        'hover_bg' => 'getHoverBg',
+        'hover_text' => 'getHoverText',
+        'link_hover' => 'getLinkHover',
+        'feedback_style' => 'getFeedbackStyle',
+        'press_scale' => 'getPressScale',
+        'transition_ms' => 'getTransitionMs',
+        'transition_ease' => 'getTransitionEase',
+        'loading_style' => 'getLoadingStyle',
+        'font_size' => 'getFontSize',
+        'gap' => 'getGap',
+        'secondary_border_width' => 'getSecondaryBorderWidth',
+        'ghost_hover_tint' => 'getGhostHoverTint'
     ];
 
     /**
@@ -306,6 +402,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         return self::$openAPIModelName;
     }
 
+    public const LINK_PADDING_PRESET = 'preset';
+    public const LINK_PADDING_THEME = 'theme';
     public const SHADOW_NONE = 'none';
     public const SHADOW_SM = 'sm';
     public const SHADOW_MD = 'md';
@@ -319,6 +417,39 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     public const WEIGHT__800 = '800';
     public const TEXT_CASE_NONE = 'none';
     public const TEXT_CASE_UPPERCASE = 'uppercase';
+    public const AUTO_TEXT_ON = 'on';
+    public const AUTO_TEXT_OFF = 'off';
+    public const HOVER_BRIGHTEN = 'brighten';
+    public const HOVER_DARKEN = 'darken';
+    public const HOVER_LIFT = 'lift';
+    public const HOVER_SCALE = 'scale';
+    public const HOVER_NONE = 'none';
+    public const LINK_HOVER_OFF = 'off';
+    public const LINK_HOVER_ON = 'on';
+    public const FEEDBACK_STYLE_OVERLAY = 'overlay';
+    public const FEEDBACK_STYLE_REPLACE_TEXT = 'replaceText';
+    public const FEEDBACK_STYLE_TOAST = 'toast';
+    public const TRANSITION_EASE_EASE = 'ease';
+    public const TRANSITION_EASE_EASE_OUT = 'ease-out';
+    public const TRANSITION_EASE_EASE_IN_OUT = 'ease-in-out';
+    public const TRANSITION_EASE_LINEAR = 'linear';
+    public const TRANSITION_EASE_SPRING = 'spring';
+    public const LOADING_STYLE_TEXT = 'text';
+    public const LOADING_STYLE_SPINNER = 'spinner';
+    public const LOADING_STYLE_SPINNERTEXT = 'spinner+text';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getLinkPaddingAllowableValues()
+    {
+        return [
+            self::LINK_PADDING_PRESET,
+            self::LINK_PADDING_THEME,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -367,6 +498,92 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAutoTextAllowableValues()
+    {
+        return [
+            self::AUTO_TEXT_ON,
+            self::AUTO_TEXT_OFF,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getHoverAllowableValues()
+    {
+        return [
+            self::HOVER_BRIGHTEN,
+            self::HOVER_DARKEN,
+            self::HOVER_LIFT,
+            self::HOVER_SCALE,
+            self::HOVER_NONE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getLinkHoverAllowableValues()
+    {
+        return [
+            self::LINK_HOVER_OFF,
+            self::LINK_HOVER_ON,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFeedbackStyleAllowableValues()
+    {
+        return [
+            self::FEEDBACK_STYLE_OVERLAY,
+            self::FEEDBACK_STYLE_REPLACE_TEXT,
+            self::FEEDBACK_STYLE_TOAST,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTransitionEaseAllowableValues()
+    {
+        return [
+            self::TRANSITION_EASE_EASE,
+            self::TRANSITION_EASE_EASE_OUT,
+            self::TRANSITION_EASE_EASE_IN_OUT,
+            self::TRANSITION_EASE_LINEAR,
+            self::TRANSITION_EASE_SPRING,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getLoadingStyleAllowableValues()
+    {
+        return [
+            self::LOADING_STYLE_TEXT,
+            self::LOADING_STYLE_SPINNER,
+            self::LOADING_STYLE_SPINNERTEXT,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -388,6 +605,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         $this->setIfExists('radius', $data ?? [], null);
         $this->setIfExists('padding_y', $data ?? [], null);
         $this->setIfExists('padding_x', $data ?? [], null);
+        $this->setIfExists('link_padding', $data ?? [], null);
         $this->setIfExists('shadow', $data ?? [], null);
         $this->setIfExists('weight', $data ?? [], null);
         $this->setIfExists('text_case', $data ?? [], null);
@@ -395,6 +613,21 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         $this->setIfExists('secondary_text', $data ?? [], null);
         $this->setIfExists('secondary_border', $data ?? [], null);
         $this->setIfExists('ghost_text', $data ?? [], null);
+        $this->setIfExists('auto_text', $data ?? [], null);
+        $this->setIfExists('hover', $data ?? [], null);
+        $this->setIfExists('hover_amount', $data ?? [], null);
+        $this->setIfExists('hover_bg', $data ?? [], null);
+        $this->setIfExists('hover_text', $data ?? [], null);
+        $this->setIfExists('link_hover', $data ?? [], null);
+        $this->setIfExists('feedback_style', $data ?? [], null);
+        $this->setIfExists('press_scale', $data ?? [], null);
+        $this->setIfExists('transition_ms', $data ?? [], null);
+        $this->setIfExists('transition_ease', $data ?? [], null);
+        $this->setIfExists('loading_style', $data ?? [], null);
+        $this->setIfExists('font_size', $data ?? [], null);
+        $this->setIfExists('gap', $data ?? [], null);
+        $this->setIfExists('secondary_border_width', $data ?? [], null);
+        $this->setIfExists('ghost_hover_tint', $data ?? [], null);
     }
 
     /**
@@ -423,6 +656,30 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['primary_bg']) && (mb_strlen($this->container['primary_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'primary_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['primary_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['primary_bg'])) {
+            $invalidProperties[] = "invalid value for 'primary_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['primary_text']) && (mb_strlen($this->container['primary_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'primary_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['primary_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['primary_text'])) {
+            $invalidProperties[] = "invalid value for 'primary_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['primary_border']) && (mb_strlen($this->container['primary_border']) > 120)) {
+            $invalidProperties[] = "invalid value for 'primary_border', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['primary_border']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['primary_border'])) {
+            $invalidProperties[] = "invalid value for 'primary_border', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
 
         if (!is_null($this->container['border_width']) && ($this->container['border_width'] > 6)) {
             $invalidProperties[] = "invalid value for 'border_width', must be smaller than or equal to 6.";
@@ -456,6 +713,15 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
             $invalidProperties[] = "invalid value for 'padding_x', must be bigger than or equal to 0.";
         }
 
+        $allowedValues = $this->getLinkPaddingAllowableValues();
+        if (!is_null($this->container['link_padding']) && !in_array($this->container['link_padding'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'link_padding', must be one of '%s'",
+                $this->container['link_padding'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         $allowedValues = $this->getShadowAllowableValues();
         if (!is_null($this->container['shadow']) && !in_array($this->container['shadow'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -481,6 +747,164 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
                 $this->container['text_case'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['secondary_bg']) && (mb_strlen($this->container['secondary_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'secondary_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['secondary_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['secondary_bg'])) {
+            $invalidProperties[] = "invalid value for 'secondary_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['secondary_text']) && (mb_strlen($this->container['secondary_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'secondary_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['secondary_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['secondary_text'])) {
+            $invalidProperties[] = "invalid value for 'secondary_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['secondary_border']) && (mb_strlen($this->container['secondary_border']) > 120)) {
+            $invalidProperties[] = "invalid value for 'secondary_border', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['secondary_border']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['secondary_border'])) {
+            $invalidProperties[] = "invalid value for 'secondary_border', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['ghost_text']) && (mb_strlen($this->container['ghost_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'ghost_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['ghost_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['ghost_text'])) {
+            $invalidProperties[] = "invalid value for 'ghost_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        $allowedValues = $this->getAutoTextAllowableValues();
+        if (!is_null($this->container['auto_text']) && !in_array($this->container['auto_text'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'auto_text', must be one of '%s'",
+                $this->container['auto_text'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getHoverAllowableValues();
+        if (!is_null($this->container['hover']) && !in_array($this->container['hover'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'hover', must be one of '%s'",
+                $this->container['hover'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['hover_amount']) && ($this->container['hover_amount'] > 30)) {
+            $invalidProperties[] = "invalid value for 'hover_amount', must be smaller than or equal to 30.";
+        }
+
+        if (!is_null($this->container['hover_amount']) && ($this->container['hover_amount'] < 0)) {
+            $invalidProperties[] = "invalid value for 'hover_amount', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['hover_bg']) && (mb_strlen($this->container['hover_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'hover_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['hover_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['hover_bg'])) {
+            $invalidProperties[] = "invalid value for 'hover_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['hover_text']) && (mb_strlen($this->container['hover_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'hover_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['hover_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['hover_text'])) {
+            $invalidProperties[] = "invalid value for 'hover_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        $allowedValues = $this->getLinkHoverAllowableValues();
+        if (!is_null($this->container['link_hover']) && !in_array($this->container['link_hover'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'link_hover', must be one of '%s'",
+                $this->container['link_hover'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getFeedbackStyleAllowableValues();
+        if (!is_null($this->container['feedback_style']) && !in_array($this->container['feedback_style'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'feedback_style', must be one of '%s'",
+                $this->container['feedback_style'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['press_scale']) && ($this->container['press_scale'] > 100)) {
+            $invalidProperties[] = "invalid value for 'press_scale', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['press_scale']) && ($this->container['press_scale'] < 90)) {
+            $invalidProperties[] = "invalid value for 'press_scale', must be bigger than or equal to 90.";
+        }
+
+        if (!is_null($this->container['transition_ms']) && ($this->container['transition_ms'] > 600)) {
+            $invalidProperties[] = "invalid value for 'transition_ms', must be smaller than or equal to 600.";
+        }
+
+        if (!is_null($this->container['transition_ms']) && ($this->container['transition_ms'] < 0)) {
+            $invalidProperties[] = "invalid value for 'transition_ms', must be bigger than or equal to 0.";
+        }
+
+        $allowedValues = $this->getTransitionEaseAllowableValues();
+        if (!is_null($this->container['transition_ease']) && !in_array($this->container['transition_ease'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'transition_ease', must be one of '%s'",
+                $this->container['transition_ease'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getLoadingStyleAllowableValues();
+        if (!is_null($this->container['loading_style']) && !in_array($this->container['loading_style'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'loading_style', must be one of '%s'",
+                $this->container['loading_style'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['font_size']) && ($this->container['font_size'] > 22)) {
+            $invalidProperties[] = "invalid value for 'font_size', must be smaller than or equal to 22.";
+        }
+
+        if (!is_null($this->container['font_size']) && ($this->container['font_size'] < 11)) {
+            $invalidProperties[] = "invalid value for 'font_size', must be bigger than or equal to 11.";
+        }
+
+        if (!is_null($this->container['gap']) && ($this->container['gap'] > 24)) {
+            $invalidProperties[] = "invalid value for 'gap', must be smaller than or equal to 24.";
+        }
+
+        if (!is_null($this->container['gap']) && ($this->container['gap'] < 0)) {
+            $invalidProperties[] = "invalid value for 'gap', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['secondary_border_width']) && ($this->container['secondary_border_width'] > 6)) {
+            $invalidProperties[] = "invalid value for 'secondary_border_width', must be smaller than or equal to 6.";
+        }
+
+        if (!is_null($this->container['secondary_border_width']) && ($this->container['secondary_border_width'] < 0)) {
+            $invalidProperties[] = "invalid value for 'secondary_border_width', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['ghost_hover_tint']) && ($this->container['ghost_hover_tint'] > 30)) {
+            $invalidProperties[] = "invalid value for 'ghost_hover_tint', must be smaller than or equal to 30.";
+        }
+
+        if (!is_null($this->container['ghost_hover_tint']) && ($this->container['ghost_hover_tint'] < 0)) {
+            $invalidProperties[] = "invalid value for 'ghost_hover_tint', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -520,6 +944,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($primary_bg)) {
             throw new \InvalidArgumentException('non-nullable primary_bg cannot be null');
         }
+        if ((mb_strlen($primary_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $primary_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($primary_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$primary_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['primary_bg'] = $primary_bg;
 
         return $this;
@@ -547,6 +978,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($primary_text)) {
             throw new \InvalidArgumentException('non-nullable primary_text cannot be null');
         }
+        if ((mb_strlen($primary_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $primary_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($primary_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$primary_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['primary_text'] = $primary_text;
 
         return $this;
@@ -574,6 +1012,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($primary_border)) {
             throw new \InvalidArgumentException('non-nullable primary_border cannot be null');
         }
+        if ((mb_strlen($primary_border) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $primary_border when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($primary_border)))) {
+            throw new \InvalidArgumentException("invalid value for \$primary_border when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['primary_border'] = $primary_border;
 
         return $this;
@@ -592,7 +1037,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     /**
      * Sets border_width
      *
-     * @param int|null $border_width Border width (px)
+     * @param int|null $border_width Border width (px, 0 to 6)
      *
      * @return self
      */
@@ -627,7 +1072,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     /**
      * Sets radius
      *
-     * @param int|null $radius Radius (px)
+     * @param int|null $radius Radius (px, 0 to 40)
      *
      * @return self
      */
@@ -662,7 +1107,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     /**
      * Sets padding_y
      *
-     * @param int|null $padding_y Padding (vertical) (px)
+     * @param int|null $padding_y Padding (vertical) (px, 0 to 32)
      *
      * @return self
      */
@@ -697,7 +1142,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
     /**
      * Sets padding_x
      *
-     * @param int|null $padding_x Padding (horizontal) (px)
+     * @param int|null $padding_x Padding (horizontal) (px, 0 to 48)
      *
      * @return self
      */
@@ -715,6 +1160,43 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         }
 
         $this->container['padding_x'] = $padding_x;
+
+        return $this;
+    }
+
+    /**
+     * Gets link_padding
+     *
+     * @return string|null
+     */
+    public function getLinkPadding()
+    {
+        return $this->container['link_padding'];
+    }
+
+    /**
+     * Sets link_padding
+     *
+     * @param string|null $link_padding Link blocks use this padding
+     *
+     * @return self
+     */
+    public function setLinkPadding($link_padding)
+    {
+        if (is_null($link_padding)) {
+            throw new \InvalidArgumentException('non-nullable link_padding cannot be null');
+        }
+        $allowedValues = $this->getLinkPaddingAllowableValues();
+        if (!in_array($link_padding, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'link_padding', must be one of '%s'",
+                    $link_padding,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['link_padding'] = $link_padding;
 
         return $this;
     }
@@ -852,6 +1334,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($secondary_bg)) {
             throw new \InvalidArgumentException('non-nullable secondary_bg cannot be null');
         }
+        if ((mb_strlen($secondary_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $secondary_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($secondary_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$secondary_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['secondary_bg'] = $secondary_bg;
 
         return $this;
@@ -879,6 +1368,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($secondary_text)) {
             throw new \InvalidArgumentException('non-nullable secondary_text cannot be null');
         }
+        if ((mb_strlen($secondary_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $secondary_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($secondary_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$secondary_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['secondary_text'] = $secondary_text;
 
         return $this;
@@ -906,6 +1402,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($secondary_border)) {
             throw new \InvalidArgumentException('non-nullable secondary_border cannot be null');
         }
+        if ((mb_strlen($secondary_border) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $secondary_border when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($secondary_border)))) {
+            throw new \InvalidArgumentException("invalid value for \$secondary_border when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['secondary_border'] = $secondary_border;
 
         return $this;
@@ -933,7 +1436,549 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons implements ModelIn
         if (is_null($ghost_text)) {
             throw new \InvalidArgumentException('non-nullable ghost_text cannot be null');
         }
+        if ((mb_strlen($ghost_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $ghost_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($ghost_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$ghost_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['ghost_text'] = $ghost_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_text
+     *
+     * @return string|null
+     */
+    public function getAutoText()
+    {
+        return $this->container['auto_text'];
+    }
+
+    /**
+     * Sets auto_text
+     *
+     * @param string|null $auto_text Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+     *
+     * @return self
+     */
+    public function setAutoText($auto_text)
+    {
+        if (is_null($auto_text)) {
+            throw new \InvalidArgumentException('non-nullable auto_text cannot be null');
+        }
+        $allowedValues = $this->getAutoTextAllowableValues();
+        if (!in_array($auto_text, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'auto_text', must be one of '%s'",
+                    $auto_text,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['auto_text'] = $auto_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets hover
+     *
+     * @return string|null
+     */
+    public function getHover()
+    {
+        return $this->container['hover'];
+    }
+
+    /**
+     * Sets hover
+     *
+     * @param string|null $hover Hover
+     *
+     * @return self
+     */
+    public function setHover($hover)
+    {
+        if (is_null($hover)) {
+            throw new \InvalidArgumentException('non-nullable hover cannot be null');
+        }
+        $allowedValues = $this->getHoverAllowableValues();
+        if (!in_array($hover, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'hover', must be one of '%s'",
+                    $hover,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['hover'] = $hover;
+
+        return $this;
+    }
+
+    /**
+     * Gets hover_amount
+     *
+     * @return int|null
+     */
+    public function getHoverAmount()
+    {
+        return $this->container['hover_amount'];
+    }
+
+    /**
+     * Sets hover_amount
+     *
+     * @param int|null $hover_amount Hover amount (%, 0 to 30)
+     *
+     * @return self
+     */
+    public function setHoverAmount($hover_amount)
+    {
+        if (is_null($hover_amount)) {
+            throw new \InvalidArgumentException('non-nullable hover_amount cannot be null');
+        }
+
+        if (($hover_amount > 30)) {
+            throw new \InvalidArgumentException('invalid value for $hover_amount when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 30.');
+        }
+        if (($hover_amount < 0)) {
+            throw new \InvalidArgumentException('invalid value for $hover_amount when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 0.');
+        }
+
+        $this->container['hover_amount'] = $hover_amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets hover_bg
+     *
+     * @return string|null
+     */
+    public function getHoverBg()
+    {
+        return $this->container['hover_bg'];
+    }
+
+    /**
+     * Sets hover_bg
+     *
+     * @param string|null $hover_bg Primary background on hover
+     *
+     * @return self
+     */
+    public function setHoverBg($hover_bg)
+    {
+        if (is_null($hover_bg)) {
+            throw new \InvalidArgumentException('non-nullable hover_bg cannot be null');
+        }
+        if ((mb_strlen($hover_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $hover_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($hover_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$hover_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['hover_bg'] = $hover_bg;
+
+        return $this;
+    }
+
+    /**
+     * Gets hover_text
+     *
+     * @return string|null
+     */
+    public function getHoverText()
+    {
+        return $this->container['hover_text'];
+    }
+
+    /**
+     * Sets hover_text
+     *
+     * @param string|null $hover_text Primary text on hover
+     *
+     * @return self
+     */
+    public function setHoverText($hover_text)
+    {
+        if (is_null($hover_text)) {
+            throw new \InvalidArgumentException('non-nullable hover_text cannot be null');
+        }
+        if ((mb_strlen($hover_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $hover_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($hover_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$hover_text when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['hover_text'] = $hover_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets link_hover
+     *
+     * @return string|null
+     */
+    public function getLinkHover()
+    {
+        return $this->container['link_hover'];
+    }
+
+    /**
+     * Sets link_hover
+     *
+     * @param string|null $link_hover Link blocks use this hover/press too
+     *
+     * @return self
+     */
+    public function setLinkHover($link_hover)
+    {
+        if (is_null($link_hover)) {
+            throw new \InvalidArgumentException('non-nullable link_hover cannot be null');
+        }
+        $allowedValues = $this->getLinkHoverAllowableValues();
+        if (!in_array($link_hover, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'link_hover', must be one of '%s'",
+                    $link_hover,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['link_hover'] = $link_hover;
+
+        return $this;
+    }
+
+    /**
+     * Gets feedback_style
+     *
+     * @return string|null
+     */
+    public function getFeedbackStyle()
+    {
+        return $this->container['feedback_style'];
+    }
+
+    /**
+     * Sets feedback_style
+     *
+     * @param string|null $feedback_style Link \"Copied\" feedback
+     *
+     * @return self
+     */
+    public function setFeedbackStyle($feedback_style)
+    {
+        if (is_null($feedback_style)) {
+            throw new \InvalidArgumentException('non-nullable feedback_style cannot be null');
+        }
+        $allowedValues = $this->getFeedbackStyleAllowableValues();
+        if (!in_array($feedback_style, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'feedback_style', must be one of '%s'",
+                    $feedback_style,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['feedback_style'] = $feedback_style;
+
+        return $this;
+    }
+
+    /**
+     * Gets press_scale
+     *
+     * @return int|null
+     */
+    public function getPressScale()
+    {
+        return $this->container['press_scale'];
+    }
+
+    /**
+     * Sets press_scale
+     *
+     * @param int|null $press_scale Size while pressed (%, 90 to 100)
+     *
+     * @return self
+     */
+    public function setPressScale($press_scale)
+    {
+        if (is_null($press_scale)) {
+            throw new \InvalidArgumentException('non-nullable press_scale cannot be null');
+        }
+
+        if (($press_scale > 100)) {
+            throw new \InvalidArgumentException('invalid value for $press_scale when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 100.');
+        }
+        if (($press_scale < 90)) {
+            throw new \InvalidArgumentException('invalid value for $press_scale when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 90.');
+        }
+
+        $this->container['press_scale'] = $press_scale;
+
+        return $this;
+    }
+
+    /**
+     * Gets transition_ms
+     *
+     * @return int|null
+     */
+    public function getTransitionMs()
+    {
+        return $this->container['transition_ms'];
+    }
+
+    /**
+     * Sets transition_ms
+     *
+     * @param int|null $transition_ms Hover/press transition (ms, 0 to 600)
+     *
+     * @return self
+     */
+    public function setTransitionMs($transition_ms)
+    {
+        if (is_null($transition_ms)) {
+            throw new \InvalidArgumentException('non-nullable transition_ms cannot be null');
+        }
+
+        if (($transition_ms > 600)) {
+            throw new \InvalidArgumentException('invalid value for $transition_ms when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 600.');
+        }
+        if (($transition_ms < 0)) {
+            throw new \InvalidArgumentException('invalid value for $transition_ms when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 0.');
+        }
+
+        $this->container['transition_ms'] = $transition_ms;
+
+        return $this;
+    }
+
+    /**
+     * Gets transition_ease
+     *
+     * @return string|null
+     */
+    public function getTransitionEase()
+    {
+        return $this->container['transition_ease'];
+    }
+
+    /**
+     * Sets transition_ease
+     *
+     * @param string|null $transition_ease Hover/press easing
+     *
+     * @return self
+     */
+    public function setTransitionEase($transition_ease)
+    {
+        if (is_null($transition_ease)) {
+            throw new \InvalidArgumentException('non-nullable transition_ease cannot be null');
+        }
+        $allowedValues = $this->getTransitionEaseAllowableValues();
+        if (!in_array($transition_ease, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'transition_ease', must be one of '%s'",
+                    $transition_ease,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['transition_ease'] = $transition_ease;
+
+        return $this;
+    }
+
+    /**
+     * Gets loading_style
+     *
+     * @return string|null
+     */
+    public function getLoadingStyle()
+    {
+        return $this->container['loading_style'];
+    }
+
+    /**
+     * Sets loading_style
+     *
+     * @param string|null $loading_style While submitting
+     *
+     * @return self
+     */
+    public function setLoadingStyle($loading_style)
+    {
+        if (is_null($loading_style)) {
+            throw new \InvalidArgumentException('non-nullable loading_style cannot be null');
+        }
+        $allowedValues = $this->getLoadingStyleAllowableValues();
+        if (!in_array($loading_style, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'loading_style', must be one of '%s'",
+                    $loading_style,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['loading_style'] = $loading_style;
+
+        return $this;
+    }
+
+    /**
+     * Gets font_size
+     *
+     * @return int|null
+     */
+    public function getFontSize()
+    {
+        return $this->container['font_size'];
+    }
+
+    /**
+     * Sets font_size
+     *
+     * @param int|null $font_size Text size (px, 11 to 22)
+     *
+     * @return self
+     */
+    public function setFontSize($font_size)
+    {
+        if (is_null($font_size)) {
+            throw new \InvalidArgumentException('non-nullable font_size cannot be null');
+        }
+
+        if (($font_size > 22)) {
+            throw new \InvalidArgumentException('invalid value for $font_size when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 22.');
+        }
+        if (($font_size < 11)) {
+            throw new \InvalidArgumentException('invalid value for $font_size when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 11.');
+        }
+
+        $this->container['font_size'] = $font_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets gap
+     *
+     * @return int|null
+     */
+    public function getGap()
+    {
+        return $this->container['gap'];
+    }
+
+    /**
+     * Sets gap
+     *
+     * @param int|null $gap Gap between icon and text (px, 0 to 24)
+     *
+     * @return self
+     */
+    public function setGap($gap)
+    {
+        if (is_null($gap)) {
+            throw new \InvalidArgumentException('non-nullable gap cannot be null');
+        }
+
+        if (($gap > 24)) {
+            throw new \InvalidArgumentException('invalid value for $gap when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 24.');
+        }
+        if (($gap < 0)) {
+            throw new \InvalidArgumentException('invalid value for $gap when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 0.');
+        }
+
+        $this->container['gap'] = $gap;
+
+        return $this;
+    }
+
+    /**
+     * Gets secondary_border_width
+     *
+     * @return int|null
+     */
+    public function getSecondaryBorderWidth()
+    {
+        return $this->container['secondary_border_width'];
+    }
+
+    /**
+     * Sets secondary_border_width
+     *
+     * @param int|null $secondary_border_width Secondary border width (px, 0 to 6)
+     *
+     * @return self
+     */
+    public function setSecondaryBorderWidth($secondary_border_width)
+    {
+        if (is_null($secondary_border_width)) {
+            throw new \InvalidArgumentException('non-nullable secondary_border_width cannot be null');
+        }
+
+        if (($secondary_border_width > 6)) {
+            throw new \InvalidArgumentException('invalid value for $secondary_border_width when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 6.');
+        }
+        if (($secondary_border_width < 0)) {
+            throw new \InvalidArgumentException('invalid value for $secondary_border_width when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 0.');
+        }
+
+        $this->container['secondary_border_width'] = $secondary_border_width;
+
+        return $this;
+    }
+
+    /**
+     * Gets ghost_hover_tint
+     *
+     * @return int|null
+     */
+    public function getGhostHoverTint()
+    {
+        return $this->container['ghost_hover_tint'];
+    }
+
+    /**
+     * Sets ghost_hover_tint
+     *
+     * @param int|null $ghost_hover_tint Ghost hover tint (%, 0 to 30)
+     *
+     * @return self
+     */
+    public function setGhostHoverTint($ghost_hover_tint)
+    {
+        if (is_null($ghost_hover_tint)) {
+            throw new \InvalidArgumentException('non-nullable ghost_hover_tint cannot be null');
+        }
+
+        if (($ghost_hover_tint > 30)) {
+            throw new \InvalidArgumentException('invalid value for $ghost_hover_tint when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be smaller than or equal to 30.');
+        }
+        if (($ghost_hover_tint < 0)) {
+            throw new \InvalidArgumentException('invalid value for $ghost_hover_tint when calling PagesThemeRequestThemeResponsiveMobileComponentsButtons., must be bigger than or equal to 0.');
+        }
+
+        $this->container['ghost_hover_tint'] = $ghost_hover_tint;
 
         return $this;
     }

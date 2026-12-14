@@ -57,7 +57,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'pixel_id' => 'string'
+        'pixel_id' => 'string',
+        'extra' => 'array<string,string>'
     ];
 
     /**
@@ -68,7 +69,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'pixel_id' => null
+        'pixel_id' => null,
+        'extra' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'pixel_id' => false
+        'pixel_id' => false,
+        'extra' => false
     ];
 
     /**
@@ -166,7 +169,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'pixel_id' => 'pixelId'
+        'pixel_id' => 'pixelId',
+        'extra' => 'extra'
     ];
 
     /**
@@ -175,7 +179,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'pixel_id' => 'setPixelId'
+        'pixel_id' => 'setPixelId',
+        'extra' => 'setExtra'
     ];
 
     /**
@@ -184,7 +189,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'pixel_id' => 'getPixelId'
+        'pixel_id' => 'getPixelId',
+        'extra' => 'getExtra'
     ];
 
     /**
@@ -245,6 +251,7 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('pixel_id', $data ?? [], null);
+        $this->setIfExists('extra', $data ?? [], null);
     }
 
     /**
@@ -277,8 +284,8 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['pixel_id'] === null) {
             $invalidProperties[] = "'pixel_id' can't be null";
         }
-        if ((mb_strlen($this->container['pixel_id']) > 64)) {
-            $invalidProperties[] = "invalid value for 'pixel_id', the character length must be smaller than or equal to 64.";
+        if ((mb_strlen($this->container['pixel_id']) > 96)) {
+            $invalidProperties[] = "invalid value for 'pixel_id', the character length must be smaller than or equal to 96.";
         }
 
         return $invalidProperties;
@@ -318,11 +325,38 @@ class PixelsSetRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($pixel_id)) {
             throw new \InvalidArgumentException('non-nullable pixel_id cannot be null');
         }
-        if ((mb_strlen($pixel_id) > 64)) {
-            throw new \InvalidArgumentException('invalid length for $pixel_id when calling PixelsSetRequest., must be smaller than or equal to 64.');
+        if ((mb_strlen($pixel_id) > 96)) {
+            throw new \InvalidArgumentException('invalid length for $pixel_id when calling PixelsSetRequest., must be smaller than or equal to 96.');
         }
 
         $this->container['pixel_id'] = $pixel_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets extra
+     *
+     * @return array<string,string>|null
+     */
+    public function getExtra()
+    {
+        return $this->container['extra'];
+    }
+
+    /**
+     * Sets extra
+     *
+     * @param array<string,string>|null $extra Provider fields (see pixels.list `fields`) and `category`: analytics | marketing.
+     *
+     * @return self
+     */
+    public function setExtra($extra)
+    {
+        if (is_null($extra)) {
+            throw new \InvalidArgumentException('non-nullable extra cannot be null');
+        }
+        $this->container['extra'] = $extra;
 
         return $this;
     }

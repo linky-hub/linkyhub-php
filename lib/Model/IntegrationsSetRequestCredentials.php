@@ -62,7 +62,8 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         'server_prefix' => 'string',
         'publication_id' => 'string',
         'webhook_url' => 'string',
-        'webhook_secret' => 'string'
+        'webhook_secret' => 'string',
+        'tag_api_key' => 'string'
     ];
 
     /**
@@ -78,7 +79,8 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         'server_prefix' => null,
         'publication_id' => null,
         'webhook_url' => 'uri',
-        'webhook_secret' => null
+        'webhook_secret' => null,
+        'tag_api_key' => null
     ];
 
     /**
@@ -92,7 +94,8 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         'server_prefix' => false,
         'publication_id' => false,
         'webhook_url' => false,
-        'webhook_secret' => false
+        'webhook_secret' => false,
+        'tag_api_key' => false
     ];
 
     /**
@@ -186,7 +189,8 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         'server_prefix' => 'serverPrefix',
         'publication_id' => 'publicationId',
         'webhook_url' => 'webhookUrl',
-        'webhook_secret' => 'webhookSecret'
+        'webhook_secret' => 'webhookSecret',
+        'tag_api_key' => 'tagApiKey'
     ];
 
     /**
@@ -200,7 +204,8 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         'server_prefix' => 'setServerPrefix',
         'publication_id' => 'setPublicationId',
         'webhook_url' => 'setWebhookUrl',
-        'webhook_secret' => 'setWebhookSecret'
+        'webhook_secret' => 'setWebhookSecret',
+        'tag_api_key' => 'setTagApiKey'
     ];
 
     /**
@@ -214,7 +219,8 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         'server_prefix' => 'getServerPrefix',
         'publication_id' => 'getPublicationId',
         'webhook_url' => 'getWebhookUrl',
-        'webhook_secret' => 'getWebhookSecret'
+        'webhook_secret' => 'getWebhookSecret',
+        'tag_api_key' => 'getTagApiKey'
     ];
 
     /**
@@ -280,6 +286,7 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         $this->setIfExists('publication_id', $data ?? [], null);
         $this->setIfExists('webhook_url', $data ?? [], null);
         $this->setIfExists('webhook_secret', $data ?? [], null);
+        $this->setIfExists('tag_api_key', $data ?? [], null);
     }
 
     /**
@@ -327,6 +334,10 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
 
         if (!is_null($this->container['webhook_secret']) && (mb_strlen($this->container['webhook_secret']) > 200)) {
             $invalidProperties[] = "invalid value for 'webhook_secret', the character length must be smaller than or equal to 200.";
+        }
+
+        if (!is_null($this->container['tag_api_key']) && (mb_strlen($this->container['tag_api_key']) > 200)) {
+            $invalidProperties[] = "invalid value for 'tag_api_key', the character length must be smaller than or equal to 200.";
         }
 
         return $invalidProperties;
@@ -522,6 +533,37 @@ class IntegrationsSetRequestCredentials implements ModelInterface, ArrayAccess, 
         }
 
         $this->container['webhook_secret'] = $webhook_secret;
+
+        return $this;
+    }
+
+    /**
+     * Gets tag_api_key
+     *
+     * @return string|null
+     */
+    public function getTagApiKey()
+    {
+        return $this->container['tag_api_key'];
+    }
+
+    /**
+     * Sets tag_api_key
+     *
+     * @param string|null $tag_api_key tag_api_key
+     *
+     * @return self
+     */
+    public function setTagApiKey($tag_api_key)
+    {
+        if (is_null($tag_api_key)) {
+            throw new \InvalidArgumentException('non-nullable tag_api_key cannot be null');
+        }
+        if ((mb_strlen($tag_api_key) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $tag_api_key when calling IntegrationsSetRequestCredentials., must be smaller than or equal to 200.');
+        }
+
+        $this->container['tag_api_key'] = $tag_api_key;
 
         return $this;
     }

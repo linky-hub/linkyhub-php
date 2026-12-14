@@ -766,7 +766,7 @@ class ProductsApi
     /**
      * Operation productsFilesAdd
      *
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      *
      * @param  string $product_id product_id (required)
      * @param  string $file file (required)
@@ -786,7 +786,7 @@ class ProductsApi
     /**
      * Operation productsFilesAddWithHttpInfo
      *
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
@@ -887,7 +887,7 @@ class ProductsApi
     /**
      * Operation productsFilesAddAsync
      *
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
@@ -910,7 +910,7 @@ class ProductsApi
     /**
      * Operation productsFilesAddAsyncWithHttpInfo
      *
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      *
      * @param  string $product_id (required)
      * @param  string $file (required)
