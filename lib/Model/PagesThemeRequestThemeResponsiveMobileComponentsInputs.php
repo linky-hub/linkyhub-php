@@ -72,7 +72,11 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         'shadow' => 'string',
         'blur' => 'int',
         'error_color' => 'string',
-        'scheme' => 'string'
+        'scheme' => 'string',
+        'font_size' => 'int',
+        'hover_border_color' => 'string',
+        'label_color' => 'string',
+        'label_size' => 'int'
     ];
 
     /**
@@ -83,22 +87,26 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'bg' => null,
-        'text' => null,
-        'placeholder' => null,
-        'border_color' => null,
+        'bg' => 'color',
+        'text' => 'color',
+        'placeholder' => 'color',
+        'border_color' => 'color',
         'border_width' => null,
         'border_style' => null,
         'radius' => null,
         'padding_y' => null,
         'padding_x' => null,
-        'focus_color' => null,
+        'focus_color' => 'color',
         'focus_width' => null,
         'focus_offset' => null,
         'shadow' => null,
         'blur' => null,
-        'error_color' => null,
-        'scheme' => null
+        'error_color' => 'color',
+        'scheme' => null,
+        'font_size' => null,
+        'hover_border_color' => 'color',
+        'label_color' => 'color',
+        'label_size' => null
     ];
 
     /**
@@ -122,7 +130,11 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         'shadow' => false,
         'blur' => false,
         'error_color' => false,
-        'scheme' => false
+        'scheme' => false,
+        'font_size' => false,
+        'hover_border_color' => false,
+        'label_color' => false,
+        'label_size' => false
     ];
 
     /**
@@ -226,7 +238,11 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         'shadow' => 'shadow',
         'blur' => 'blur',
         'error_color' => 'errorColor',
-        'scheme' => 'scheme'
+        'scheme' => 'scheme',
+        'font_size' => 'fontSize',
+        'hover_border_color' => 'hoverBorderColor',
+        'label_color' => 'labelColor',
+        'label_size' => 'labelSize'
     ];
 
     /**
@@ -250,7 +266,11 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         'shadow' => 'setShadow',
         'blur' => 'setBlur',
         'error_color' => 'setErrorColor',
-        'scheme' => 'setScheme'
+        'scheme' => 'setScheme',
+        'font_size' => 'setFontSize',
+        'hover_border_color' => 'setHoverBorderColor',
+        'label_color' => 'setLabelColor',
+        'label_size' => 'setLabelSize'
     ];
 
     /**
@@ -274,7 +294,11 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         'shadow' => 'getShadow',
         'blur' => 'getBlur',
         'error_color' => 'getErrorColor',
-        'scheme' => 'getScheme'
+        'scheme' => 'getScheme',
+        'font_size' => 'getFontSize',
+        'hover_border_color' => 'getHoverBorderColor',
+        'label_color' => 'getLabelColor',
+        'label_size' => 'getLabelSize'
     ];
 
     /**
@@ -407,6 +431,10 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         $this->setIfExists('blur', $data ?? [], null);
         $this->setIfExists('error_color', $data ?? [], null);
         $this->setIfExists('scheme', $data ?? [], null);
+        $this->setIfExists('font_size', $data ?? [], null);
+        $this->setIfExists('hover_border_color', $data ?? [], null);
+        $this->setIfExists('label_color', $data ?? [], null);
+        $this->setIfExists('label_size', $data ?? [], null);
     }
 
     /**
@@ -435,6 +463,38 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['bg']) && (mb_strlen($this->container['bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['bg'])) {
+            $invalidProperties[] = "invalid value for 'bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['text']) && (mb_strlen($this->container['text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['text'])) {
+            $invalidProperties[] = "invalid value for 'text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['placeholder']) && (mb_strlen($this->container['placeholder']) > 120)) {
+            $invalidProperties[] = "invalid value for 'placeholder', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['placeholder']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['placeholder'])) {
+            $invalidProperties[] = "invalid value for 'placeholder', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['border_color']) && (mb_strlen($this->container['border_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'border_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['border_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['border_color'])) {
+            $invalidProperties[] = "invalid value for 'border_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
 
         if (!is_null($this->container['border_width']) && ($this->container['border_width'] > 8)) {
             $invalidProperties[] = "invalid value for 'border_width', must be smaller than or equal to 8.";
@@ -477,6 +537,14 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
             $invalidProperties[] = "invalid value for 'padding_x', must be bigger than or equal to 0.";
         }
 
+        if (!is_null($this->container['focus_color']) && (mb_strlen($this->container['focus_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'focus_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['focus_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['focus_color'])) {
+            $invalidProperties[] = "invalid value for 'focus_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['focus_width']) && ($this->container['focus_width'] > 8)) {
             $invalidProperties[] = "invalid value for 'focus_width', must be smaller than or equal to 8.";
         }
@@ -510,6 +578,14 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
             $invalidProperties[] = "invalid value for 'blur', must be bigger than or equal to 0.";
         }
 
+        if (!is_null($this->container['error_color']) && (mb_strlen($this->container['error_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'error_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['error_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['error_color'])) {
+            $invalidProperties[] = "invalid value for 'error_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         $allowedValues = $this->getSchemeAllowableValues();
         if (!is_null($this->container['scheme']) && !in_array($this->container['scheme'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -517,6 +593,38 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
                 $this->container['scheme'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['font_size']) && ($this->container['font_size'] > 20)) {
+            $invalidProperties[] = "invalid value for 'font_size', must be smaller than or equal to 20.";
+        }
+
+        if (!is_null($this->container['font_size']) && ($this->container['font_size'] < 12)) {
+            $invalidProperties[] = "invalid value for 'font_size', must be bigger than or equal to 12.";
+        }
+
+        if (!is_null($this->container['hover_border_color']) && (mb_strlen($this->container['hover_border_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'hover_border_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['hover_border_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['hover_border_color'])) {
+            $invalidProperties[] = "invalid value for 'hover_border_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['label_color']) && (mb_strlen($this->container['label_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'label_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['label_color']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['label_color'])) {
+            $invalidProperties[] = "invalid value for 'label_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['label_size']) && ($this->container['label_size'] > 18)) {
+            $invalidProperties[] = "invalid value for 'label_size', must be smaller than or equal to 18.";
+        }
+
+        if (!is_null($this->container['label_size']) && ($this->container['label_size'] < 10)) {
+            $invalidProperties[] = "invalid value for 'label_size', must be bigger than or equal to 10.";
         }
 
         return $invalidProperties;
@@ -556,6 +664,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         if (is_null($bg)) {
             throw new \InvalidArgumentException('non-nullable bg cannot be null');
         }
+        if ((mb_strlen($bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $bg when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$bg when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['bg'] = $bg;
 
         return $this;
@@ -583,6 +698,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         if (is_null($text)) {
             throw new \InvalidArgumentException('non-nullable text cannot be null');
         }
+        if ((mb_strlen($text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $text when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($text)))) {
+            throw new \InvalidArgumentException("invalid value for \$text when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['text'] = $text;
 
         return $this;
@@ -610,6 +732,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         if (is_null($placeholder)) {
             throw new \InvalidArgumentException('non-nullable placeholder cannot be null');
         }
+        if ((mb_strlen($placeholder) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $placeholder when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($placeholder)))) {
+            throw new \InvalidArgumentException("invalid value for \$placeholder when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['placeholder'] = $placeholder;
 
         return $this;
@@ -637,6 +766,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         if (is_null($border_color)) {
             throw new \InvalidArgumentException('non-nullable border_color cannot be null');
         }
+        if ((mb_strlen($border_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $border_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($border_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$border_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['border_color'] = $border_color;
 
         return $this;
@@ -655,7 +791,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets border_width
      *
-     * @param int|null $border_width Border width (px)
+     * @param int|null $border_width Border width (px, 0 to 8)
      *
      * @return self
      */
@@ -727,7 +863,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets radius
      *
-     * @param int|null $radius Radius (px)
+     * @param int|null $radius Radius (px, 0 to 40)
      *
      * @return self
      */
@@ -762,7 +898,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets padding_y
      *
-     * @param int|null $padding_y Padding (vertical) (px)
+     * @param int|null $padding_y Padding (vertical) (px, 0 to 32)
      *
      * @return self
      */
@@ -797,7 +933,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets padding_x
      *
-     * @param int|null $padding_x Padding (horizontal) (px)
+     * @param int|null $padding_x Padding (horizontal) (px, 0 to 40)
      *
      * @return self
      */
@@ -841,6 +977,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         if (is_null($focus_color)) {
             throw new \InvalidArgumentException('non-nullable focus_color cannot be null');
         }
+        if ((mb_strlen($focus_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $focus_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($focus_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$focus_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['focus_color'] = $focus_color;
 
         return $this;
@@ -859,7 +1002,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets focus_width
      *
-     * @param int|null $focus_width Focus ring width (px)
+     * @param int|null $focus_width Focus ring width (px, 0 to 8)
      *
      * @return self
      */
@@ -894,7 +1037,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets focus_offset
      *
-     * @param int|null $focus_offset Focus ring offset (px)
+     * @param int|null $focus_offset Focus ring offset (px, -4 to 8)
      *
      * @return self
      */
@@ -966,7 +1109,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
     /**
      * Sets blur
      *
-     * @param int|null $blur Glass blur (px)
+     * @param int|null $blur Glass blur (px, 0 to 40)
      *
      * @return self
      */
@@ -1010,6 +1153,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
         if (is_null($error_color)) {
             throw new \InvalidArgumentException('non-nullable error_color cannot be null');
         }
+        if ((mb_strlen($error_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $error_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($error_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$error_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['error_color'] = $error_color;
 
         return $this;
@@ -1048,6 +1198,144 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs implements ModelInt
             );
         }
         $this->container['scheme'] = $scheme;
+
+        return $this;
+    }
+
+    /**
+     * Gets font_size
+     *
+     * @return int|null
+     */
+    public function getFontSize()
+    {
+        return $this->container['font_size'];
+    }
+
+    /**
+     * Sets font_size
+     *
+     * @param int|null $font_size Text size (px, 12 to 20)
+     *
+     * @return self
+     */
+    public function setFontSize($font_size)
+    {
+        if (is_null($font_size)) {
+            throw new \InvalidArgumentException('non-nullable font_size cannot be null');
+        }
+
+        if (($font_size > 20)) {
+            throw new \InvalidArgumentException('invalid value for $font_size when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 20.');
+        }
+        if (($font_size < 12)) {
+            throw new \InvalidArgumentException('invalid value for $font_size when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be bigger than or equal to 12.');
+        }
+
+        $this->container['font_size'] = $font_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets hover_border_color
+     *
+     * @return string|null
+     */
+    public function getHoverBorderColor()
+    {
+        return $this->container['hover_border_color'];
+    }
+
+    /**
+     * Sets hover_border_color
+     *
+     * @param string|null $hover_border_color Border colour on hover
+     *
+     * @return self
+     */
+    public function setHoverBorderColor($hover_border_color)
+    {
+        if (is_null($hover_border_color)) {
+            throw new \InvalidArgumentException('non-nullable hover_border_color cannot be null');
+        }
+        if ((mb_strlen($hover_border_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $hover_border_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($hover_border_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$hover_border_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['hover_border_color'] = $hover_border_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets label_color
+     *
+     * @return string|null
+     */
+    public function getLabelColor()
+    {
+        return $this->container['label_color'];
+    }
+
+    /**
+     * Sets label_color
+     *
+     * @param string|null $label_color Label colour
+     *
+     * @return self
+     */
+    public function setLabelColor($label_color)
+    {
+        if (is_null($label_color)) {
+            throw new \InvalidArgumentException('non-nullable label_color cannot be null');
+        }
+        if ((mb_strlen($label_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $label_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($label_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$label_color when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['label_color'] = $label_color;
+
+        return $this;
+    }
+
+    /**
+     * Gets label_size
+     *
+     * @return int|null
+     */
+    public function getLabelSize()
+    {
+        return $this->container['label_size'];
+    }
+
+    /**
+     * Sets label_size
+     *
+     * @param int|null $label_size Label size (px, 10 to 18)
+     *
+     * @return self
+     */
+    public function setLabelSize($label_size)
+    {
+        if (is_null($label_size)) {
+            throw new \InvalidArgumentException('non-nullable label_size cannot be null');
+        }
+
+        if (($label_size > 18)) {
+            throw new \InvalidArgumentException('invalid value for $label_size when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be smaller than or equal to 18.');
+        }
+        if (($label_size < 10)) {
+            throw new \InvalidArgumentException('invalid value for $label_size when calling PagesThemeRequestThemeResponsiveMobileComponentsInputs., must be bigger than or equal to 10.');
+        }
+
+        $this->container['label_size'] = $label_size;
 
         return $this;
     }

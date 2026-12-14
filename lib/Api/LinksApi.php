@@ -83,6 +83,12 @@ class LinksApi
         'linksList' => [
             'application/json',
         ],
+        'linksOptions' => [
+            'application/json',
+        ],
+        'linksStats' => [
+            'application/json',
+        ],
         'linksUpdate' => [
             'application/json',
         ],
@@ -958,6 +964,648 @@ class LinksApi
 
 
 
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation linksOptions
+     *
+     * Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+     *
+     * @param  string $link_id link_id (required)
+     * @param  \LinkyHub\Api\Model\LinksOptionsRequest $links_options_request links_options_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksOptions'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function linksOptions($link_id, $links_options_request, $idempotency_key = null, string $contentType = self::contentTypes['linksOptions'][0])
+    {
+        list($response) = $this->linksOptionsWithHttpInfo($link_id, $links_options_request, $idempotency_key, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation linksOptionsWithHttpInfo
+     *
+     * Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+     *
+     * @param  string $link_id (required)
+     * @param  \LinkyHub\Api\Model\LinksOptionsRequest $links_options_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksOptions'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function linksOptionsWithHttpInfo($link_id, $links_options_request, $idempotency_key = null, string $contentType = self::contentTypes['linksOptions'][0])
+    {
+        $request = $this->linksOptionsRequest($link_id, $links_options_request, $idempotency_key, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation linksOptionsAsync
+     *
+     * Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+     *
+     * @param  string $link_id (required)
+     * @param  \LinkyHub\Api\Model\LinksOptionsRequest $links_options_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksOptions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function linksOptionsAsync($link_id, $links_options_request, $idempotency_key = null, string $contentType = self::contentTypes['linksOptions'][0])
+    {
+        return $this->linksOptionsAsyncWithHttpInfo($link_id, $links_options_request, $idempotency_key, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation linksOptionsAsyncWithHttpInfo
+     *
+     * Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+     *
+     * @param  string $link_id (required)
+     * @param  \LinkyHub\Api\Model\LinksOptionsRequest $links_options_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksOptions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function linksOptionsAsyncWithHttpInfo($link_id, $links_options_request, $idempotency_key = null, string $contentType = self::contentTypes['linksOptions'][0])
+    {
+        $returnType = 'object';
+        $request = $this->linksOptionsRequest($link_id, $links_options_request, $idempotency_key, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'linksOptions'
+     *
+     * @param  string $link_id (required)
+     * @param  \LinkyHub\Api\Model\LinksOptionsRequest $links_options_request (required)
+     * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksOptions'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function linksOptionsRequest($link_id, $links_options_request, $idempotency_key = null, string $contentType = self::contentTypes['linksOptions'][0])
+    {
+
+        // verify the required parameter 'link_id' is set
+        if ($link_id === null || (is_array($link_id) && count($link_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $link_id when calling linksOptions'
+            );
+        }
+        if (strlen($link_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$link_id" when calling LinksApi.linksOptions, must be smaller than or equal to 64.');
+        }
+        if (strlen($link_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$link_id" when calling LinksApi.linksOptions, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'links_options_request' is set
+        if ($links_options_request === null || (is_array($links_options_request) && count($links_options_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $links_options_request when calling linksOptions'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksOptions, must be smaller than or equal to 255.');
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$idempotency_key" when calling LinksApi.linksOptions, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/links/{linkId}/options';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($link_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'linkId' . '}',
+                ObjectSerializer::toPathValue($link_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($links_options_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($links_options_request));
+            } else {
+                $httpBody = $links_options_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation linksStats
+     *
+     * A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+     *
+     * @param  string $link_id link_id (required)
+     * @param  string|null $range range (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksStats'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
+     */
+    public function linksStats($link_id, $range = null, string $contentType = self::contentTypes['linksStats'][0])
+    {
+        list($response) = $this->linksStatsWithHttpInfo($link_id, $range, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation linksStatsWithHttpInfo
+     *
+     * A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+     *
+     * @param  string $link_id (required)
+     * @param  string|null $range (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksStats'] to see the possible values for this operation
+     *
+     * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function linksStatsWithHttpInfo($link_id, $range = null, string $contentType = self::contentTypes['linksStats'][0])
+    {
+        $request = $this->linksStatsRequest($link_id, $range, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        'object',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                'object',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LinkyHub\Api\Model\ProfileGetDefaultResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation linksStatsAsync
+     *
+     * A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+     *
+     * @param  string $link_id (required)
+     * @param  string|null $range (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function linksStatsAsync($link_id, $range = null, string $contentType = self::contentTypes['linksStats'][0])
+    {
+        return $this->linksStatsAsyncWithHttpInfo($link_id, $range, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation linksStatsAsyncWithHttpInfo
+     *
+     * A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+     *
+     * @param  string $link_id (required)
+     * @param  string|null $range (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function linksStatsAsyncWithHttpInfo($link_id, $range = null, string $contentType = self::contentTypes['linksStats'][0])
+    {
+        $returnType = 'object';
+        $request = $this->linksStatsRequest($link_id, $range, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'linksStats'
+     *
+     * @param  string $link_id (required)
+     * @param  string|null $range (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['linksStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function linksStatsRequest($link_id, $range = null, string $contentType = self::contentTypes['linksStats'][0])
+    {
+
+        // verify the required parameter 'link_id' is set
+        if ($link_id === null || (is_array($link_id) && count($link_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $link_id when calling linksStats'
+            );
+        }
+        if (strlen($link_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$link_id" when calling LinksApi.linksStats, must be smaller than or equal to 64.');
+        }
+        if (strlen($link_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$link_id" when calling LinksApi.linksStats, must be bigger than or equal to 1.');
+        }
+        
+
+
+        $resourcePath = '/links/{linkId}/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $range,
+            'range', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($link_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'linkId' . '}',
+                ObjectSerializer::toPathValue($link_id),
+                $resourcePath
+            );
+        }
 
 
         $headers = $this->headerSelector->selectHeaders(

@@ -435,7 +435,7 @@ class ProfileApi
     /**
      * Operation profileAvatarUpload
      *
-     * Replace the avatar (multipart, part \&quot;file\&quot;).
+     * Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
      *
      * @param  string $file file (required)
      * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
@@ -454,7 +454,7 @@ class ProfileApi
     /**
      * Operation profileAvatarUploadWithHttpInfo
      *
-     * Replace the avatar (multipart, part \&quot;file\&quot;).
+     * Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
      *
      * @param  string $file (required)
      * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
@@ -554,7 +554,7 @@ class ProfileApi
     /**
      * Operation profileAvatarUploadAsync
      *
-     * Replace the avatar (multipart, part \&quot;file\&quot;).
+     * Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
      *
      * @param  string $file (required)
      * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
@@ -576,7 +576,7 @@ class ProfileApi
     /**
      * Operation profileAvatarUploadAsyncWithHttpInfo
      *
-     * Replace the avatar (multipart, part \&quot;file\&quot;).
+     * Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
      *
      * @param  string $file (required)
      * @param  string|null $idempotency_key A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)

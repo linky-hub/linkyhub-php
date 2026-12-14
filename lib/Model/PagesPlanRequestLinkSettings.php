@@ -66,7 +66,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         'auto_sponsored' => 'bool',
         'sponsored_domains' => 'string[]',
         'follow_domains' => 'string[]',
-        'nofollow_domains' => 'string[]'
+        'nofollow_domains' => 'string[]',
+        'default_gate' => 'string',
+        'attribution_days' => 'int'
     ];
 
     /**
@@ -86,7 +88,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         'auto_sponsored' => null,
         'sponsored_domains' => null,
         'follow_domains' => null,
-        'nofollow_domains' => null
+        'nofollow_domains' => null,
+        'default_gate' => null,
+        'attribution_days' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         'auto_sponsored' => false,
         'sponsored_domains' => false,
         'follow_domains' => false,
-        'nofollow_domains' => false
+        'nofollow_domains' => false,
+        'default_gate' => false,
+        'attribution_days' => false
     ];
 
     /**
@@ -202,7 +208,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         'auto_sponsored' => 'autoSponsored',
         'sponsored_domains' => 'sponsoredDomains',
         'follow_domains' => 'followDomains',
-        'nofollow_domains' => 'nofollowDomains'
+        'nofollow_domains' => 'nofollowDomains',
+        'default_gate' => 'defaultGate',
+        'attribution_days' => 'attributionDays'
     ];
 
     /**
@@ -220,7 +228,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         'auto_sponsored' => 'setAutoSponsored',
         'sponsored_domains' => 'setSponsoredDomains',
         'follow_domains' => 'setFollowDomains',
-        'nofollow_domains' => 'setNofollowDomains'
+        'nofollow_domains' => 'setNofollowDomains',
+        'default_gate' => 'setDefaultGate',
+        'attribution_days' => 'setAttributionDays'
     ];
 
     /**
@@ -238,7 +248,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         'auto_sponsored' => 'getAutoSponsored',
         'sponsored_domains' => 'getSponsoredDomains',
         'follow_domains' => 'getFollowDomains',
-        'nofollow_domains' => 'getNofollowDomains'
+        'nofollow_domains' => 'getNofollowDomains',
+        'default_gate' => 'getDefaultGate',
+        'attribution_days' => 'getAttributionDays'
     ];
 
     /**
@@ -286,6 +298,9 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
     public const LINK_ROUTING_TRACKED = 'tracked';
     public const DEFAULT_FOLLOW_NOFOLLOW = 'nofollow';
     public const DEFAULT_FOLLOW_FOLLOW = 'follow';
+    public const DEFAULT_GATE_NONE = 'none';
+    public const DEFAULT_GATE_SENSITIVE = 'sensitive';
+    public const DEFAULT_GATE_AGE = 'age';
 
     /**
      * Gets allowable values of the enum
@@ -314,6 +329,20 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDefaultGateAllowableValues()
+    {
+        return [
+            self::DEFAULT_GATE_NONE,
+            self::DEFAULT_GATE_SENSITIVE,
+            self::DEFAULT_GATE_AGE,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -338,6 +367,8 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('sponsored_domains', $data ?? [], null);
         $this->setIfExists('follow_domains', $data ?? [], null);
         $this->setIfExists('nofollow_domains', $data ?? [], null);
+        $this->setIfExists('default_gate', $data ?? [], null);
+        $this->setIfExists('attribution_days', $data ?? [], null);
     }
 
     /**
@@ -399,6 +430,23 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
                 $this->container['default_follow'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        $allowedValues = $this->getDefaultGateAllowableValues();
+        if (!is_null($this->container['default_gate']) && !in_array($this->container['default_gate'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'default_gate', must be one of '%s'",
+                $this->container['default_gate'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['attribution_days']) && ($this->container['attribution_days'] > 90)) {
+            $invalidProperties[] = "invalid value for 'attribution_days', must be smaller than or equal to 90.";
+        }
+
+        if (!is_null($this->container['attribution_days']) && ($this->container['attribution_days'] < 0)) {
+            $invalidProperties[] = "invalid value for 'attribution_days', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -718,6 +766,78 @@ class PagesPlanRequestLinkSettings implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable nofollow_domains cannot be null');
         }
         $this->container['nofollow_domains'] = $nofollow_domains;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_gate
+     *
+     * @return string|null
+     */
+    public function getDefaultGate()
+    {
+        return $this->container['default_gate'];
+    }
+
+    /**
+     * Sets default_gate
+     *
+     * @param string|null $default_gate Mark every link on the page as sensitive or age-restricted (links can override).
+     *
+     * @return self
+     */
+    public function setDefaultGate($default_gate)
+    {
+        if (is_null($default_gate)) {
+            throw new \InvalidArgumentException('non-nullable default_gate cannot be null');
+        }
+        $allowedValues = $this->getDefaultGateAllowableValues();
+        if (!in_array($default_gate, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'default_gate', must be one of '%s'",
+                    $default_gate,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['default_gate'] = $default_gate;
+
+        return $this;
+    }
+
+    /**
+     * Gets attribution_days
+     *
+     * @return int|null
+     */
+    public function getAttributionDays()
+    {
+        return $this->container['attribution_days'];
+    }
+
+    /**
+     * Sets attribution_days
+     *
+     * @param int|null $attribution_days Credit a sale to the last link clicked within this many days (0 = off).
+     *
+     * @return self
+     */
+    public function setAttributionDays($attribution_days)
+    {
+        if (is_null($attribution_days)) {
+            throw new \InvalidArgumentException('non-nullable attribution_days cannot be null');
+        }
+
+        if (($attribution_days > 90)) {
+            throw new \InvalidArgumentException('invalid value for $attribution_days when calling PagesPlanRequestLinkSettings., must be smaller than or equal to 90.');
+        }
+        if (($attribution_days < 0)) {
+            throw new \InvalidArgumentException('invalid value for $attribution_days when calling PagesPlanRequestLinkSettings., must be bigger than or equal to 0.');
+        }
+
+        $this->container['attribution_days'] = $attribution_days;
 
         return $this;
     }

@@ -57,14 +57,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
       * @var string[]
       */
     protected static $openAPITypes = [
+        'text' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsText',
         'inputs' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsInputs',
         'controls' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsControls',
         'slider' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSlider',
         'buttons' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsButtons',
         'page' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsPage',
+        'scrollers' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsScrollers',
         'surfaces' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSurfaces',
         'widgets' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsWidgets',
-        'spacing' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSpacing'
+        'commerce' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsCommerce',
+        'sheet' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSheet',
+        'behaviour' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsBehaviour',
+        'overlay' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsOverlay',
+        'disclosure' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsDisclosure',
+        'motion' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsMotion',
+        'feedback' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsFeedback',
+        'spacing' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSpacing',
+        'jump_nav' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsJumpNav',
+        'look' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsLook',
+        'media' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsMedia',
+        'labels' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsLabels',
+        'page_settings' => '\LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsPageSettings'
     ];
 
     /**
@@ -75,14 +89,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'text' => null,
         'inputs' => null,
         'controls' => null,
         'slider' => null,
         'buttons' => null,
         'page' => null,
+        'scrollers' => null,
         'surfaces' => null,
         'widgets' => null,
-        'spacing' => null
+        'commerce' => null,
+        'sheet' => null,
+        'behaviour' => null,
+        'overlay' => null,
+        'disclosure' => null,
+        'motion' => null,
+        'feedback' => null,
+        'spacing' => null,
+        'jump_nav' => null,
+        'look' => null,
+        'media' => null,
+        'labels' => null,
+        'page_settings' => null
     ];
 
     /**
@@ -91,14 +119,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'text' => false,
         'inputs' => false,
         'controls' => false,
         'slider' => false,
         'buttons' => false,
         'page' => false,
+        'scrollers' => false,
         'surfaces' => false,
         'widgets' => false,
-        'spacing' => false
+        'commerce' => false,
+        'sheet' => false,
+        'behaviour' => false,
+        'overlay' => false,
+        'disclosure' => false,
+        'motion' => false,
+        'feedback' => false,
+        'spacing' => false,
+        'jump_nav' => false,
+        'look' => false,
+        'media' => false,
+        'labels' => false,
+        'page_settings' => false
     ];
 
     /**
@@ -187,14 +229,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $attributeMap = [
+        'text' => 'text',
         'inputs' => 'inputs',
         'controls' => 'controls',
         'slider' => 'slider',
         'buttons' => 'buttons',
         'page' => 'page',
+        'scrollers' => 'scrollers',
         'surfaces' => 'surfaces',
         'widgets' => 'widgets',
-        'spacing' => 'spacing'
+        'commerce' => 'commerce',
+        'sheet' => 'sheet',
+        'behaviour' => 'behaviour',
+        'overlay' => 'overlay',
+        'disclosure' => 'disclosure',
+        'motion' => 'motion',
+        'feedback' => 'feedback',
+        'spacing' => 'spacing',
+        'jump_nav' => 'jumpNav',
+        'look' => 'look',
+        'media' => 'media',
+        'labels' => 'labels',
+        'page_settings' => 'pageSettings'
     ];
 
     /**
@@ -203,14 +259,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $setters = [
+        'text' => 'setText',
         'inputs' => 'setInputs',
         'controls' => 'setControls',
         'slider' => 'setSlider',
         'buttons' => 'setButtons',
         'page' => 'setPage',
+        'scrollers' => 'setScrollers',
         'surfaces' => 'setSurfaces',
         'widgets' => 'setWidgets',
-        'spacing' => 'setSpacing'
+        'commerce' => 'setCommerce',
+        'sheet' => 'setSheet',
+        'behaviour' => 'setBehaviour',
+        'overlay' => 'setOverlay',
+        'disclosure' => 'setDisclosure',
+        'motion' => 'setMotion',
+        'feedback' => 'setFeedback',
+        'spacing' => 'setSpacing',
+        'jump_nav' => 'setJumpNav',
+        'look' => 'setLook',
+        'media' => 'setMedia',
+        'labels' => 'setLabels',
+        'page_settings' => 'setPageSettings'
     ];
 
     /**
@@ -219,14 +289,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $getters = [
+        'text' => 'getText',
         'inputs' => 'getInputs',
         'controls' => 'getControls',
         'slider' => 'getSlider',
         'buttons' => 'getButtons',
         'page' => 'getPage',
+        'scrollers' => 'getScrollers',
         'surfaces' => 'getSurfaces',
         'widgets' => 'getWidgets',
-        'spacing' => 'getSpacing'
+        'commerce' => 'getCommerce',
+        'sheet' => 'getSheet',
+        'behaviour' => 'getBehaviour',
+        'overlay' => 'getOverlay',
+        'disclosure' => 'getDisclosure',
+        'motion' => 'getMotion',
+        'feedback' => 'getFeedback',
+        'spacing' => 'getSpacing',
+        'jump_nav' => 'getJumpNav',
+        'look' => 'getLook',
+        'media' => 'getMedia',
+        'labels' => 'getLabels',
+        'page_settings' => 'getPageSettings'
     ];
 
     /**
@@ -286,14 +370,28 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('text', $data ?? [], null);
         $this->setIfExists('inputs', $data ?? [], null);
         $this->setIfExists('controls', $data ?? [], null);
         $this->setIfExists('slider', $data ?? [], null);
         $this->setIfExists('buttons', $data ?? [], null);
         $this->setIfExists('page', $data ?? [], null);
+        $this->setIfExists('scrollers', $data ?? [], null);
         $this->setIfExists('surfaces', $data ?? [], null);
         $this->setIfExists('widgets', $data ?? [], null);
+        $this->setIfExists('commerce', $data ?? [], null);
+        $this->setIfExists('sheet', $data ?? [], null);
+        $this->setIfExists('behaviour', $data ?? [], null);
+        $this->setIfExists('overlay', $data ?? [], null);
+        $this->setIfExists('disclosure', $data ?? [], null);
+        $this->setIfExists('motion', $data ?? [], null);
+        $this->setIfExists('feedback', $data ?? [], null);
         $this->setIfExists('spacing', $data ?? [], null);
+        $this->setIfExists('jump_nav', $data ?? [], null);
+        $this->setIfExists('look', $data ?? [], null);
+        $this->setIfExists('media', $data ?? [], null);
+        $this->setIfExists('labels', $data ?? [], null);
+        $this->setIfExists('page_settings', $data ?? [], null);
     }
 
     /**
@@ -337,6 +435,33 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets text
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsText|null
+     */
+    public function getText()
+    {
+        return $this->container['text'];
+    }
+
+    /**
+     * Sets text
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsText|null $text text
+     *
+     * @return self
+     */
+    public function setText($text)
+    {
+        if (is_null($text)) {
+            throw new \InvalidArgumentException('non-nullable text cannot be null');
+        }
+        $this->container['text'] = $text;
+
+        return $this;
+    }
 
     /**
      * Gets inputs
@@ -474,6 +599,33 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
     }
 
     /**
+     * Gets scrollers
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsScrollers|null
+     */
+    public function getScrollers()
+    {
+        return $this->container['scrollers'];
+    }
+
+    /**
+     * Sets scrollers
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsScrollers|null $scrollers scrollers
+     *
+     * @return self
+     */
+    public function setScrollers($scrollers)
+    {
+        if (is_null($scrollers)) {
+            throw new \InvalidArgumentException('non-nullable scrollers cannot be null');
+        }
+        $this->container['scrollers'] = $scrollers;
+
+        return $this;
+    }
+
+    /**
      * Gets surfaces
      *
      * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSurfaces|null
@@ -528,6 +680,195 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
     }
 
     /**
+     * Gets commerce
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsCommerce|null
+     */
+    public function getCommerce()
+    {
+        return $this->container['commerce'];
+    }
+
+    /**
+     * Sets commerce
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsCommerce|null $commerce commerce
+     *
+     * @return self
+     */
+    public function setCommerce($commerce)
+    {
+        if (is_null($commerce)) {
+            throw new \InvalidArgumentException('non-nullable commerce cannot be null');
+        }
+        $this->container['commerce'] = $commerce;
+
+        return $this;
+    }
+
+    /**
+     * Gets sheet
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSheet|null
+     */
+    public function getSheet()
+    {
+        return $this->container['sheet'];
+    }
+
+    /**
+     * Sets sheet
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSheet|null $sheet sheet
+     *
+     * @return self
+     */
+    public function setSheet($sheet)
+    {
+        if (is_null($sheet)) {
+            throw new \InvalidArgumentException('non-nullable sheet cannot be null');
+        }
+        $this->container['sheet'] = $sheet;
+
+        return $this;
+    }
+
+    /**
+     * Gets behaviour
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsBehaviour|null
+     */
+    public function getBehaviour()
+    {
+        return $this->container['behaviour'];
+    }
+
+    /**
+     * Sets behaviour
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsBehaviour|null $behaviour behaviour
+     *
+     * @return self
+     */
+    public function setBehaviour($behaviour)
+    {
+        if (is_null($behaviour)) {
+            throw new \InvalidArgumentException('non-nullable behaviour cannot be null');
+        }
+        $this->container['behaviour'] = $behaviour;
+
+        return $this;
+    }
+
+    /**
+     * Gets overlay
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsOverlay|null
+     */
+    public function getOverlay()
+    {
+        return $this->container['overlay'];
+    }
+
+    /**
+     * Sets overlay
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsOverlay|null $overlay overlay
+     *
+     * @return self
+     */
+    public function setOverlay($overlay)
+    {
+        if (is_null($overlay)) {
+            throw new \InvalidArgumentException('non-nullable overlay cannot be null');
+        }
+        $this->container['overlay'] = $overlay;
+
+        return $this;
+    }
+
+    /**
+     * Gets disclosure
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsDisclosure|null
+     */
+    public function getDisclosure()
+    {
+        return $this->container['disclosure'];
+    }
+
+    /**
+     * Sets disclosure
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsDisclosure|null $disclosure disclosure
+     *
+     * @return self
+     */
+    public function setDisclosure($disclosure)
+    {
+        if (is_null($disclosure)) {
+            throw new \InvalidArgumentException('non-nullable disclosure cannot be null');
+        }
+        $this->container['disclosure'] = $disclosure;
+
+        return $this;
+    }
+
+    /**
+     * Gets motion
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsMotion|null
+     */
+    public function getMotion()
+    {
+        return $this->container['motion'];
+    }
+
+    /**
+     * Sets motion
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsMotion|null $motion motion
+     *
+     * @return self
+     */
+    public function setMotion($motion)
+    {
+        if (is_null($motion)) {
+            throw new \InvalidArgumentException('non-nullable motion cannot be null');
+        }
+        $this->container['motion'] = $motion;
+
+        return $this;
+    }
+
+    /**
+     * Gets feedback
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsFeedback|null
+     */
+    public function getFeedback()
+    {
+        return $this->container['feedback'];
+    }
+
+    /**
+     * Sets feedback
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsFeedback|null $feedback feedback
+     *
+     * @return self
+     */
+    public function setFeedback($feedback)
+    {
+        if (is_null($feedback)) {
+            throw new \InvalidArgumentException('non-nullable feedback cannot be null');
+        }
+        $this->container['feedback'] = $feedback;
+
+        return $this;
+    }
+
+    /**
      * Gets spacing
      *
      * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsSpacing|null
@@ -550,6 +891,141 @@ class PagesThemeRequestThemeComponents implements ModelInterface, ArrayAccess, \
             throw new \InvalidArgumentException('non-nullable spacing cannot be null');
         }
         $this->container['spacing'] = $spacing;
+
+        return $this;
+    }
+
+    /**
+     * Gets jump_nav
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsJumpNav|null
+     */
+    public function getJumpNav()
+    {
+        return $this->container['jump_nav'];
+    }
+
+    /**
+     * Sets jump_nav
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsJumpNav|null $jump_nav jump_nav
+     *
+     * @return self
+     */
+    public function setJumpNav($jump_nav)
+    {
+        if (is_null($jump_nav)) {
+            throw new \InvalidArgumentException('non-nullable jump_nav cannot be null');
+        }
+        $this->container['jump_nav'] = $jump_nav;
+
+        return $this;
+    }
+
+    /**
+     * Gets look
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsLook|null
+     */
+    public function getLook()
+    {
+        return $this->container['look'];
+    }
+
+    /**
+     * Sets look
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsLook|null $look look
+     *
+     * @return self
+     */
+    public function setLook($look)
+    {
+        if (is_null($look)) {
+            throw new \InvalidArgumentException('non-nullable look cannot be null');
+        }
+        $this->container['look'] = $look;
+
+        return $this;
+    }
+
+    /**
+     * Gets media
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsMedia|null
+     */
+    public function getMedia()
+    {
+        return $this->container['media'];
+    }
+
+    /**
+     * Sets media
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsMedia|null $media media
+     *
+     * @return self
+     */
+    public function setMedia($media)
+    {
+        if (is_null($media)) {
+            throw new \InvalidArgumentException('non-nullable media cannot be null');
+        }
+        $this->container['media'] = $media;
+
+        return $this;
+    }
+
+    /**
+     * Gets labels
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsLabels|null
+     */
+    public function getLabels()
+    {
+        return $this->container['labels'];
+    }
+
+    /**
+     * Sets labels
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsLabels|null $labels labels
+     *
+     * @return self
+     */
+    public function setLabels($labels)
+    {
+        if (is_null($labels)) {
+            throw new \InvalidArgumentException('non-nullable labels cannot be null');
+        }
+        $this->container['labels'] = $labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_settings
+     *
+     * @return \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsPageSettings|null
+     */
+    public function getPageSettings()
+    {
+        return $this->container['page_settings'];
+    }
+
+    /**
+     * Sets page_settings
+     *
+     * @param \LinkyHub\Api\Model\PagesThemeRequestThemeResponsiveMobileComponentsPageSettings|null $page_settings page_settings
+     *
+     * @return self
+     */
+    public function setPageSettings($page_settings)
+    {
+        if (is_null($page_settings)) {
+            throw new \InvalidArgumentException('non-nullable page_settings cannot be null');
+        }
+        $this->container['page_settings'] = $page_settings;
 
         return $this;
     }

@@ -8,7 +8,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 | ------------- | ------------- | ------------- |
 | [**productsCreate()**](ProductsApi.md#productsCreate) | **POST** /products | Create a product, and the block that sells it, with optional images and variants. Live immediately. An optional Idempotency-Key header makes a retry return the first product (kept 24 hours). |
 | [**productsDelete()**](ProductsApi.md#productsDelete) | **DELETE** /products/{productId} | Delete a product that has never sold, and its block. Sold products can only be deactivated. |
-| [**productsFilesAdd()**](ProductsApi.md#productsFilesAdd) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). |
+| [**productsFilesAdd()**](ProductsApi.md#productsFilesAdd) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). |
 | [**productsFilesDelete()**](ProductsApi.md#productsFilesDelete) | **DELETE** /products/{productId}/files/{assetId} | Remove a delivered file. Buyers who already downloaded it keep their copy. |
 | [**productsGet()**](ProductsApi.md#productsGet) | **GET** /products/{productId} | One product in full, with its images and variants. |
 | [**productsList()**](ProductsApi.md#productsList) | **GET** /products | Products, newest first, with prices, images, variants, stock and sales. Paginated. |
@@ -148,7 +148,7 @@ try {
 productsFilesAdd($product_id, $file, $idempotency_key): object
 ```
 
-Attach a file buyers receive after paying (multipart, part \"file\").
+Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 ### Example
 

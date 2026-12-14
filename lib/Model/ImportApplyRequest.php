@@ -58,7 +58,12 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'links' => '\LinkyHub\Api\Model\ImportApplyRequestLinksInner[]',
-        'replace_existing' => 'bool'
+        'replace_existing' => 'bool',
+        'include_socials' => 'bool',
+        'socials' => '\LinkyHub\Api\Model\ImportApplyRequestSocialsInner[]',
+        'include_theme' => 'bool',
+        'theme' => '\LinkyHub\Api\Model\ImportApplyRequestTheme',
+        'hide_imported_links' => 'bool'
     ];
 
     /**
@@ -70,7 +75,12 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPIFormats = [
         'links' => null,
-        'replace_existing' => null
+        'replace_existing' => null,
+        'include_socials' => null,
+        'socials' => null,
+        'include_theme' => null,
+        'theme' => null,
+        'hide_imported_links' => null
     ];
 
     /**
@@ -80,7 +90,12 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static array $openAPINullables = [
         'links' => false,
-        'replace_existing' => false
+        'replace_existing' => false,
+        'include_socials' => false,
+        'socials' => false,
+        'include_theme' => false,
+        'theme' => false,
+        'hide_imported_links' => false
     ];
 
     /**
@@ -170,7 +185,12 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'links' => 'links',
-        'replace_existing' => 'replaceExisting'
+        'replace_existing' => 'replaceExisting',
+        'include_socials' => 'includeSocials',
+        'socials' => 'socials',
+        'include_theme' => 'includeTheme',
+        'theme' => 'theme',
+        'hide_imported_links' => 'hideImportedLinks'
     ];
 
     /**
@@ -180,7 +200,12 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'links' => 'setLinks',
-        'replace_existing' => 'setReplaceExisting'
+        'replace_existing' => 'setReplaceExisting',
+        'include_socials' => 'setIncludeSocials',
+        'socials' => 'setSocials',
+        'include_theme' => 'setIncludeTheme',
+        'theme' => 'setTheme',
+        'hide_imported_links' => 'setHideImportedLinks'
     ];
 
     /**
@@ -190,7 +215,12 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'links' => 'getLinks',
-        'replace_existing' => 'getReplaceExisting'
+        'replace_existing' => 'getReplaceExisting',
+        'include_socials' => 'getIncludeSocials',
+        'socials' => 'getSocials',
+        'include_theme' => 'getIncludeTheme',
+        'theme' => 'getTheme',
+        'hide_imported_links' => 'getHideImportedLinks'
     ];
 
     /**
@@ -252,6 +282,11 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $this->setIfExists('links', $data ?? [], null);
         $this->setIfExists('replace_existing', $data ?? [], null);
+        $this->setIfExists('include_socials', $data ?? [], null);
+        $this->setIfExists('socials', $data ?? [], null);
+        $this->setIfExists('include_theme', $data ?? [], null);
+        $this->setIfExists('theme', $data ?? [], null);
+        $this->setIfExists('hide_imported_links', $data ?? [], null);
     }
 
     /**
@@ -352,6 +387,141 @@ class ImportApplyRequest implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable replace_existing cannot be null');
         }
         $this->container['replace_existing'] = $replace_existing;
+
+        return $this;
+    }
+
+    /**
+     * Gets include_socials
+     *
+     * @return bool|null
+     */
+    public function getIncludeSocials()
+    {
+        return $this->container['include_socials'];
+    }
+
+    /**
+     * Sets include_socials
+     *
+     * @param bool|null $include_socials include_socials
+     *
+     * @return self
+     */
+    public function setIncludeSocials($include_socials)
+    {
+        if (is_null($include_socials)) {
+            throw new \InvalidArgumentException('non-nullable include_socials cannot be null');
+        }
+        $this->container['include_socials'] = $include_socials;
+
+        return $this;
+    }
+
+    /**
+     * Gets socials
+     *
+     * @return \LinkyHub\Api\Model\ImportApplyRequestSocialsInner[]|null
+     */
+    public function getSocials()
+    {
+        return $this->container['socials'];
+    }
+
+    /**
+     * Sets socials
+     *
+     * @param \LinkyHub\Api\Model\ImportApplyRequestSocialsInner[]|null $socials socials
+     *
+     * @return self
+     */
+    public function setSocials($socials)
+    {
+        if (is_null($socials)) {
+            throw new \InvalidArgumentException('non-nullable socials cannot be null');
+        }
+        $this->container['socials'] = $socials;
+
+        return $this;
+    }
+
+    /**
+     * Gets include_theme
+     *
+     * @return bool|null
+     */
+    public function getIncludeTheme()
+    {
+        return $this->container['include_theme'];
+    }
+
+    /**
+     * Sets include_theme
+     *
+     * @param bool|null $include_theme include_theme
+     *
+     * @return self
+     */
+    public function setIncludeTheme($include_theme)
+    {
+        if (is_null($include_theme)) {
+            throw new \InvalidArgumentException('non-nullable include_theme cannot be null');
+        }
+        $this->container['include_theme'] = $include_theme;
+
+        return $this;
+    }
+
+    /**
+     * Gets theme
+     *
+     * @return \LinkyHub\Api\Model\ImportApplyRequestTheme|null
+     */
+    public function getTheme()
+    {
+        return $this->container['theme'];
+    }
+
+    /**
+     * Sets theme
+     *
+     * @param \LinkyHub\Api\Model\ImportApplyRequestTheme|null $theme theme
+     *
+     * @return self
+     */
+    public function setTheme($theme)
+    {
+        if (is_null($theme)) {
+            throw new \InvalidArgumentException('non-nullable theme cannot be null');
+        }
+        $this->container['theme'] = $theme;
+
+        return $this;
+    }
+
+    /**
+     * Gets hide_imported_links
+     *
+     * @return bool|null
+     */
+    public function getHideImportedLinks()
+    {
+        return $this->container['hide_imported_links'];
+    }
+
+    /**
+     * Sets hide_imported_links
+     *
+     * @param bool|null $hide_imported_links hide_imported_links
+     *
+     * @return self
+     */
+    public function setHideImportedLinks($hide_imported_links)
+    {
+        if (is_null($hide_imported_links)) {
+            throw new \InvalidArgumentException('non-nullable hide_imported_links cannot be null');
+        }
+        $this->container['hide_imported_links'] = $hide_imported_links;
 
         return $this;
     }

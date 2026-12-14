@@ -86,11 +86,11 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'background_color' => null,
-        'text_color' => null,
-        'button_color' => null,
-        'accent_color' => null,
-        'secondary_color' => null,
+        'background_color' => 'color',
+        'text_color' => 'color',
+        'button_color' => 'color',
+        'accent_color' => 'color',
+        'secondary_color' => 'color',
         'font_family' => null,
         'font_source' => null,
         'typography' => null,
@@ -112,11 +112,11 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'background_color' => false,
-        'text_color' => false,
-        'button_color' => false,
-        'accent_color' => false,
-        'secondary_color' => false,
+        'background_color' => true,
+        'text_color' => true,
+        'button_color' => true,
+        'accent_color' => true,
+        'secondary_color' => true,
         'font_family' => false,
         'font_source' => false,
         'typography' => false,
@@ -477,18 +477,58 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['background_color'] === null) {
             $invalidProperties[] = "'background_color' can't be null";
         }
+        if ((mb_strlen($this->container['background_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'background_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['background_color'])) {
+            $invalidProperties[] = "invalid value for 'background_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if ($this->container['text_color'] === null) {
             $invalidProperties[] = "'text_color' can't be null";
         }
+        if ((mb_strlen($this->container['text_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'text_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['text_color'])) {
+            $invalidProperties[] = "invalid value for 'text_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if ($this->container['button_color'] === null) {
             $invalidProperties[] = "'button_color' can't be null";
         }
+        if ((mb_strlen($this->container['button_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'button_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['button_color'])) {
+            $invalidProperties[] = "invalid value for 'button_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if ($this->container['accent_color'] === null) {
             $invalidProperties[] = "'accent_color' can't be null";
         }
+        if ((mb_strlen($this->container['accent_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'accent_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['accent_color'])) {
+            $invalidProperties[] = "invalid value for 'accent_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if ($this->container['secondary_color'] === null) {
             $invalidProperties[] = "'secondary_color' can't be null";
         }
+        if ((mb_strlen($this->container['secondary_color']) > 120)) {
+            $invalidProperties[] = "invalid value for 'secondary_color', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['secondary_color'])) {
+            $invalidProperties[] = "invalid value for 'secondary_color', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if ($this->container['font_family'] === null) {
             $invalidProperties[] = "'font_family' can't be null";
         }
@@ -591,15 +631,29 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets background_color
      *
-     * @param string $background_color background_color
+     * @param string $background_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setBackgroundColor($background_color)
     {
         if (is_null($background_color)) {
-            throw new \InvalidArgumentException('non-nullable background_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'background_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('background_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($background_color) && (mb_strlen($background_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $background_color when calling PagesPlanRequestTheme., must be smaller than or equal to 120.');
+        }
+        if (!is_null($background_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($background_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$background_color when calling PagesPlanRequestTheme., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['background_color'] = $background_color;
 
         return $this;
@@ -618,15 +672,29 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets text_color
      *
-     * @param string $text_color text_color
+     * @param string $text_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setTextColor($text_color)
     {
         if (is_null($text_color)) {
-            throw new \InvalidArgumentException('non-nullable text_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'text_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('text_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($text_color) && (mb_strlen($text_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $text_color when calling PagesPlanRequestTheme., must be smaller than or equal to 120.');
+        }
+        if (!is_null($text_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($text_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$text_color when calling PagesPlanRequestTheme., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['text_color'] = $text_color;
 
         return $this;
@@ -645,15 +713,29 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets button_color
      *
-     * @param string $button_color button_color
+     * @param string $button_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setButtonColor($button_color)
     {
         if (is_null($button_color)) {
-            throw new \InvalidArgumentException('non-nullable button_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'button_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('button_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($button_color) && (mb_strlen($button_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $button_color when calling PagesPlanRequestTheme., must be smaller than or equal to 120.');
+        }
+        if (!is_null($button_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($button_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$button_color when calling PagesPlanRequestTheme., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['button_color'] = $button_color;
 
         return $this;
@@ -672,15 +754,29 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets accent_color
      *
-     * @param string $accent_color accent_color
+     * @param string $accent_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setAccentColor($accent_color)
     {
         if (is_null($accent_color)) {
-            throw new \InvalidArgumentException('non-nullable accent_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'accent_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('accent_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($accent_color) && (mb_strlen($accent_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $accent_color when calling PagesPlanRequestTheme., must be smaller than or equal to 120.');
+        }
+        if (!is_null($accent_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($accent_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$accent_color when calling PagesPlanRequestTheme., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['accent_color'] = $accent_color;
 
         return $this;
@@ -699,15 +795,29 @@ class PagesPlanRequestTheme implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets secondary_color
      *
-     * @param string $secondary_color secondary_color
+     * @param string $secondary_color Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
      *
      * @return self
      */
     public function setSecondaryColor($secondary_color)
     {
         if (is_null($secondary_color)) {
-            throw new \InvalidArgumentException('non-nullable secondary_color cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'secondary_color');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('secondary_color', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
+        if (!is_null($secondary_color) && (mb_strlen($secondary_color) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $secondary_color when calling PagesPlanRequestTheme., must be smaller than or equal to 120.');
+        }
+        if (!is_null($secondary_color) && (!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($secondary_color)))) {
+            throw new \InvalidArgumentException("invalid value for \$secondary_color when calling PagesPlanRequestTheme., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['secondary_color'] = $secondary_color;
 
         return $this;

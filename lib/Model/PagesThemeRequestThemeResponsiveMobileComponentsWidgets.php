@@ -61,6 +61,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'arrow_text' => 'string',
         'arrow_border' => 'string',
         'arrow_radius' => 'int',
+        'arrow_size' => 'int',
         'dot' => 'string',
         'dot_active' => 'string',
         'dot_size' => 'int',
@@ -72,6 +73,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'progress_fill' => 'string',
         'progress_height' => 'int',
         'progress_radius' => 'int',
+        'handle_bg' => 'string',
+        'handle_text' => 'string',
+        'live_bg' => 'string',
+        'live_text' => 'string',
+        'device_frame' => 'string',
+        'play_button_size' => 'string',
+        'play_button_shape' => 'string',
         'avatar_shape' => 'string',
         'icon_size' => 'int',
         'icon_stroke' => 'string'
@@ -85,21 +93,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'arrow_bg' => null,
-        'arrow_text' => null,
-        'arrow_border' => null,
+        'arrow_bg' => 'color',
+        'arrow_text' => 'color',
+        'arrow_border' => 'color',
         'arrow_radius' => null,
-        'dot' => null,
-        'dot_active' => null,
+        'arrow_size' => null,
+        'dot' => 'color',
+        'dot_active' => 'color',
         'dot_size' => null,
-        'tab_active_text' => null,
+        'tab_active_text' => 'color',
         'chevron_turn' => null,
-        'star' => null,
-        'star_off' => null,
-        'progress_track' => null,
-        'progress_fill' => null,
+        'star' => 'color',
+        'star_off' => 'color',
+        'progress_track' => 'color',
+        'progress_fill' => 'color',
         'progress_height' => null,
         'progress_radius' => null,
+        'handle_bg' => 'color',
+        'handle_text' => 'color',
+        'live_bg' => 'color',
+        'live_text' => 'color',
+        'device_frame' => 'color',
+        'play_button_size' => null,
+        'play_button_shape' => null,
         'avatar_shape' => null,
         'icon_size' => null,
         'icon_stroke' => null
@@ -115,6 +131,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'arrow_text' => false,
         'arrow_border' => false,
         'arrow_radius' => false,
+        'arrow_size' => false,
         'dot' => false,
         'dot_active' => false,
         'dot_size' => false,
@@ -126,6 +143,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'progress_fill' => false,
         'progress_height' => false,
         'progress_radius' => false,
+        'handle_bg' => false,
+        'handle_text' => false,
+        'live_bg' => false,
+        'live_text' => false,
+        'device_frame' => false,
+        'play_button_size' => false,
+        'play_button_shape' => false,
         'avatar_shape' => false,
         'icon_size' => false,
         'icon_stroke' => false
@@ -221,6 +245,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'arrow_text' => 'arrowText',
         'arrow_border' => 'arrowBorder',
         'arrow_radius' => 'arrowRadius',
+        'arrow_size' => 'arrowSize',
         'dot' => 'dot',
         'dot_active' => 'dotActive',
         'dot_size' => 'dotSize',
@@ -232,6 +257,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'progress_fill' => 'progressFill',
         'progress_height' => 'progressHeight',
         'progress_radius' => 'progressRadius',
+        'handle_bg' => 'handleBg',
+        'handle_text' => 'handleText',
+        'live_bg' => 'liveBg',
+        'live_text' => 'liveText',
+        'device_frame' => 'deviceFrame',
+        'play_button_size' => 'playButtonSize',
+        'play_button_shape' => 'playButtonShape',
         'avatar_shape' => 'avatarShape',
         'icon_size' => 'iconSize',
         'icon_stroke' => 'iconStroke'
@@ -247,6 +279,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'arrow_text' => 'setArrowText',
         'arrow_border' => 'setArrowBorder',
         'arrow_radius' => 'setArrowRadius',
+        'arrow_size' => 'setArrowSize',
         'dot' => 'setDot',
         'dot_active' => 'setDotActive',
         'dot_size' => 'setDotSize',
@@ -258,6 +291,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'progress_fill' => 'setProgressFill',
         'progress_height' => 'setProgressHeight',
         'progress_radius' => 'setProgressRadius',
+        'handle_bg' => 'setHandleBg',
+        'handle_text' => 'setHandleText',
+        'live_bg' => 'setLiveBg',
+        'live_text' => 'setLiveText',
+        'device_frame' => 'setDeviceFrame',
+        'play_button_size' => 'setPlayButtonSize',
+        'play_button_shape' => 'setPlayButtonShape',
         'avatar_shape' => 'setAvatarShape',
         'icon_size' => 'setIconSize',
         'icon_stroke' => 'setIconStroke'
@@ -273,6 +313,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'arrow_text' => 'getArrowText',
         'arrow_border' => 'getArrowBorder',
         'arrow_radius' => 'getArrowRadius',
+        'arrow_size' => 'getArrowSize',
         'dot' => 'getDot',
         'dot_active' => 'getDotActive',
         'dot_size' => 'getDotSize',
@@ -284,6 +325,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         'progress_fill' => 'getProgressFill',
         'progress_height' => 'getProgressHeight',
         'progress_radius' => 'getProgressRadius',
+        'handle_bg' => 'getHandleBg',
+        'handle_text' => 'getHandleText',
+        'live_bg' => 'getLiveBg',
+        'live_text' => 'getLiveText',
+        'device_frame' => 'getDeviceFrame',
+        'play_button_size' => 'getPlayButtonSize',
+        'play_button_shape' => 'getPlayButtonShape',
         'avatar_shape' => 'getAvatarShape',
         'icon_size' => 'getIconSize',
         'icon_stroke' => 'getIconStroke'
@@ -334,6 +382,12 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     public const CHEVRON_TURN_QUARTER = 'quarter';
     public const CHEVRON_TURN_HALF = 'half';
     public const CHEVRON_TURN_NONE = 'none';
+    public const PLAY_BUTTON_SIZE_SM = 'sm';
+    public const PLAY_BUTTON_SIZE_MD = 'md';
+    public const PLAY_BUTTON_SIZE_LG = 'lg';
+    public const PLAY_BUTTON_SHAPE_CIRCLE = 'circle';
+    public const PLAY_BUTTON_SHAPE_ROUNDED = 'rounded';
+    public const PLAY_BUTTON_SHAPE_SQUARE = 'square';
     public const AVATAR_SHAPE_CIRCLE = 'circle';
     public const AVATAR_SHAPE_ROUNDED = 'rounded';
     public const AVATAR_SHAPE_SQUARE = 'square';
@@ -355,6 +409,34 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
             self::CHEVRON_TURN_QUARTER,
             self::CHEVRON_TURN_HALF,
             self::CHEVRON_TURN_NONE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPlayButtonSizeAllowableValues()
+    {
+        return [
+            self::PLAY_BUTTON_SIZE_SM,
+            self::PLAY_BUTTON_SIZE_MD,
+            self::PLAY_BUTTON_SIZE_LG,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPlayButtonShapeAllowableValues()
+    {
+        return [
+            self::PLAY_BUTTON_SHAPE_CIRCLE,
+            self::PLAY_BUTTON_SHAPE_ROUNDED,
+            self::PLAY_BUTTON_SHAPE_SQUARE,
         ];
     }
 
@@ -407,6 +489,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         $this->setIfExists('arrow_text', $data ?? [], null);
         $this->setIfExists('arrow_border', $data ?? [], null);
         $this->setIfExists('arrow_radius', $data ?? [], null);
+        $this->setIfExists('arrow_size', $data ?? [], null);
         $this->setIfExists('dot', $data ?? [], null);
         $this->setIfExists('dot_active', $data ?? [], null);
         $this->setIfExists('dot_size', $data ?? [], null);
@@ -418,6 +501,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         $this->setIfExists('progress_fill', $data ?? [], null);
         $this->setIfExists('progress_height', $data ?? [], null);
         $this->setIfExists('progress_radius', $data ?? [], null);
+        $this->setIfExists('handle_bg', $data ?? [], null);
+        $this->setIfExists('handle_text', $data ?? [], null);
+        $this->setIfExists('live_bg', $data ?? [], null);
+        $this->setIfExists('live_text', $data ?? [], null);
+        $this->setIfExists('device_frame', $data ?? [], null);
+        $this->setIfExists('play_button_size', $data ?? [], null);
+        $this->setIfExists('play_button_shape', $data ?? [], null);
         $this->setIfExists('avatar_shape', $data ?? [], null);
         $this->setIfExists('icon_size', $data ?? [], null);
         $this->setIfExists('icon_stroke', $data ?? [], null);
@@ -450,12 +540,60 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['arrow_bg']) && (mb_strlen($this->container['arrow_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'arrow_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['arrow_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['arrow_bg'])) {
+            $invalidProperties[] = "invalid value for 'arrow_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['arrow_text']) && (mb_strlen($this->container['arrow_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'arrow_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['arrow_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['arrow_text'])) {
+            $invalidProperties[] = "invalid value for 'arrow_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['arrow_border']) && (mb_strlen($this->container['arrow_border']) > 120)) {
+            $invalidProperties[] = "invalid value for 'arrow_border', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['arrow_border']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['arrow_border'])) {
+            $invalidProperties[] = "invalid value for 'arrow_border', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['arrow_radius']) && ($this->container['arrow_radius'] > 32)) {
             $invalidProperties[] = "invalid value for 'arrow_radius', must be smaller than or equal to 32.";
         }
 
         if (!is_null($this->container['arrow_radius']) && ($this->container['arrow_radius'] < 0)) {
             $invalidProperties[] = "invalid value for 'arrow_radius', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['arrow_size']) && ($this->container['arrow_size'] > 64)) {
+            $invalidProperties[] = "invalid value for 'arrow_size', must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['arrow_size']) && ($this->container['arrow_size'] < 24)) {
+            $invalidProperties[] = "invalid value for 'arrow_size', must be bigger than or equal to 24.";
+        }
+
+        if (!is_null($this->container['dot']) && (mb_strlen($this->container['dot']) > 120)) {
+            $invalidProperties[] = "invalid value for 'dot', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['dot']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['dot'])) {
+            $invalidProperties[] = "invalid value for 'dot', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['dot_active']) && (mb_strlen($this->container['dot_active']) > 120)) {
+            $invalidProperties[] = "invalid value for 'dot_active', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['dot_active']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['dot_active'])) {
+            $invalidProperties[] = "invalid value for 'dot_active', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
         }
 
         if (!is_null($this->container['dot_size']) && ($this->container['dot_size'] > 16)) {
@@ -466,6 +604,14 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
             $invalidProperties[] = "invalid value for 'dot_size', must be bigger than or equal to 4.";
         }
 
+        if (!is_null($this->container['tab_active_text']) && (mb_strlen($this->container['tab_active_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'tab_active_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['tab_active_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['tab_active_text'])) {
+            $invalidProperties[] = "invalid value for 'tab_active_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         $allowedValues = $this->getChevronTurnAllowableValues();
         if (!is_null($this->container['chevron_turn']) && !in_array($this->container['chevron_turn'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -473,6 +619,38 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
                 $this->container['chevron_turn'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['star']) && (mb_strlen($this->container['star']) > 120)) {
+            $invalidProperties[] = "invalid value for 'star', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['star']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['star'])) {
+            $invalidProperties[] = "invalid value for 'star', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['star_off']) && (mb_strlen($this->container['star_off']) > 120)) {
+            $invalidProperties[] = "invalid value for 'star_off', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['star_off']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['star_off'])) {
+            $invalidProperties[] = "invalid value for 'star_off', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['progress_track']) && (mb_strlen($this->container['progress_track']) > 120)) {
+            $invalidProperties[] = "invalid value for 'progress_track', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['progress_track']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['progress_track'])) {
+            $invalidProperties[] = "invalid value for 'progress_track', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['progress_fill']) && (mb_strlen($this->container['progress_fill']) > 120)) {
+            $invalidProperties[] = "invalid value for 'progress_fill', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['progress_fill']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['progress_fill'])) {
+            $invalidProperties[] = "invalid value for 'progress_fill', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
         }
 
         if (!is_null($this->container['progress_height']) && ($this->container['progress_height'] > 24)) {
@@ -489,6 +667,64 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
 
         if (!is_null($this->container['progress_radius']) && ($this->container['progress_radius'] < 0)) {
             $invalidProperties[] = "invalid value for 'progress_radius', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['handle_bg']) && (mb_strlen($this->container['handle_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'handle_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['handle_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['handle_bg'])) {
+            $invalidProperties[] = "invalid value for 'handle_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['handle_text']) && (mb_strlen($this->container['handle_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'handle_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['handle_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['handle_text'])) {
+            $invalidProperties[] = "invalid value for 'handle_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['live_bg']) && (mb_strlen($this->container['live_bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'live_bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['live_bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['live_bg'])) {
+            $invalidProperties[] = "invalid value for 'live_bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['live_text']) && (mb_strlen($this->container['live_text']) > 120)) {
+            $invalidProperties[] = "invalid value for 'live_text', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['live_text']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['live_text'])) {
+            $invalidProperties[] = "invalid value for 'live_text', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['device_frame']) && (mb_strlen($this->container['device_frame']) > 120)) {
+            $invalidProperties[] = "invalid value for 'device_frame', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['device_frame']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['device_frame'])) {
+            $invalidProperties[] = "invalid value for 'device_frame', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        $allowedValues = $this->getPlayButtonSizeAllowableValues();
+        if (!is_null($this->container['play_button_size']) && !in_array($this->container['play_button_size'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'play_button_size', must be one of '%s'",
+                $this->container['play_button_size'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getPlayButtonShapeAllowableValues();
+        if (!is_null($this->container['play_button_shape']) && !in_array($this->container['play_button_shape'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'play_button_shape', must be one of '%s'",
+                $this->container['play_button_shape'],
+                implode("', '", $allowedValues)
+            );
         }
 
         $allowedValues = $this->getAvatarShapeAllowableValues();
@@ -554,6 +790,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($arrow_bg)) {
             throw new \InvalidArgumentException('non-nullable arrow_bg cannot be null');
         }
+        if ((mb_strlen($arrow_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $arrow_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($arrow_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$arrow_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['arrow_bg'] = $arrow_bg;
 
         return $this;
@@ -581,6 +824,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($arrow_text)) {
             throw new \InvalidArgumentException('non-nullable arrow_text cannot be null');
         }
+        if ((mb_strlen($arrow_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $arrow_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($arrow_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$arrow_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['arrow_text'] = $arrow_text;
 
         return $this;
@@ -608,6 +858,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($arrow_border)) {
             throw new \InvalidArgumentException('non-nullable arrow_border cannot be null');
         }
+        if ((mb_strlen($arrow_border) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $arrow_border when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($arrow_border)))) {
+            throw new \InvalidArgumentException("invalid value for \$arrow_border when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['arrow_border'] = $arrow_border;
 
         return $this;
@@ -626,7 +883,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     /**
      * Sets arrow_radius
      *
-     * @param int|null $arrow_radius Carousel arrow radius (px)
+     * @param int|null $arrow_radius Carousel arrow radius (px, 0 to 32)
      *
      * @return self
      */
@@ -644,6 +901,41 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         }
 
         $this->container['arrow_radius'] = $arrow_radius;
+
+        return $this;
+    }
+
+    /**
+     * Gets arrow_size
+     *
+     * @return int|null
+     */
+    public function getArrowSize()
+    {
+        return $this->container['arrow_size'];
+    }
+
+    /**
+     * Sets arrow_size
+     *
+     * @param int|null $arrow_size Carousel arrow size (px, 24 to 64)
+     *
+     * @return self
+     */
+    public function setArrowSize($arrow_size)
+    {
+        if (is_null($arrow_size)) {
+            throw new \InvalidArgumentException('non-nullable arrow_size cannot be null');
+        }
+
+        if (($arrow_size > 64)) {
+            throw new \InvalidArgumentException('invalid value for $arrow_size when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 64.');
+        }
+        if (($arrow_size < 24)) {
+            throw new \InvalidArgumentException('invalid value for $arrow_size when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be bigger than or equal to 24.');
+        }
+
+        $this->container['arrow_size'] = $arrow_size;
 
         return $this;
     }
@@ -670,6 +962,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($dot)) {
             throw new \InvalidArgumentException('non-nullable dot cannot be null');
         }
+        if ((mb_strlen($dot) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $dot when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($dot)))) {
+            throw new \InvalidArgumentException("invalid value for \$dot when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['dot'] = $dot;
 
         return $this;
@@ -697,6 +996,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($dot_active)) {
             throw new \InvalidArgumentException('non-nullable dot_active cannot be null');
         }
+        if ((mb_strlen($dot_active) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $dot_active when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($dot_active)))) {
+            throw new \InvalidArgumentException("invalid value for \$dot_active when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['dot_active'] = $dot_active;
 
         return $this;
@@ -715,7 +1021,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     /**
      * Sets dot_size
      *
-     * @param int|null $dot_size Carousel dot size (px)
+     * @param int|null $dot_size Carousel dot size (px, 4 to 16)
      *
      * @return self
      */
@@ -759,6 +1065,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($tab_active_text)) {
             throw new \InvalidArgumentException('non-nullable tab_active_text cannot be null');
         }
+        if ((mb_strlen($tab_active_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $tab_active_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($tab_active_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$tab_active_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['tab_active_text'] = $tab_active_text;
 
         return $this;
@@ -823,6 +1136,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($star)) {
             throw new \InvalidArgumentException('non-nullable star cannot be null');
         }
+        if ((mb_strlen($star) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $star when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($star)))) {
+            throw new \InvalidArgumentException("invalid value for \$star when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['star'] = $star;
 
         return $this;
@@ -850,6 +1170,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($star_off)) {
             throw new \InvalidArgumentException('non-nullable star_off cannot be null');
         }
+        if ((mb_strlen($star_off) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $star_off when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($star_off)))) {
+            throw new \InvalidArgumentException("invalid value for \$star_off when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['star_off'] = $star_off;
 
         return $this;
@@ -877,6 +1204,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($progress_track)) {
             throw new \InvalidArgumentException('non-nullable progress_track cannot be null');
         }
+        if ((mb_strlen($progress_track) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $progress_track when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($progress_track)))) {
+            throw new \InvalidArgumentException("invalid value for \$progress_track when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['progress_track'] = $progress_track;
 
         return $this;
@@ -904,6 +1238,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         if (is_null($progress_fill)) {
             throw new \InvalidArgumentException('non-nullable progress_fill cannot be null');
         }
+        if ((mb_strlen($progress_fill) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $progress_fill when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($progress_fill)))) {
+            throw new \InvalidArgumentException("invalid value for \$progress_fill when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['progress_fill'] = $progress_fill;
 
         return $this;
@@ -922,7 +1263,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     /**
      * Sets progress_height
      *
-     * @param int|null $progress_height Progress height (px)
+     * @param int|null $progress_height Progress height (px, 2 to 24)
      *
      * @return self
      */
@@ -957,7 +1298,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     /**
      * Sets progress_radius
      *
-     * @param int|null $progress_radius Progress radius (px)
+     * @param int|null $progress_radius Progress radius (px, 0 to 24)
      *
      * @return self
      */
@@ -975,6 +1316,250 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
         }
 
         $this->container['progress_radius'] = $progress_radius;
+
+        return $this;
+    }
+
+    /**
+     * Gets handle_bg
+     *
+     * @return string|null
+     */
+    public function getHandleBg()
+    {
+        return $this->container['handle_bg'];
+    }
+
+    /**
+     * Sets handle_bg
+     *
+     * @param string|null $handle_bg Slider handle background
+     *
+     * @return self
+     */
+    public function setHandleBg($handle_bg)
+    {
+        if (is_null($handle_bg)) {
+            throw new \InvalidArgumentException('non-nullable handle_bg cannot be null');
+        }
+        if ((mb_strlen($handle_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $handle_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($handle_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$handle_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['handle_bg'] = $handle_bg;
+
+        return $this;
+    }
+
+    /**
+     * Gets handle_text
+     *
+     * @return string|null
+     */
+    public function getHandleText()
+    {
+        return $this->container['handle_text'];
+    }
+
+    /**
+     * Sets handle_text
+     *
+     * @param string|null $handle_text Slider handle icon
+     *
+     * @return self
+     */
+    public function setHandleText($handle_text)
+    {
+        if (is_null($handle_text)) {
+            throw new \InvalidArgumentException('non-nullable handle_text cannot be null');
+        }
+        if ((mb_strlen($handle_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $handle_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($handle_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$handle_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['handle_text'] = $handle_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets live_bg
+     *
+     * @return string|null
+     */
+    public function getLiveBg()
+    {
+        return $this->container['live_bg'];
+    }
+
+    /**
+     * Sets live_bg
+     *
+     * @param string|null $live_bg Live badge background
+     *
+     * @return self
+     */
+    public function setLiveBg($live_bg)
+    {
+        if (is_null($live_bg)) {
+            throw new \InvalidArgumentException('non-nullable live_bg cannot be null');
+        }
+        if ((mb_strlen($live_bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $live_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($live_bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$live_bg when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['live_bg'] = $live_bg;
+
+        return $this;
+    }
+
+    /**
+     * Gets live_text
+     *
+     * @return string|null
+     */
+    public function getLiveText()
+    {
+        return $this->container['live_text'];
+    }
+
+    /**
+     * Sets live_text
+     *
+     * @param string|null $live_text Live badge text
+     *
+     * @return self
+     */
+    public function setLiveText($live_text)
+    {
+        if (is_null($live_text)) {
+            throw new \InvalidArgumentException('non-nullable live_text cannot be null');
+        }
+        if ((mb_strlen($live_text) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $live_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($live_text)))) {
+            throw new \InvalidArgumentException("invalid value for \$live_text when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['live_text'] = $live_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets device_frame
+     *
+     * @return string|null
+     */
+    public function getDeviceFrame()
+    {
+        return $this->container['device_frame'];
+    }
+
+    /**
+     * Sets device_frame
+     *
+     * @param string|null $device_frame Device mockup frame
+     *
+     * @return self
+     */
+    public function setDeviceFrame($device_frame)
+    {
+        if (is_null($device_frame)) {
+            throw new \InvalidArgumentException('non-nullable device_frame cannot be null');
+        }
+        if ((mb_strlen($device_frame) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $device_frame when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($device_frame)))) {
+            throw new \InvalidArgumentException("invalid value for \$device_frame when calling PagesThemeRequestThemeResponsiveMobileComponentsWidgets., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
+        $this->container['device_frame'] = $device_frame;
+
+        return $this;
+    }
+
+    /**
+     * Gets play_button_size
+     *
+     * @return string|null
+     */
+    public function getPlayButtonSize()
+    {
+        return $this->container['play_button_size'];
+    }
+
+    /**
+     * Sets play_button_size
+     *
+     * @param string|null $play_button_size Video play button size (unset = each player's own)
+     *
+     * @return self
+     */
+    public function setPlayButtonSize($play_button_size)
+    {
+        if (is_null($play_button_size)) {
+            throw new \InvalidArgumentException('non-nullable play_button_size cannot be null');
+        }
+        $allowedValues = $this->getPlayButtonSizeAllowableValues();
+        if (!in_array($play_button_size, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'play_button_size', must be one of '%s'",
+                    $play_button_size,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['play_button_size'] = $play_button_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets play_button_shape
+     *
+     * @return string|null
+     */
+    public function getPlayButtonShape()
+    {
+        return $this->container['play_button_shape'];
+    }
+
+    /**
+     * Sets play_button_shape
+     *
+     * @param string|null $play_button_shape Video play button shape
+     *
+     * @return self
+     */
+    public function setPlayButtonShape($play_button_shape)
+    {
+        if (is_null($play_button_shape)) {
+            throw new \InvalidArgumentException('non-nullable play_button_shape cannot be null');
+        }
+        $allowedValues = $this->getPlayButtonShapeAllowableValues();
+        if (!in_array($play_button_shape, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'play_button_shape', must be one of '%s'",
+                    $play_button_shape,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['play_button_shape'] = $play_button_shape;
 
         return $this;
     }
@@ -1029,7 +1614,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets implements ModelIn
     /**
      * Sets icon_size
      *
-     * @param int|null $icon_size Icon size (px)
+     * @param int|null $icon_size Icon size (px, 12 to 48)
      *
      * @return self
      */

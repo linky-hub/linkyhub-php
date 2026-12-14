@@ -57,7 +57,8 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
-        'template_id' => 'string'
+        'template_id' => 'string',
+        'mode' => 'string'
     ];
 
     /**
@@ -68,7 +69,8 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'template_id' => null
+        'template_id' => null,
+        'mode' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'template_id' => false
+        'template_id' => false,
+        'mode' => false
     ];
 
     /**
@@ -166,7 +169,8 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'template_id' => 'templateId'
+        'template_id' => 'templateId',
+        'mode' => 'mode'
     ];
 
     /**
@@ -175,7 +179,8 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'template_id' => 'setTemplateId'
+        'template_id' => 'setTemplateId',
+        'mode' => 'setMode'
     ];
 
     /**
@@ -184,7 +189,8 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'template_id' => 'getTemplateId'
+        'template_id' => 'getTemplateId',
+        'mode' => 'getMode'
     ];
 
     /**
@@ -228,6 +234,21 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
         return self::$openAPIModelName;
     }
 
+    public const MODE_FULL = 'full';
+    public const MODE_THEME_ONLY = 'themeOnly';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getModeAllowableValues()
+    {
+        return [
+            self::MODE_FULL,
+            self::MODE_THEME_ONLY,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -245,6 +266,7 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('template_id', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
     }
 
     /**
@@ -283,6 +305,15 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
 
         if ((mb_strlen($this->container['template_id']) < 1)) {
             $invalidProperties[] = "invalid value for 'template_id', the character length must be bigger than or equal to 1.";
+        }
+
+        $allowedValues = $this->getModeAllowableValues();
+        if (!is_null($this->container['mode']) && !in_array($this->container['mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'mode', must be one of '%s'",
+                $this->container['mode'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -330,6 +361,43 @@ class PagesApplyTemplateRequest implements ModelInterface, ArrayAccess, \JsonSer
         }
 
         $this->container['template_id'] = $template_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode mode
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        $allowedValues = $this->getModeAllowableValues();
+        if (!in_array($mode, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'mode', must be one of '%s'",
+                    $mode,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['mode'] = $mode;
 
         return $this;
     }

@@ -76,7 +76,7 @@ try {
 ## `siteGet()`
 
 ```php
-siteGet($path): object
+siteGet($path, $subpages): object
 ```
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
@@ -102,9 +102,10 @@ $apiInstance = new LinkyHub\Api\Api\SiteApi(
     $config
 );
 $path = 'path_example'; // string
+$subpages = True; // bool
 
 try {
-    $result = $apiInstance->siteGet($path);
+    $result = $apiInstance->siteGet($path, $subpages);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SiteApi->siteGet: ', $e->getMessage(), PHP_EOL;
@@ -116,6 +117,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **path** | **string**|  | [optional] |
+| **subpages** | **bool**|  | [optional] |
 
 ### Return type
 
@@ -137,7 +139,7 @@ try {
 ## `siteProxySnippet()`
 
 ```php
-siteProxySnippet($platform, $path, $host): object
+siteProxySnippet($platform, $path, $host, $subpages): object
 ```
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
@@ -165,9 +167,10 @@ $apiInstance = new LinkyHub\Api\Api\SiteApi(
 $platform = 'platform_example'; // string
 $path = 'path_example'; // string
 $host = 'host_example'; // string
+$subpages = True; // bool
 
 try {
-    $result = $apiInstance->siteProxySnippet($platform, $path, $host);
+    $result = $apiInstance->siteProxySnippet($platform, $path, $host, $subpages);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SiteApi->siteProxySnippet: ', $e->getMessage(), PHP_EOL;
@@ -181,6 +184,7 @@ try {
 | **platform** | **string**|  | |
 | **path** | **string**|  | [optional] |
 | **host** | **string**|  | [optional] |
+| **subpages** | **bool**|  | [optional] |
 
 ### Return type
 

@@ -58,7 +58,10 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
       */
     protected static $openAPITypes = [
         'display_name' => 'string',
-        'bio' => 'string'
+        'bio' => 'string',
+        'labels' => '\LinkyHub\Api\Model\TranslationsSaveRequestProfileOverridesLabels',
+        'og_image_url' => 'string',
+        'og_image_alt' => 'string'
     ];
 
     /**
@@ -70,7 +73,10 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
       */
     protected static $openAPIFormats = [
         'display_name' => null,
-        'bio' => null
+        'bio' => null,
+        'labels' => null,
+        'og_image_url' => 'uri',
+        'og_image_alt' => null
     ];
 
     /**
@@ -80,7 +86,10 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
       */
     protected static array $openAPINullables = [
         'display_name' => false,
-        'bio' => false
+        'bio' => false,
+        'labels' => false,
+        'og_image_url' => false,
+        'og_image_alt' => false
     ];
 
     /**
@@ -170,7 +179,10 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
      */
     protected static $attributeMap = [
         'display_name' => 'displayName',
-        'bio' => 'bio'
+        'bio' => 'bio',
+        'labels' => 'labels',
+        'og_image_url' => 'ogImageUrl',
+        'og_image_alt' => 'ogImageAlt'
     ];
 
     /**
@@ -180,7 +192,10 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
      */
     protected static $setters = [
         'display_name' => 'setDisplayName',
-        'bio' => 'setBio'
+        'bio' => 'setBio',
+        'labels' => 'setLabels',
+        'og_image_url' => 'setOgImageUrl',
+        'og_image_alt' => 'setOgImageAlt'
     ];
 
     /**
@@ -190,7 +205,10 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
      */
     protected static $getters = [
         'display_name' => 'getDisplayName',
-        'bio' => 'getBio'
+        'bio' => 'getBio',
+        'labels' => 'getLabels',
+        'og_image_url' => 'getOgImageUrl',
+        'og_image_alt' => 'getOgImageAlt'
     ];
 
     /**
@@ -252,6 +270,9 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
     {
         $this->setIfExists('display_name', $data ?? [], null);
         $this->setIfExists('bio', $data ?? [], null);
+        $this->setIfExists('labels', $data ?? [], null);
+        $this->setIfExists('og_image_url', $data ?? [], null);
+        $this->setIfExists('og_image_alt', $data ?? [], null);
     }
 
     /**
@@ -287,6 +308,14 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
 
         if (!is_null($this->container['bio']) && (mb_strlen($this->container['bio']) > 500)) {
             $invalidProperties[] = "invalid value for 'bio', the character length must be smaller than or equal to 500.";
+        }
+
+        if (!is_null($this->container['og_image_url']) && (mb_strlen($this->container['og_image_url']) > 2000)) {
+            $invalidProperties[] = "invalid value for 'og_image_url', the character length must be smaller than or equal to 2000.";
+        }
+
+        if (!is_null($this->container['og_image_alt']) && (mb_strlen($this->container['og_image_alt']) > 200)) {
+            $invalidProperties[] = "invalid value for 'og_image_alt', the character length must be smaller than or equal to 200.";
         }
 
         return $invalidProperties;
@@ -362,6 +391,95 @@ class TranslationsSaveRequestProfileOverrides implements ModelInterface, ArrayAc
         }
 
         $this->container['bio'] = $bio;
+
+        return $this;
+    }
+
+    /**
+     * Gets labels
+     *
+     * @return \LinkyHub\Api\Model\TranslationsSaveRequestProfileOverridesLabels|null
+     */
+    public function getLabels()
+    {
+        return $this->container['labels'];
+    }
+
+    /**
+     * Sets labels
+     *
+     * @param \LinkyHub\Api\Model\TranslationsSaveRequestProfileOverridesLabels|null $labels labels
+     *
+     * @return self
+     */
+    public function setLabels($labels)
+    {
+        if (is_null($labels)) {
+            throw new \InvalidArgumentException('non-nullable labels cannot be null');
+        }
+        $this->container['labels'] = $labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets og_image_url
+     *
+     * @return string|null
+     */
+    public function getOgImageUrl()
+    {
+        return $this->container['og_image_url'];
+    }
+
+    /**
+     * Sets og_image_url
+     *
+     * @param string|null $og_image_url This language’s own share image (http(s)). Unset = the page’s.
+     *
+     * @return self
+     */
+    public function setOgImageUrl($og_image_url)
+    {
+        if (is_null($og_image_url)) {
+            throw new \InvalidArgumentException('non-nullable og_image_url cannot be null');
+        }
+        if ((mb_strlen($og_image_url) > 2000)) {
+            throw new \InvalidArgumentException('invalid length for $og_image_url when calling TranslationsSaveRequestProfileOverrides., must be smaller than or equal to 2000.');
+        }
+
+        $this->container['og_image_url'] = $og_image_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets og_image_alt
+     *
+     * @return string|null
+     */
+    public function getOgImageAlt()
+    {
+        return $this->container['og_image_alt'];
+    }
+
+    /**
+     * Sets og_image_alt
+     *
+     * @param string|null $og_image_alt This language’s share image alt text.
+     *
+     * @return self
+     */
+    public function setOgImageAlt($og_image_alt)
+    {
+        if (is_null($og_image_alt)) {
+            throw new \InvalidArgumentException('non-nullable og_image_alt cannot be null');
+        }
+        if ((mb_strlen($og_image_alt) > 200)) {
+            throw new \InvalidArgumentException('invalid length for $og_image_alt when calling TranslationsSaveRequestProfileOverrides., must be smaller than or equal to 200.');
+        }
+
+        $this->container['og_image_alt'] = $og_image_alt;
 
         return $this;
     }

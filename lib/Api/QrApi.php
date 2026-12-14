@@ -135,15 +135,18 @@ class QrApi
      * @param  int|null $size size (optional)
      * @param  bool|null $logo logo (optional)
      * @param  int|null $margin margin (optional)
+     * @param  bool|null $track track (optional)
+     * @param  string|null $utm_medium utm_medium (optional)
+     * @param  string|null $short_link_id short_link_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['qrGet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return object|\LinkyHub\Api\Model\ProfileGetDefaultResponse
      */
-    public function qrGet($foreground = null, $background = null, $size = null, $logo = null, $margin = null, string $contentType = self::contentTypes['qrGet'][0])
+    public function qrGet($foreground = null, $background = null, $size = null, $logo = null, $margin = null, $track = null, $utm_medium = null, $short_link_id = null, string $contentType = self::contentTypes['qrGet'][0])
     {
-        list($response) = $this->qrGetWithHttpInfo($foreground, $background, $size, $logo, $margin, $contentType);
+        list($response) = $this->qrGetWithHttpInfo($foreground, $background, $size, $logo, $margin, $track, $utm_medium, $short_link_id, $contentType);
         return $response;
     }
 
@@ -157,15 +160,18 @@ class QrApi
      * @param  int|null $size (optional)
      * @param  bool|null $logo (optional)
      * @param  int|null $margin (optional)
+     * @param  bool|null $track (optional)
+     * @param  string|null $utm_medium (optional)
+     * @param  string|null $short_link_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['qrGet'] to see the possible values for this operation
      *
      * @throws \LinkyHub\Api\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of object|\LinkyHub\Api\Model\ProfileGetDefaultResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function qrGetWithHttpInfo($foreground = null, $background = null, $size = null, $logo = null, $margin = null, string $contentType = self::contentTypes['qrGet'][0])
+    public function qrGetWithHttpInfo($foreground = null, $background = null, $size = null, $logo = null, $margin = null, $track = null, $utm_medium = null, $short_link_id = null, string $contentType = self::contentTypes['qrGet'][0])
     {
-        $request = $this->qrGetRequest($foreground, $background, $size, $logo, $margin, $contentType);
+        $request = $this->qrGetRequest($foreground, $background, $size, $logo, $margin, $track, $utm_medium, $short_link_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -260,14 +266,17 @@ class QrApi
      * @param  int|null $size (optional)
      * @param  bool|null $logo (optional)
      * @param  int|null $margin (optional)
+     * @param  bool|null $track (optional)
+     * @param  string|null $utm_medium (optional)
+     * @param  string|null $short_link_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['qrGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function qrGetAsync($foreground = null, $background = null, $size = null, $logo = null, $margin = null, string $contentType = self::contentTypes['qrGet'][0])
+    public function qrGetAsync($foreground = null, $background = null, $size = null, $logo = null, $margin = null, $track = null, $utm_medium = null, $short_link_id = null, string $contentType = self::contentTypes['qrGet'][0])
     {
-        return $this->qrGetAsyncWithHttpInfo($foreground, $background, $size, $logo, $margin, $contentType)
+        return $this->qrGetAsyncWithHttpInfo($foreground, $background, $size, $logo, $margin, $track, $utm_medium, $short_link_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -285,15 +294,18 @@ class QrApi
      * @param  int|null $size (optional)
      * @param  bool|null $logo (optional)
      * @param  int|null $margin (optional)
+     * @param  bool|null $track (optional)
+     * @param  string|null $utm_medium (optional)
+     * @param  string|null $short_link_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['qrGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function qrGetAsyncWithHttpInfo($foreground = null, $background = null, $size = null, $logo = null, $margin = null, string $contentType = self::contentTypes['qrGet'][0])
+    public function qrGetAsyncWithHttpInfo($foreground = null, $background = null, $size = null, $logo = null, $margin = null, $track = null, $utm_medium = null, $short_link_id = null, string $contentType = self::contentTypes['qrGet'][0])
     {
         $returnType = 'object';
-        $request = $this->qrGetRequest($foreground, $background, $size, $logo, $margin, $contentType);
+        $request = $this->qrGetRequest($foreground, $background, $size, $logo, $margin, $track, $utm_medium, $short_link_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -339,16 +351,31 @@ class QrApi
      * @param  int|null $size (optional)
      * @param  bool|null $logo (optional)
      * @param  int|null $margin (optional)
+     * @param  bool|null $track (optional)
+     * @param  string|null $utm_medium (optional)
+     * @param  string|null $short_link_id (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['qrGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function qrGetRequest($foreground = null, $background = null, $size = null, $logo = null, $margin = null, string $contentType = self::contentTypes['qrGet'][0])
+    public function qrGetRequest($foreground = null, $background = null, $size = null, $logo = null, $margin = null, $track = null, $utm_medium = null, $short_link_id = null, string $contentType = self::contentTypes['qrGet'][0])
     {
 
-
-
+        if ($foreground !== null && strlen($foreground) > 120) {
+            throw new \InvalidArgumentException('invalid length for "$foreground" when calling QrApi.qrGet, must be smaller than or equal to 120.');
+        }
+        if ($foreground !== null && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $foreground)) {
+            throw new \InvalidArgumentException("invalid value for \"foreground\" when calling QrApi.qrGet, must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+        
+        if ($background !== null && strlen($background) > 120) {
+            throw new \InvalidArgumentException('invalid length for "$background" when calling QrApi.qrGet, must be smaller than or equal to 120.');
+        }
+        if ($background !== null && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $background)) {
+            throw new \InvalidArgumentException("invalid value for \"background\" when calling QrApi.qrGet, must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+        
         if ($size !== null && $size > 2048) {
             throw new \InvalidArgumentException('invalid value for "$size" when calling QrApi.qrGet, must be smaller than or equal to 2048.');
         }
@@ -362,6 +389,15 @@ class QrApi
         }
         if ($margin !== null && $margin < 0) {
             throw new \InvalidArgumentException('invalid value for "$margin" when calling QrApi.qrGet, must be bigger than or equal to 0.');
+        }
+        
+
+
+        if ($short_link_id !== null && strlen($short_link_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$short_link_id" when calling QrApi.qrGet, must be smaller than or equal to 64.');
+        }
+        if ($short_link_id !== null && strlen($short_link_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$short_link_id" when calling QrApi.qrGet, must be bigger than or equal to 1.');
         }
         
 
@@ -413,6 +449,33 @@ class QrApi
             $margin,
             'margin', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $track,
+            'track', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $utm_medium,
+            'utmMedium', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $short_link_id,
+            'shortLinkId', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

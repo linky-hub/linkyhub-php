@@ -12,7 +12,7 @@ All URIs are relative to https://linkyhub.net/api/v3, except if the operation de
 ## `qrGet()`
 
 ```php
-qrGet($foreground, $background, $size, $logo, $margin): object
+qrGet($foreground, $background, $size, $logo, $margin, $track, $utm_medium, $short_link_id): object
 ```
 
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
@@ -42,9 +42,12 @@ $background = 'background_example'; // string
 $size = 56; // int
 $logo = True; // bool
 $margin = 56; // int
+$track = True; // bool
+$utm_medium = 'utm_medium_example'; // string
+$short_link_id = 'short_link_id_example'; // string
 
 try {
-    $result = $apiInstance->qrGet($foreground, $background, $size, $logo, $margin);
+    $result = $apiInstance->qrGet($foreground, $background, $size, $logo, $margin, $track, $utm_medium, $short_link_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling QrApi->qrGet: ', $e->getMessage(), PHP_EOL;
@@ -60,6 +63,9 @@ try {
 | **size** | **int**|  | [optional] |
 | **logo** | **bool**|  | [optional] |
 | **margin** | **int**|  | [optional] |
+| **track** | **bool**|  | [optional] |
+| **utm_medium** | **string**|  | [optional] |
+| **short_link_id** | **string**|  | [optional] |
 
 ### Return type
 

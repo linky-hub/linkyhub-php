@@ -75,10 +75,10 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'accent' => null,
-        'mark' => null,
-        'border' => null,
-        'bg' => null,
+        'accent' => 'color',
+        'mark' => 'color',
+        'border' => 'color',
+        'bg' => 'color',
         'size' => null,
         'checkbox_radius' => null,
         'check_style' => null,
@@ -342,6 +342,38 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['accent']) && (mb_strlen($this->container['accent']) > 120)) {
+            $invalidProperties[] = "invalid value for 'accent', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['accent']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['accent'])) {
+            $invalidProperties[] = "invalid value for 'accent', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['mark']) && (mb_strlen($this->container['mark']) > 120)) {
+            $invalidProperties[] = "invalid value for 'mark', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['mark']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['mark'])) {
+            $invalidProperties[] = "invalid value for 'mark', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['border']) && (mb_strlen($this->container['border']) > 120)) {
+            $invalidProperties[] = "invalid value for 'border', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['border']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['border'])) {
+            $invalidProperties[] = "invalid value for 'border', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
+        if (!is_null($this->container['bg']) && (mb_strlen($this->container['bg']) > 120)) {
+            $invalidProperties[] = "invalid value for 'bg', the character length must be smaller than or equal to 120.";
+        }
+
+        if (!is_null($this->container['bg']) && !preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", $this->container['bg'])) {
+            $invalidProperties[] = "invalid value for 'bg', must be conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.";
+        }
+
         if (!is_null($this->container['size']) && ($this->container['size'] > 32)) {
             $invalidProperties[] = "invalid value for 'size', must be smaller than or equal to 32.";
         }
@@ -412,6 +444,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
         if (is_null($accent)) {
             throw new \InvalidArgumentException('non-nullable accent cannot be null');
         }
+        if ((mb_strlen($accent) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $accent when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($accent)))) {
+            throw new \InvalidArgumentException("invalid value for \$accent when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['accent'] = $accent;
 
         return $this;
@@ -439,6 +478,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
         if (is_null($mark)) {
             throw new \InvalidArgumentException('non-nullable mark cannot be null');
         }
+        if ((mb_strlen($mark) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $mark when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($mark)))) {
+            throw new \InvalidArgumentException("invalid value for \$mark when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['mark'] = $mark;
 
         return $this;
@@ -466,6 +512,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
         if (is_null($border)) {
             throw new \InvalidArgumentException('non-nullable border cannot be null');
         }
+        if ((mb_strlen($border) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $border when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($border)))) {
+            throw new \InvalidArgumentException("invalid value for \$border when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['border'] = $border;
 
         return $this;
@@ -493,6 +546,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
         if (is_null($bg)) {
             throw new \InvalidArgumentException('non-nullable bg cannot be null');
         }
+        if ((mb_strlen($bg) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $bg when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must be smaller than or equal to 120.');
+        }
+        if ((!preg_match("/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/", ObjectSerializer::toString($bg)))) {
+            throw new \InvalidArgumentException("invalid value for \$bg when calling PagesThemeRequestThemeResponsiveMobileComponentsControls., must conform to the pattern /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\\([0-9a-zA-Z.%+\\-\/,\\s]*\\))?)$/.");
+        }
+
         $this->container['bg'] = $bg;
 
         return $this;
@@ -511,7 +571,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
     /**
      * Sets size
      *
-     * @param int|null $size Size (px)
+     * @param int|null $size Size (px, 12 to 32)
      *
      * @return self
      */
@@ -546,7 +606,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
     /**
      * Sets checkbox_radius
      *
-     * @param int|null $checkbox_radius Checkbox radius (px)
+     * @param int|null $checkbox_radius Checkbox radius (px, 0 to 16)
      *
      * @return self
      */
@@ -618,7 +678,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls implements ModelI
     /**
      * Sets switch_radius
      *
-     * @param int|null $switch_radius Switch radius (px)
+     * @param int|null $switch_radius Switch radius (px, 0 to 16)
      *
      * @return self
      */

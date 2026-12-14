@@ -61,7 +61,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         'body_size' => 'int',
         'button_size' => 'int',
         'line_height' => 'float',
-        'letter_spacing' => 'float'
+        'letter_spacing' => 'float',
+        'heading_size' => 'int',
+        'bio_size' => 'int',
+        'caption_size' => 'int',
+        'heading_weight' => 'string',
+        'heading_letter_spacing' => 'float'
     ];
 
     /**
@@ -76,7 +81,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         'body_size' => null,
         'button_size' => null,
         'line_height' => null,
-        'letter_spacing' => null
+        'letter_spacing' => null,
+        'heading_size' => null,
+        'bio_size' => null,
+        'caption_size' => null,
+        'heading_weight' => null,
+        'heading_letter_spacing' => null
     ];
 
     /**
@@ -89,7 +99,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         'body_size' => false,
         'button_size' => false,
         'line_height' => false,
-        'letter_spacing' => false
+        'letter_spacing' => false,
+        'heading_size' => false,
+        'bio_size' => false,
+        'caption_size' => false,
+        'heading_weight' => false,
+        'heading_letter_spacing' => false
     ];
 
     /**
@@ -182,7 +197,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         'body_size' => 'bodySize',
         'button_size' => 'buttonSize',
         'line_height' => 'lineHeight',
-        'letter_spacing' => 'letterSpacing'
+        'letter_spacing' => 'letterSpacing',
+        'heading_size' => 'headingSize',
+        'bio_size' => 'bioSize',
+        'caption_size' => 'captionSize',
+        'heading_weight' => 'headingWeight',
+        'heading_letter_spacing' => 'headingLetterSpacing'
     ];
 
     /**
@@ -195,7 +215,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         'body_size' => 'setBodySize',
         'button_size' => 'setButtonSize',
         'line_height' => 'setLineHeight',
-        'letter_spacing' => 'setLetterSpacing'
+        'letter_spacing' => 'setLetterSpacing',
+        'heading_size' => 'setHeadingSize',
+        'bio_size' => 'setBioSize',
+        'caption_size' => 'setCaptionSize',
+        'heading_weight' => 'setHeadingWeight',
+        'heading_letter_spacing' => 'setHeadingLetterSpacing'
     ];
 
     /**
@@ -208,7 +233,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         'body_size' => 'getBodySize',
         'button_size' => 'getButtonSize',
         'line_height' => 'getLineHeight',
-        'letter_spacing' => 'getLetterSpacing'
+        'letter_spacing' => 'getLetterSpacing',
+        'heading_size' => 'getHeadingSize',
+        'bio_size' => 'getBioSize',
+        'caption_size' => 'getCaptionSize',
+        'heading_weight' => 'getHeadingWeight',
+        'heading_letter_spacing' => 'getHeadingLetterSpacing'
     ];
 
     /**
@@ -252,6 +282,29 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         return self::$openAPIModelName;
     }
 
+    public const HEADING_WEIGHT__400 = '400';
+    public const HEADING_WEIGHT__500 = '500';
+    public const HEADING_WEIGHT__600 = '600';
+    public const HEADING_WEIGHT__700 = '700';
+    public const HEADING_WEIGHT__800 = '800';
+    public const HEADING_WEIGHT__900 = '900';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getHeadingWeightAllowableValues()
+    {
+        return [
+            self::HEADING_WEIGHT__400,
+            self::HEADING_WEIGHT__500,
+            self::HEADING_WEIGHT__600,
+            self::HEADING_WEIGHT__700,
+            self::HEADING_WEIGHT__800,
+            self::HEADING_WEIGHT__900,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -273,6 +326,11 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         $this->setIfExists('button_size', $data ?? [], null);
         $this->setIfExists('line_height', $data ?? [], null);
         $this->setIfExists('letter_spacing', $data ?? [], null);
+        $this->setIfExists('heading_size', $data ?? [], null);
+        $this->setIfExists('bio_size', $data ?? [], null);
+        $this->setIfExists('caption_size', $data ?? [], null);
+        $this->setIfExists('heading_weight', $data ?? [], null);
+        $this->setIfExists('heading_letter_spacing', $data ?? [], null);
     }
 
     /**
@@ -342,6 +400,47 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
             $invalidProperties[] = "invalid value for 'letter_spacing', must be bigger than or equal to -0.05.";
         }
 
+        if (!is_null($this->container['heading_size']) && ($this->container['heading_size'] > 64)) {
+            $invalidProperties[] = "invalid value for 'heading_size', must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['heading_size']) && ($this->container['heading_size'] < 14)) {
+            $invalidProperties[] = "invalid value for 'heading_size', must be bigger than or equal to 14.";
+        }
+
+        if (!is_null($this->container['bio_size']) && ($this->container['bio_size'] > 24)) {
+            $invalidProperties[] = "invalid value for 'bio_size', must be smaller than or equal to 24.";
+        }
+
+        if (!is_null($this->container['bio_size']) && ($this->container['bio_size'] < 11)) {
+            $invalidProperties[] = "invalid value for 'bio_size', must be bigger than or equal to 11.";
+        }
+
+        if (!is_null($this->container['caption_size']) && ($this->container['caption_size'] > 18)) {
+            $invalidProperties[] = "invalid value for 'caption_size', must be smaller than or equal to 18.";
+        }
+
+        if (!is_null($this->container['caption_size']) && ($this->container['caption_size'] < 10)) {
+            $invalidProperties[] = "invalid value for 'caption_size', must be bigger than or equal to 10.";
+        }
+
+        $allowedValues = $this->getHeadingWeightAllowableValues();
+        if (!is_null($this->container['heading_weight']) && !in_array($this->container['heading_weight'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'heading_weight', must be one of '%s'",
+                $this->container['heading_weight'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['heading_letter_spacing']) && ($this->container['heading_letter_spacing'] > 0.3)) {
+            $invalidProperties[] = "invalid value for 'heading_letter_spacing', must be smaller than or equal to 0.3.";
+        }
+
+        if (!is_null($this->container['heading_letter_spacing']) && ($this->container['heading_letter_spacing'] < -0.05)) {
+            $invalidProperties[] = "invalid value for 'heading_letter_spacing', must be bigger than or equal to -0.05.";
+        }
+
         return $invalidProperties;
     }
 
@@ -370,7 +469,7 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
     /**
      * Sets name_size
      *
-     * @param int|null $name_size name_size
+     * @param int|null $name_size Number in px, 14 to 72.
      *
      * @return self
      */
@@ -405,7 +504,7 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
     /**
      * Sets body_size
      *
-     * @param int|null $body_size body_size
+     * @param int|null $body_size Number in px, 12 to 22.
      *
      * @return self
      */
@@ -440,7 +539,7 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
     /**
      * Sets button_size
      *
-     * @param int|null $button_size button_size
+     * @param int|null $button_size Number in px, 12 to 22.
      *
      * @return self
      */
@@ -475,7 +574,7 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
     /**
      * Sets line_height
      *
-     * @param float|null $line_height line_height
+     * @param float|null $line_height Number in × the font size (unitless), 1 to 2.2.
      *
      * @return self
      */
@@ -510,7 +609,7 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
     /**
      * Sets letter_spacing
      *
-     * @param float|null $letter_spacing letter_spacing
+     * @param float|null $letter_spacing Number in em, -0.05 to 0.3.
      *
      * @return self
      */
@@ -528,6 +627,183 @@ class PagesThemeRequestThemeResponsiveMobileTypography implements ModelInterface
         }
 
         $this->container['letter_spacing'] = $letter_spacing;
+
+        return $this;
+    }
+
+    /**
+     * Gets heading_size
+     *
+     * @return int|null
+     */
+    public function getHeadingSize()
+    {
+        return $this->container['heading_size'];
+    }
+
+    /**
+     * Sets heading_size
+     *
+     * @param int|null $heading_size Block titles and section headings (h2, h3). Absent = each one's built-in size.
+     *
+     * @return self
+     */
+    public function setHeadingSize($heading_size)
+    {
+        if (is_null($heading_size)) {
+            throw new \InvalidArgumentException('non-nullable heading_size cannot be null');
+        }
+
+        if (($heading_size > 64)) {
+            throw new \InvalidArgumentException('invalid value for $heading_size when calling PagesThemeRequestThemeResponsiveMobileTypography., must be smaller than or equal to 64.');
+        }
+        if (($heading_size < 14)) {
+            throw new \InvalidArgumentException('invalid value for $heading_size when calling PagesThemeRequestThemeResponsiveMobileTypography., must be bigger than or equal to 14.');
+        }
+
+        $this->container['heading_size'] = $heading_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets bio_size
+     *
+     * @return int|null
+     */
+    public function getBioSize()
+    {
+        return $this->container['bio_size'];
+    }
+
+    /**
+     * Sets bio_size
+     *
+     * @param int|null $bio_size Number in px, 11 to 24.
+     *
+     * @return self
+     */
+    public function setBioSize($bio_size)
+    {
+        if (is_null($bio_size)) {
+            throw new \InvalidArgumentException('non-nullable bio_size cannot be null');
+        }
+
+        if (($bio_size > 24)) {
+            throw new \InvalidArgumentException('invalid value for $bio_size when calling PagesThemeRequestThemeResponsiveMobileTypography., must be smaller than or equal to 24.');
+        }
+        if (($bio_size < 11)) {
+            throw new \InvalidArgumentException('invalid value for $bio_size when calling PagesThemeRequestThemeResponsiveMobileTypography., must be bigger than or equal to 11.');
+        }
+
+        $this->container['bio_size'] = $bio_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets caption_size
+     *
+     * @return int|null
+     */
+    public function getCaptionSize()
+    {
+        return $this->container['caption_size'];
+    }
+
+    /**
+     * Sets caption_size
+     *
+     * @param int|null $caption_size Image and media captions.
+     *
+     * @return self
+     */
+    public function setCaptionSize($caption_size)
+    {
+        if (is_null($caption_size)) {
+            throw new \InvalidArgumentException('non-nullable caption_size cannot be null');
+        }
+
+        if (($caption_size > 18)) {
+            throw new \InvalidArgumentException('invalid value for $caption_size when calling PagesThemeRequestThemeResponsiveMobileTypography., must be smaller than or equal to 18.');
+        }
+        if (($caption_size < 10)) {
+            throw new \InvalidArgumentException('invalid value for $caption_size when calling PagesThemeRequestThemeResponsiveMobileTypography., must be bigger than or equal to 10.');
+        }
+
+        $this->container['caption_size'] = $caption_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets heading_weight
+     *
+     * @return string|null
+     */
+    public function getHeadingWeight()
+    {
+        return $this->container['heading_weight'];
+    }
+
+    /**
+     * Sets heading_weight
+     *
+     * @param string|null $heading_weight heading_weight
+     *
+     * @return self
+     */
+    public function setHeadingWeight($heading_weight)
+    {
+        if (is_null($heading_weight)) {
+            throw new \InvalidArgumentException('non-nullable heading_weight cannot be null');
+        }
+        $allowedValues = $this->getHeadingWeightAllowableValues();
+        if (!in_array($heading_weight, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'heading_weight', must be one of '%s'",
+                    $heading_weight,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['heading_weight'] = $heading_weight;
+
+        return $this;
+    }
+
+    /**
+     * Gets heading_letter_spacing
+     *
+     * @return float|null
+     */
+    public function getHeadingLetterSpacing()
+    {
+        return $this->container['heading_letter_spacing'];
+    }
+
+    /**
+     * Sets heading_letter_spacing
+     *
+     * @param float|null $heading_letter_spacing Number in em, -0.05 to 0.3.
+     *
+     * @return self
+     */
+    public function setHeadingLetterSpacing($heading_letter_spacing)
+    {
+        if (is_null($heading_letter_spacing)) {
+            throw new \InvalidArgumentException('non-nullable heading_letter_spacing cannot be null');
+        }
+
+        if (($heading_letter_spacing > 0.3)) {
+            throw new \InvalidArgumentException('invalid value for $heading_letter_spacing when calling PagesThemeRequestThemeResponsiveMobileTypography., must be smaller than or equal to 0.3.');
+        }
+        if (($heading_letter_spacing < -0.05)) {
+            throw new \InvalidArgumentException('invalid value for $heading_letter_spacing when calling PagesThemeRequestThemeResponsiveMobileTypography., must be bigger than or equal to -0.05.');
+        }
+
+        $this->container['heading_letter_spacing'] = $heading_letter_spacing;
 
         return $this;
     }
